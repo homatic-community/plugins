@@ -1,15 +1,26 @@
-# Promote a staging version to prod: the SAME bytes, re-checked against prod rules, signed with the prod key
-# after a required reviewer approves the plugin-signing environment.
+# Promote staging versions to prod: the SAME bytes, re-checked against prod rules, signed with the prod key.
+# Automatic: merging dev → main is the approval. After ci passes on a main push (or a staging release finishes,
+# whichever comes last), every version that is on staging, not on prod yet, and whose tag is on main is promoted.
+# Manual (workflow_dispatch) promotes one version under the same rules, e.g. to retry.
+#
+# Trust boundaries:
+#   plan    – no secrets; verifies both indexes, picks versions (registry/plan-promote.mjs).
+#   prepare – no secrets; per version: checks out its tag, rebuilds under prod rules, must equal the staging bytes.
+#   sign    – environment plugin-signing (main only); signs the staging bytes, builds the prod index and catalog.
+#   publish – environment registry-prod (main only); uploads through the registry Worker, marks the releases.
 name: promote
 
 on:
+  workflow_run:
+    workflows: [ci, release]
+    types: [completed]
   workflow_dispatch:
     inputs:
       id:
         description: Plugin id
         required: true
       version:
-        description: Version (x.y.z) already on staging
+        description: Version (x.y.z) already on staging, tag on main
         required: true
 
 permissions: {}
@@ -19,15 +30,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  prepare:
+  plan:
+    # ci: only pushes to main. release: any finished staging release (its commit may already be on main).
+    if: >-
+      vars.REGISTRY_ENABLED == 'true' && (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && (github.event.workflow_run.name == 'release' ||
+      (github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main'))))
     runs-on: ubuntu-24.04
     permissions:
       contents: read
     outputs:
-      sha: ${{ steps.check.outputs.sha }}
-      current: ${{ steps.current.outputs.dir }}
+      promote: ${{ steps.plan.outputs.promote }}
+      count: ${{ steps.plan.outputs.count }}
     steps:
       - name: Inputs
+        if: github.event_name == 'workflow_dispatch'
         env:
           ID: ${{ inputs.id }}
           VERSION: ${{ inputs.version }}
@@ -38,7 +55,40 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-          ref: ${{ inputs.id }}@${{ inputs.version }}
+          fetch-tags: true
+          ref: main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Root tooling only (no plugin workspaces)
+        run: npm ci --ignore-scripts --workspaces=false
+      - id: plan
+        env:
+          ONLY: ${{ github.event_name == 'workflow_dispatch' && format('{0}@{1}', inputs.id, inputs.version) || '' }}
+        run: |
+          staging=$(.github/scripts/fetch-index.sh staging staging)
+          prod=$(.github/scripts/fetch-index.sh prod prod)
+          node registry/plan-promote.mjs --staging "$staging" --prod "$prod" ${ONLY:+--only "$ONLY"} --out promote.json
+          echo "promote=$(cat promote.json)" >> "$GITHUB_OUTPUT"
+          echo "count=$(node -p 'require("./promote.json").length')" >> "$GITHUB_OUTPUT"
+          { echo '### To prod'; node -e 'for (const p of require("./promote.json")) console.log(`- ${p.id}@${p.version}`)'; } >> "$GITHUB_STEP_SUMMARY"
+
+  prepare:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.promote) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: refs/tags/${{ matrix.id }}@${{ matrix.version }}
       - name: Only code merged to main goes to prod
         run: |
           git fetch --no-tags origin main
@@ -50,8 +100,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Staging artifact, verified like the app
         env:
-          ID: ${{ inputs.id }}
-          VERSION: ${{ inputs.version }}
+          ID: ${{ matrix.id }}
+          VERSION: ${{ matrix.version }}
         run: |
           .github/scripts/fetch-index.sh staging staging >/dev/null
           base="https://plugins.homatic.app/registry/staging/plugins/$ID/$VERSION"
@@ -60,10 +110,9 @@ jobs:
           curl -fsS -o "staging/plugins/$ID/$VERSION/plugin.tgz.sig" "$base/plugin.tgz.sig"
           node registry/verify.mjs staging --channel staging
       - name: Prod rules, and the tag rebuilds to the same bytes
-        id: check
         env:
-          ID: ${{ inputs.id }}
-          VERSION: ${{ inputs.version }}
+          ID: ${{ matrix.id }}
+          VERSION: ${{ matrix.version }}
         run: |
           node registry/pack.mjs --channel prod --out out "$ID"
           rebuilt=$(node -p 'require("./out/build.json")[0].sha256')
@@ -71,20 +120,16 @@ jobs:
           [ "$rebuilt" = "$staged" ] || { echo "::error::rebuild $rebuilt ≠ staging $staged"; exit 1; }
           mkdir -p "promote/$ID/$VERSION"
           cp "staging/plugins/$ID/$VERSION/plugin.tgz" "promote/$ID/$VERSION/"
-          echo "sha=$staged" >> "$GITHUB_OUTPUT"
+          echo "$staged" > "promote/$ID/$VERSION/sha256"
           echo "Promoting **$ID@$VERSION** \`$staged\`" >> "$GITHUB_STEP_SUMMARY"
-      - id: current
-        run: echo "dir=$(.github/scripts/fetch-index.sh prod current)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: promote-input
-          path: |
-            promote/
-            current/
+          name: promote-${{ matrix.id }}-${{ matrix.version }}
+          path: promote/
           retention-days: 7
 
   sign:
-    needs: prepare
+    needs: [plan, prepare]
     runs-on: ubuntu-24.04
     environment: plugin-signing
     permissions:
@@ -101,21 +146,24 @@ jobs:
       - run: npm ci --ignore-scripts --workspaces=false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: promote-input
-          path: .
+          pattern: promote-*
+          merge-multiple: true
+          path: promote
       - name: Sign with the prod key
         env:
           HOMATIC_SIGNING_KEY: ${{ secrets.HOMATIC_SIGNING_KEY }}
-          ID: ${{ inputs.id }}
-          VERSION: ${{ inputs.version }}
-          SHA: ${{ needs.prepare.outputs.sha }}
-          CURRENT: ${{ needs.prepare.outputs.current }}
+          PROMOTE: ${{ needs.plan.outputs.promote }}
         run: |
-          d="promote/$ID/$VERSION"
-          node registry/sign.mjs --artifact "$d/plugin.tgz" --expect-sha "$SHA" --channel prod
-          node registry/index.mjs --channel prod --current "$CURRENT" --add "$d/entry.json" --out publish
-          mkdir -p "publish/plugins/$ID/$VERSION"
-          cp "$d/plugin.tgz" "$d/plugin.tgz.sig" "publish/plugins/$ID/$VERSION/"
+          current=$(.github/scripts/fetch-index.sh prod current)
+          adds=()
+          while IFS=$'\t' read -r id version; do
+            d="promote/$id/$version"
+            node registry/sign.mjs --artifact "$d/plugin.tgz" --expect-sha "$(cat "$d/sha256")" --channel prod
+            adds+=(--add "$d/entry.json")
+            mkdir -p "publish/plugins/$id/$version"
+            cp "$d/plugin.tgz" "$d/plugin.tgz.sig" "publish/plugins/$id/$version/"
+          done < <(node -e 'for (const p of JSON.parse(process.env.PROMOTE)) console.log([p.id, p.version].join("\t"))')
+          node registry/index.mjs --channel prod --current "$current" "${adds[@]}" --out publish
           node registry/verify.mjs publish --channel prod
           node registry/catalog.mjs --index publish/index.json --out site
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -127,7 +175,7 @@ jobs:
           retention-days: 7
 
   publish:
-    needs: sign
+    needs: [plan, sign]
     runs-on: ubuntu-24.04
     environment: registry-prod
     permissions:
@@ -147,11 +195,13 @@ jobs:
           CHANNEL: prod
           REGISTRY_UPLOAD_TOKEN: ${{ secrets.REGISTRY_UPLOAD_TOKEN }}
         run: .github/scripts/registry-publish.sh
-      - name: Mark the GitHub Release as prod
+      - name: Mark the GitHub Releases as prod
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          TAG: ${{ inputs.id }}@${{ inputs.version }}
-          SHA: ${{ needs.prepare.outputs.sha }}
+          PROMOTE: ${{ needs.plan.outputs.promote }}
         run: |
-          gh release edit "$TAG" -R "$REPO" --prerelease=false --notes "Published to prod. sha256: $SHA"
+          while IFS=$'\t' read -r id version; do
+            sha=$(sha256sum "publish/plugins/$id/$version/plugin.tgz" | cut -d' ' -f1)
+            gh release edit "$id@$version" -R "$REPO" --prerelease=false --notes "Published to prod. sha256: $sha"
+          done < <(node -e 'for (const p of JSON.parse(process.env.PROMOTE)) console.log([p.id, p.version].join("\t"))')

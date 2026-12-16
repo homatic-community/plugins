@@ -77,7 +77,7 @@ A maintainer reviews code, permissions and README
 
 - Your plugin is signed and published to the **staging** channel automatically. Try it in a Debug build of the
   app (Profile → Community extensions → Debug → Registry: staging, the default), with your card type on a dashboard.
-- A maintainer merges `dev` into `main` and then **promotes** your version to prod. Users then see the install offer when their dashboard has your card.
+- A maintainer merges `dev` into `main`; your version then goes to prod automatically. Users then see the install offer when their dashboard has your card.
 
 ## Updating
 
