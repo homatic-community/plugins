@@ -1,4 +1,4 @@
-# Every PR and every push to main. Runs untrusted PR code, so: no secrets, read-only token, no caches, no
+# Every PR and every push to dev and main. Runs untrusted PR code, so: no secrets, read-only token, no caches, no
 # install scripts. Plugin tests (which execute plugin code) run in their own job that uploads nothing.
 # The `build` job records each plugin's sha256; the release workflow rebuilds and must get the same bytes.
 name: ci
@@ -6,7 +6,7 @@ name: ci
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [dev, main]
 
 permissions: {}
 
