@@ -18,7 +18,7 @@ const names = ["cli", "renderer", "sdk", "testing", "runtime"];
 
 const spec = (n) => arg === "--local"
   ? `file:../homatic-sdk/packages/${n}`
-  : `https://github.com/homatic-community/homatic-sdk/releases/download/${arg}/homatic-${n}-${arg.slice(1)}.tgz`;
+  : `https://github.com/homatic-community/sdk/releases/download/${arg}/homatic-${n}-${arg.slice(1)}.tgz`;
 
 for (const n of names) {
   const name = `@homatic/${n}`;

@@ -38,7 +38,7 @@ Do each step deliberately; most are outward-facing.
 4. **Cloudflare R2**: a bucket (no public listing), custom domain `plugins.homatic.app`, a response-header
    rule for HTML: `Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'`,
    `X-Content-Type-Options: nosniff`, no cookies.
-5. **SDK**: tag `v0.1.0` in homatic-sdk, then `node registry/use-sdk.mjs v0.1.0 && npm install` here and commit
+5. **SDK**: tag `v0.1.0` in the sdk repo, then `node registry/use-sdk.mjs v0.1.0 && npm install` here and commit
    the lockfile.
 
 ## Rotating a key
@@ -53,6 +53,6 @@ Run the `revoke` workflow, then add the same entry to `registry/revocations.json
 
 ## Reviewing a plugin PR
 
-Use the checklist in the SDK's [publishing.md](https://github.com/homatic-community/homatic-sdk/blob/main/docs/publishing.md#3-review).
+Use the checklist in the SDK's [publishing.md](https://github.com/homatic-community/sdk/blob/main/docs/publishing.md#3-review).
 The perm-diff comment is computed by the PR's own code, so treat it as a summary and read the real diff of
 `manifest.json` too.

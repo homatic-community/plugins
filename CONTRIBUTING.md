@@ -1,11 +1,11 @@
 # Contributing a plugin
 
 Thanks for building a card. This guide takes you from nothing to a published plugin. For what a plugin can do,
-read the SDK docs: [concepts](https://github.com/homatic-community/homatic-sdk/blob/main/docs/concepts.md),
-[permissions](https://github.com/homatic-community/homatic-sdk/blob/main/docs/permissions.md),
-[primitives](https://github.com/homatic-community/homatic-sdk/blob/main/docs/primitives.md),
-[hooks](https://github.com/homatic-community/homatic-sdk/blob/main/docs/hooks.md),
-[testing](https://github.com/homatic-community/homatic-sdk/blob/main/docs/testing.md).
+read the SDK docs: [concepts](https://github.com/homatic-community/sdk/blob/main/docs/concepts.md),
+[permissions](https://github.com/homatic-community/sdk/blob/main/docs/permissions.md),
+[primitives](https://github.com/homatic-community/sdk/blob/main/docs/primitives.md),
+[hooks](https://github.com/homatic-community/sdk/blob/main/docs/hooks.md),
+[testing](https://github.com/homatic-community/sdk/blob/main/docs/testing.md).
 
 ## 1. Set up
 
@@ -38,7 +38,7 @@ Edit `plugins/my-card/manifest.json`. Ask for the least you need:
 | Call a service | `"services": ["light.toggle"]`, with exact names |
 | Call services the user configures (custom buttons) | `"servicesFromConfig": { "keys": ["buttons[].service"] }` |
 | Remember small things | `"storage": 1024` (bytes) |
-| Talk to an integration (WS / events / REST) | `"integrations": ["<profile>"]`. Only [existing profiles](https://github.com/homatic-community/homatic-sdk/blob/main/docs/permissions.md#available-profiles); ask for a new one in an SDK issue |
+| Talk to an integration (WS / events / REST) | `"integrations": ["<profile>"]`. Only [existing profiles](https://github.com/homatic-community/sdk/blob/main/docs/permissions.md#available-profiles); ask for a new one in an SDK issue |
 | Fetch from the internet | not available yet (`network` is planned) |
 
 ## 4. Build the card and test it
@@ -69,7 +69,7 @@ links).
 
 CI runs tests, validation, a reproducibility check and a secret scan, then comments a **permission diff**.
 A maintainer reviews code, permissions and README
-([review checklist](https://github.com/homatic-community/homatic-sdk/blob/main/docs/publishing.md#3-review)).
+([review checklist](https://github.com/homatic-community/sdk/blob/main/docs/publishing.md#3-review)).
 
 ## 7. After merge
 

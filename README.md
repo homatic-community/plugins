@@ -1,19 +1,19 @@
 # Homatic community plugins
 
 Cards for the [Homatic](https://homatic.app) iOS app, written in React with the
-[Homatic SDK](https://github.com/homatic-community/homatic-sdk), reviewed, signed and published from this
+[Homatic SDK](https://github.com/homatic-community/sdk), reviewed, signed and published from this
 repository. The app offers a plugin only when its card type is on the user's own dashboard, shows what it may
 access, and installs it after the user agrees.
 
 > **Status: experimental.** The plugin API and this process will change before SDK 1.0.
 
 - **Write a plugin:** [CONTRIBUTING.md](CONTRIBUTING.md), then the SDK docs:
-  [concepts](https://github.com/homatic-community/homatic-sdk/blob/main/docs/concepts.md),
-  [permissions](https://github.com/homatic-community/homatic-sdk/blob/main/docs/permissions.md),
-  [primitives](https://github.com/homatic-community/homatic-sdk/blob/main/docs/primitives.md),
-  [hooks](https://github.com/homatic-community/homatic-sdk/blob/main/docs/hooks.md).
-- **How publishing works:** [publishing](https://github.com/homatic-community/homatic-sdk/blob/main/docs/publishing.md)
-  and the [security model](https://github.com/homatic-community/homatic-sdk/blob/main/docs/security-model.md).
+  [concepts](https://github.com/homatic-community/sdk/blob/main/docs/concepts.md),
+  [permissions](https://github.com/homatic-community/sdk/blob/main/docs/permissions.md),
+  [primitives](https://github.com/homatic-community/sdk/blob/main/docs/primitives.md),
+  [hooks](https://github.com/homatic-community/sdk/blob/main/docs/hooks.md).
+- **How publishing works:** [publishing](https://github.com/homatic-community/sdk/blob/main/docs/publishing.md)
+  and the [security model](https://github.com/homatic-community/sdk/blob/main/docs/security-model.md).
 - **Catalog:** <https://plugins.homatic.app>
 
 ## Layout
