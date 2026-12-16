@@ -22,13 +22,15 @@ Do each step deliberately; most are outward-facing.
    `keys/trusted.json`; commit those. Copy the prod and staging public keys into the app
    (`ios-app/HANative/Plugins/Registry/TrustedKeys.swift`). Back up the prod private key offline (two
    places), then delete it from the machine after step 3.
-3. **Branches**: work lands on `dev` (staging releases), `main` is protected and is the only source for prod.
+3. **Branches**: PRs target `dev`; every push to `dev` that passes CI is released to **staging**. `main` is protected
+   and never releases by itself: merging `dev` → `main` marks what may go to prod, and `promote` (prod) only accepts
+   versions whose commit is on `main`.
 4. **Environments** (Settings → Environments):
 
    | Environment | Secret | Branches | Protection |
    | --- | --- | --- | --- |
-   | `plugin-signing-staging` | `HOMATIC_SIGNING_KEY` = `~/.homatic-keys/staging.json` | `dev`, `main` | |
-   | `registry-staging` | `REGISTRY_UPLOAD_TOKEN` = the Worker's `UPLOAD_TOKEN_STAGING` | `dev`, `main` | |
+   | `plugin-signing-staging` | `HOMATIC_SIGNING_KEY` = `~/.homatic-keys/staging.json` | `dev` | |
+   | `registry-staging` | `REGISTRY_UPLOAD_TOKEN` = the Worker's `UPLOAD_TOKEN_STAGING` | `dev` | |
    | `plugin-signing` | `HOMATIC_SIGNING_KEY` = `~/.homatic-keys/prod.json` | `main` | required reviewer (no self-approval once there are two maintainers) |
    | `registry-prod` | `REGISTRY_UPLOAD_TOKEN` = the Worker's `UPLOAD_TOKEN_PROD` | `main` | |
 
