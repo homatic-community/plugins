@@ -6,6 +6,7 @@ import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { canonical, verify, loadTrusted, verifyIndex, verifyArtifact, isRevoked, sha256, artifactPayload } from "../lib.mjs";
 import { listPage } from "../catalog.mjs";
+import { planPromote } from "../plan-promote.mjs";
 
 const root = path.resolve(import.meta.dirname, "../..");
 const vec = path.join(root, "test-vectors");
@@ -98,4 +99,20 @@ test("catalog list page escapes plugin fields and lists every plugin", () => {
   assert.match(html, /<li>None<\/li>/);
   assert.equal((html.match(/<script/g) ?? []).length, 1, "only search.js");
   assert.match(html, /2 plugins/);
+});
+
+test("promote plan: staging versions on main that prod doesn't have", () => {
+  const idx = (plugins, revoked = []) => ({ plugins: Object.fromEntries(Object.entries(plugins).map(([id, vs]) => [id, { versions: vs.map((version) => ({ version })) }])), revoked });
+  const staging = idx({ hello: ["1.0.0", "1.0.1", "1.0.2"], clock: ["2.0.0", "10.0.0"], wip: ["0.1.0"] }, [{ id: "hello", version: "1.0.2", reason: "x" }]);
+  const prod = idx({ hello: ["1.0.0"] });
+  const onMain = (tag) => tag !== "wip@0.1.0";
+  const { promote, skipped } = planPromote(staging, prod, onMain);
+  assert.deepEqual(promote.map((p) => `${p.id}@${p.version}`), ["clock@10.0.0", "hello@1.0.1"]);
+  assert.deepEqual(skipped, ["hello@1.0.2: revoked on staging", "clock@2.0.0: superseded by 10.0.0", "wip@0.1.0: tag not on main yet"]);
+  // manual runs may pick any eligible version
+  assert.deepEqual(planPromote(staging, null, () => true, { latestOnly: false }).promote.length, 5);
+  // no downgrades: prod already has something newer
+  const ahead = planPromote(idx({ hello: ["1.0.1"] }), idx({ hello: ["2.0.0"] }), () => true);
+  assert.deepEqual(ahead, { promote: [], skipped: ["hello@1.0.1: prod already has 2.0.0"] });
+  assert.throws(() => planPromote(idx({ "x;rm": ["1.0.0"] }), null, () => true), /bad id/);
 });

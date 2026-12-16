@@ -22,17 +22,21 @@ Do each step deliberately; most are outward-facing.
    `keys/trusted.json`; commit those. Copy the prod and staging public keys into the app
    (`ios-app/HANative/Plugins/Registry/TrustedKeys.swift`). Back up the prod private key offline (two
    places), then delete it from the machine after step 3.
-3. **Branches**: PRs target `dev`; every push to `dev` that passes CI is released to **staging**. `main` is protected
-   and never releases by itself: merging `dev` → `main` marks what may go to prod, and `promote` (prod) only accepts
-   versions whose commit is on `main`.
+3. **Branches**: PRs target `dev`; every push to `dev` that passes CI is released to **staging**. Merging `dev` →
+   `main` is the prod approval: `promote` then runs by itself and publishes, per plugin, the newest staging version
+   whose tag is on `main` (if it is newer than prod's; versions in between are skipped). It still rebuilds each tag
+   under prod rules and only signs the exact staging bytes. Run `promote` by hand to retry or to pick a version.
 4. **Environments** (Settings → Environments):
 
    | Environment | Secret | Branches | Protection |
    | --- | --- | --- | --- |
-   | `plugin-signing-staging` | `HOMATIC_SIGNING_KEY` = `~/.homatic-keys/staging.json` | `dev` | |
-   | `registry-staging` | `REGISTRY_UPLOAD_TOKEN` = the Worker's `UPLOAD_TOKEN_STAGING` | `dev` | |
-   | `plugin-signing` | `HOMATIC_SIGNING_KEY` = `~/.homatic-keys/prod.json` | `main` | required reviewer (no self-approval once there are two maintainers) |
+   | `plugin-signing-staging` | `HOMATIC_SIGNING_KEY` = `~/.homatic-keys/staging.json` | `dev`, `main` | |
+   | `registry-staging` | `REGISTRY_UPLOAD_TOKEN` = the Worker's `UPLOAD_TOKEN_STAGING` | `dev`, `main` | |
+   | `plugin-signing` | `HOMATIC_SIGNING_KEY` = `~/.homatic-keys/prod.json` | `main` | none: the reviewed `dev` → `main` merge is the approval |
    | `registry-prod` | `REGISTRY_UPLOAD_TOKEN` = the Worker's `UPLOAD_TOKEN_PROD` | `main` | |
+
+   `release` and `promote` start from `workflow_run`, which GitHub always runs on the default branch (`main`), so
+   the staging environments allow `main` as well; `release.yml` only fires for `dev` pushes.
 
    ```sh
    gh secret set HOMATIC_SIGNING_KEY --env plugin-signing-staging < ~/.homatic-keys/staging.json

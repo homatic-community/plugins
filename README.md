@@ -33,7 +33,7 @@ access, and installs it after the user agrees.
 | Channel | Who installs | Signed by | How a version gets there |
 | --- | --- | --- | --- |
 | `staging` | Debug builds of the app | staging key | Automatically after merge to `main` |
-| `prod` | App Store / TestFlight builds | prod key | `promote` workflow, after maintainer approval |
+| `prod` | App Store / TestFlight builds | prod key | `promote` workflow, automatically after `dev` is merged into `main` |
 
 Files: `https://plugins.homatic.app/registry/<channel>/index.json` and
 `…/plugins/<id>/<version>/plugin.tgz`.
