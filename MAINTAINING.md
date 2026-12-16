@@ -38,7 +38,8 @@ Do each step deliberately; most are outward-facing.
 4. **Cloudflare R2**: a bucket (no public listing), custom domain `plugins.homatic.app`, a response-header
    rule for HTML: `Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'`,
    `X-Content-Type-Options: nosniff`, no cookies.
-5. **SDK**: tag `v0.1.0` in the sdk repo, then `node registry/use-sdk.mjs v0.1.0 && npm install` here and commit
+5. **Enable releases**: `gh variable set REGISTRY_ENABLED --body true` (until then `release` skips itself).
+6. **SDK**: tag `v0.1.0` in the sdk repo, then `node registry/use-sdk.mjs v0.1.0 && npm install` here and commit
    the lockfile.
 
 ## Rotating a key

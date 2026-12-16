@@ -22,7 +22,8 @@ concurrency:
 
 jobs:
   build:
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    # REGISTRY_ENABLED (repository variable) is set once keys, environments and R2 exist (MAINTAINING.md).
+    if: vars.REGISTRY_ENABLED == 'true' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
