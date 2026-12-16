@@ -1,0 +1,18 @@
+{
+  "keys": [
+    {
+      "channel": "staging",
+      "kid": "staging-2786a6f8d60e",
+      "publicKey": "Mb+g9GIOO1vihilWlfFX1ZPnsopP9z6vMAtpxRh3fIs=",
+      "created": "2026-12-16",
+      "status": "active"
+    },
+    {
+      "channel": "prod",
+      "kid": "prod-4e94af0d7a6c",
+      "publicKey": "23OucCA9MU3RFHBk8jdM0BezM8RYTQUL5tRiG1wRL4E=",
+      "created": "2026-12-16",
+      "status": "active"
+    }
+  ]
+}
