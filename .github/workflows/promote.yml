@@ -37,7 +37,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
           ref: ${{ inputs.id }}@${{ inputs.version }}
+      - name: Only code merged to main goes to prod
+        run: |
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor HEAD FETCH_HEAD || { echo "::error::the tag's commit is not on main (merge dev first)"; exit 1; }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
@@ -124,7 +129,7 @@ jobs:
   publish:
     needs: sign
     runs-on: ubuntu-24.04
-    environment: r2-publish
+    environment: registry-prod
     permissions:
       contents: write
     steps:
@@ -137,14 +142,11 @@ jobs:
         with:
           name: publish
           path: .
-      - name: Upload to R2
+      - name: Upload through the registry Worker
         env:
           CHANNEL: prod
-          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
-          R2_BUCKET: ${{ vars.R2_BUCKET }}
-          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-        run: .github/scripts/r2-publish.sh
+          REGISTRY_UPLOAD_TOKEN: ${{ secrets.REGISTRY_UPLOAD_TOKEN }}
+        run: .github/scripts/registry-publish.sh
       - name: Mark the GitHub Release as prod
         env:
           GH_TOKEN: ${{ github.token }}

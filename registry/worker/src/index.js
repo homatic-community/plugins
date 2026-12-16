@@ -1,0 +1,112 @@
+// plugins.homatic.app: the plugin registry and catalog, served from R2, written only by CI.
+//
+// GET  /registry/<channel>/index.json(.sig)                       signed index (no-cache)
+// GET  /registry/<channel>/plugins/<id>/<version>/plugin.tgz(.sig) artifacts (immutable)
+// GET  /, /style.css, /<id>/                                      catalog pages (strict CSP, no scripts)
+// PUT  same paths, `Authorization: Bearer <token>`                CI uploads (release / promote / revoke)
+//
+// Upload tokens are per channel (Worker secrets UPLOAD_TOKEN_STAGING / UPLOAD_TOKEN_PROD): the staging token can
+// only write registry/staging/*, the prod token registry/prod/* and the catalog. Artifacts are write-once: a second
+// PUT with the same bytes is accepted (retries), different bytes are refused. Signatures are checked by the app,
+// not here; this Worker only keeps writes narrow.
+
+const MAX_BYTES = 2 * 1024 * 1024;
+const ARTIFACT = /^registry\/(staging|prod)\/plugins\/[a-z][a-z0-9-]{1,39}\/\d{1,4}\.\d{1,4}\.\d{1,4}\/plugin\.tgz(\.sig)?$/;
+const INDEX = /^registry\/(staging|prod)\/index\.json(\.sig)?$/;
+const CATALOG = /^(index\.html|style\.css|[a-z][a-z0-9-]{1,39}\/index\.html)$/;
+
+const SECURITY_HEADERS = {
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "no-referrer",
+  "strict-transport-security": "max-age=31536000",
+  "cross-origin-resource-policy": "same-origin",
+};
+const CSP = "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+
+function contentType(key) {
+  if (key.endsWith(".tgz")) return "application/gzip";
+  if (key.endsWith(".json") || key.endsWith(".sig")) return "application/json";
+  if (key.endsWith(".html")) return "text/html; charset=utf-8";
+  if (key.endsWith(".css")) return "text/css; charset=utf-8";
+  return null;
+}
+
+function cacheControl(key) {
+  if (ARTIFACT.test(key)) return "public, max-age=31536000, immutable";
+  if (INDEX.test(key)) return "no-cache";
+  return "public, max-age=300";
+}
+
+function respond(status, body, extra = {}) {
+  return new Response(body, { status, headers: { ...SECURITY_HEADERS, "content-type": "text/plain; charset=utf-8", ...extra } });
+}
+
+/// Constant-time comparison of the bearer token with the expected secret.
+async function tokenMatches(given, expected) {
+  if (!given || !expected) return false;
+  const enc = new TextEncoder();
+  const [a, b] = await Promise.all([crypto.subtle.digest("SHA-256", enc.encode(given)), crypto.subtle.digest("SHA-256", enc.encode(expected))]);
+  return crypto.subtle.timingSafeEqual(a, b);
+}
+
+async function sha256(buf) {
+  return [...new Uint8Array(await crypto.subtle.digest("SHA-256", buf))].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function keyFor(url) {
+  let path = decodeURIComponent(url.pathname).replace(/^\/+/, "");
+  if (path === "") path = "index.html";
+  else if (path.endsWith("/")) path += "index.html";
+  if (path.includes("..") || path.includes("//")) return null;
+  return path;
+}
+
+async function get(request, env, key) {
+  if (!(ARTIFACT.test(key) || INDEX.test(key) || CATALOG.test(key))) return respond(404, "Not found");
+  const obj = await env.BUCKET.get(key, { onlyIf: request.headers, range: request.headers });
+  if (!obj) return respond(404, "Not found");
+  const headers = { ...SECURITY_HEADERS, "content-type": contentType(key), "cache-control": cacheControl(key), etag: obj.httpEtag };
+  if (key.endsWith(".html")) headers["content-security-policy"] = CSP;
+  if (!("body" in obj)) return new Response(null, { status: 304, headers });
+  return new Response(request.method === "HEAD" ? null : obj.body, { headers });
+}
+
+async function put(request, env, key) {
+  const auth = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
+  const channel = (ARTIFACT.exec(key) ?? INDEX.exec(key))?.[1];
+  const allowed = channel === "staging" ? await tokenMatches(auth, env.UPLOAD_TOKEN_STAGING)
+    : channel === "prod" ? await tokenMatches(auth, env.UPLOAD_TOKEN_PROD)
+    : CATALOG.test(key) ? await tokenMatches(auth, env.UPLOAD_TOKEN_PROD)
+    : false;
+  if (!allowed) return respond(channel || CATALOG.test(key) ? 403 : 404, channel || CATALOG.test(key) ? "Forbidden" : "Not found");
+
+  const length = Number(request.headers.get("content-length") ?? "NaN");
+  if (!Number.isFinite(length) || length > MAX_BYTES) return respond(413, "Too large");
+  const body = await request.arrayBuffer();
+  if (body.byteLength > MAX_BYTES) return respond(413, "Too large");
+  const httpMetadata = { contentType: contentType(key), cacheControl: cacheControl(key) };
+
+  if (ARTIFACT.test(key)) {
+    // Write-once: refuse to replace published bytes.
+    const written = await env.BUCKET.put(key, body, { httpMetadata, onlyIf: { etagDoesNotMatch: "*" } });
+    if (written) return respond(201, "created");
+    const existing = await env.BUCKET.get(key);
+    const same = existing && (await sha256(await existing.arrayBuffer())) === (await sha256(body));
+    return same ? respond(200, "unchanged") : respond(409, "Published artifacts are immutable");
+  }
+  await env.BUCKET.put(key, body, { httpMetadata });
+  return respond(200, "stored");
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const key = keyFor(url);
+    if (!key) return respond(400, "Bad path");
+    switch (request.method) {
+      case "GET": case "HEAD": return get(request, env, key);
+      case "PUT": return put(request, env, key);
+      default: return respond(405, "Method not allowed", { allow: "GET, HEAD, PUT" });
+    }
+  },
+};

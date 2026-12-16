@@ -72,7 +72,7 @@ jobs:
   publish:
     needs: sign
     runs-on: ubuntu-24.04
-    environment: r2-publish
+    environment: ${{ inputs.channel == 'prod' && 'registry-prod' || 'registry-staging' }}
     permissions:
       contents: read
     steps:
@@ -88,8 +88,5 @@ jobs:
       - name: Upload the index
         env:
           CHANNEL: ${{ inputs.channel }}
-          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
-          R2_BUCKET: ${{ vars.R2_BUCKET }}
-          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-        run: .github/scripts/r2-publish.sh
+          REGISTRY_UPLOAD_TOKEN: ${{ secrets.REGISTRY_UPLOAD_TOKEN }}
+        run: .github/scripts/registry-publish.sh

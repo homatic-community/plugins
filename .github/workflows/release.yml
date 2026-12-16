@@ -1,17 +1,17 @@
-# After ci.yml passes on main: rebuild, compare with CI's sha256s, sign new versions with the STAGING key,
+# After ci.yml passes on dev or main: rebuild, compare with CI's sha256s, sign new versions with the STAGING key,
 # publish to R2 registry/staging/. Prod is a separate, approved step (promote.yml).
 #
 # Trust boundaries:
 #   build   – no secrets; runs the pinned CLI (bundling never executes plugin code; install scripts off).
-#   sign    – environment plugin-signing-staging (main only); installs only the root tooling, runs only
+#   sign    – environment plugin-signing-staging (dev, main); installs only the root tooling, runs only
 #             registry/ scripts from the same reviewed commit, refuses unless both builds agree.
-#   publish – environment r2-publish; a bucket-scoped R2 token; uploads files, creates tags/releases.
+#   publish – environment registry-staging (dev, main); the staging upload token (registry Worker); tags/releases.
 name: release
 
 on:
   workflow_run:
     workflows: [ci]
-    branches: [main]
+    branches: [dev, main]
     types: [completed]
 
 permissions: {}
@@ -114,7 +114,7 @@ jobs:
   publish:
     needs: [build, sign]
     runs-on: ubuntu-24.04
-    environment: r2-publish
+    environment: registry-staging
     permissions:
       contents: write
     steps:
@@ -127,14 +127,11 @@ jobs:
         with:
           name: publish
           path: publish
-      - name: Upload to R2
+      - name: Upload through the registry Worker
         env:
           CHANNEL: staging
-          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
-          R2_BUCKET: ${{ vars.R2_BUCKET }}
-          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-        run: .github/scripts/r2-publish.sh
+          REGISTRY_UPLOAD_TOKEN: ${{ secrets.REGISTRY_UPLOAD_TOKEN }}
+        run: .github/scripts/registry-publish.sh
       - name: Tags and GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}
