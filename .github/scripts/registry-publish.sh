@@ -26,5 +26,5 @@ put publish/index.json.sig "registry/$CHANNEL/index.json.sig"
 put publish/index.json "registry/$CHANNEL/index.json"
 
 if [ "$CHANNEL" = prod ] && [ -d site ]; then
-  while IFS= read -r f; do put "$f" "${f#site/}"; done < <(find site -type f \( -name '*.html' -o -name '*.css' \) | sort)
+  while IFS= read -r f; do put "$f" "${f#site/}"; done < <(find site -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' \) | sort)
 fi

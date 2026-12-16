@@ -62,7 +62,9 @@ links).
 
 ## 6. Open a pull request
 
-- `version` in `manifest.json` and `package.json` must match and be higher than on `main`.
+Open it against the **`dev`** branch (`main` only receives `dev` when a maintainer prepares a prod release).
+
+- `version` in `manifest.json` and `package.json` must match and be higher than on `dev`.
 - Add a `CHANGELOG.md` entry.
 - Change only files inside `plugins/my-card/`.
 - Fill in the PR template, especially **why** each permission is needed.
@@ -71,11 +73,11 @@ CI runs tests, validation, a reproducibility check and a secret scan, then comme
 A maintainer reviews code, permissions and README
 ([review checklist](https://github.com/homatic-community/sdk/blob/main/docs/publishing.md#3-review)).
 
-## 7. After merge
+## 7. After merge into `dev`
 
 - Your plugin is signed and published to the **staging** channel automatically. Try it in a Debug build of the
-  app (Profile → Community extensions → Channel: Staging), with your card type on a dashboard.
-- A maintainer **promotes** it to prod. Users then see the install offer when their dashboard has your card.
+  app (Profile → Community extensions → Debug → Registry: staging, the default), with your card type on a dashboard.
+- A maintainer merges `dev` into `main` and then **promotes** your version to prod. Users then see the install offer when their dashboard has your card.
 
 ## Updating
 

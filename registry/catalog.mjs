@@ -1,14 +1,15 @@
 // node registry/catalog.mjs --index publish/index.json --out site
-// Static catalog pages (plugins.homatic.app/<id>/): the public index of what the app can install. No scripts.
-// README markdown goes through `safeMarkdown`: everything is HTML-escaped first, then only a fixed set of tags
-// is produced (allow-list by construction). Strict CSP in a meta tag; the Cloudflare rule adds the same header.
+// Static catalog pages (plugins.homatic.app/ and /<id>/): the public index of what the prod app can install.
+// The only script is the static search.js (same origin, no inline code, Trusted Types enforced); without it every
+// plugin is still listed. README markdown goes through `safeMarkdown`: everything is HTML-escaped first, then only
+// a fixed set of tags is produced (allow-list by construction). Strict CSP in a meta tag; the Worker sends the same.
 import fs from "node:fs";
 import path from "node:path";
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const root = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
-const CSP = "default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'";
+const CSP = "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; require-trusted-types-for 'script'; base-uri 'none'; form-action 'none'";
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])
   // bidi overrides and control characters never reach the page
@@ -55,7 +56,7 @@ const PERMS = {
   integrations: (l) => `Use the integration profile(s) ${l.map((x) => `<code>${esc(x)}</code>`).join(", ")}`,
 };
 
-export function page(e, readme, revoked) {
+export function permissionLines(e) {
   const p = e.permissions ?? {};
   const perms = [];
   if (p.entities?.fromConfig) perms.push(`Read the entities named in the card's configuration${p.entities.configKeys ? ` (${p.entities.configKeys.map((k) => `<code>${esc(k)}</code>`).join(", ")})` : ""}`);
@@ -63,6 +64,13 @@ export function page(e, readme, revoked) {
   if (p.services?.length) perms.push(PERMS.services(p.services));
   if (p.storage) perms.push(PERMS.storage(p.storage));
   if (p.integrations?.length) perms.push(PERMS.integrations(p.integrations));
+  return perms;
+}
+
+const revokedFor = (index, id, version) => index.revoked.find((r) => r.id === id && (r.version === version || r.version === "*"));
+
+export function page(e, readme, revoked) {
+  const perms = permissionLines(e);
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
@@ -84,7 +92,7 @@ ${revoked ? `<p class="revoked">Removed by Homatic: ${esc(revoked.reason)}</p>` 
 <dt>SHA-256</dt><dd><code>${esc(e.sha256)}</code></dd>
 </dl>
 <h2>Permissions</h2>
-<ul>${perms.map((x) => `<li>${x}</li>`).join("")}</ul>
+<ul>${perms.map((x) => `<li>${x}</li>`).join("") || "<li>None</li>"}</ul>
 <p class="note">The app asks before installing and shows these permissions. Report a problem: <a href="https://github.com/homatic-community/plugins/issues/new?template=report.yml" rel="nofollow noopener noreferrer">open an issue</a>.</p>
 <h2>About</h2>
 <div class="readme">${safeMarkdown(readme)}</div>
@@ -92,27 +100,66 @@ ${revoked ? `<p class="revoked">Removed by Homatic: ${esc(revoked.reason)}</p>` 
 `;
 }
 
+/// The list page: every plugin with its latest version's details; search.js filters it by `data-search`.
+export function listPage(index) {
+  const entries = Object.entries(index.plugins)
+    .map(([id, p]) => [id, p.versions.at(-1)])
+    .sort(([, a], [, b]) => a.name.localeCompare(b.name, "en"));
+  const items = entries.map(([id, e]) => {
+    const revoked = revokedFor(index, id, e.version);
+    const perms = permissionLines(e);
+    const haystack = [id, e.name, e.description, e.author?.name, ...e.cardTypes, ...(e.permissions?.services ?? []), ...(e.permissions?.integrations ?? [])].join(" ").toLowerCase();
+    return `<li class="plugin" data-search="${esc(haystack)}">
+<h2><a href="${esc(id)}/">${esc(e.name)}</a> <span class="version">${esc(e.version)}</span></h2>
+${revoked ? `<p class="revoked">Removed by Homatic: ${esc(revoked.reason)}</p>` : ""}
+<p>${esc(e.description)}</p>
+<dl>
+<dt>Author</dt><dd>${esc(e.author?.name ?? "")}</dd>
+<dt>Published</dt><dd>${esc(e.published)}</dd>
+<dt>Card types</dt><dd>${e.cardTypes.map((t) => `<code>${esc(t)}</code>`).join(" ")}</dd>
+<dt>Permissions</dt><dd><ul>${perms.map((x) => `<li>${x}</li>`).join("") || "<li>None</li>"}</ul></dd>
+</dl>
+<p class="more"><a href="${esc(id)}/">Details, source and checksum</a></p>
+</li>`;
+  });
+  const n = entries.length;
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Homatic plugins</title>
+<link rel="stylesheet" href="style.css">
+<script src="search.js" defer></script>
+</head><body><main>
+<h1>Homatic plugins</h1>
+<p class="lead">Cards the Homatic app can install when they appear on your Home Assistant dashboard. The app only offers a plugin for card types already on your dashboards, shows its permissions and asks before installing it. Every plugin is reviewed and signed by Homatic.</p>
+<div class="search" hidden>
+<label for="q">Search plugins</label>
+<input id="q" type="search" placeholder="Name, description, author or card type" autocomplete="off" spellcheck="false">
+</div>
+<p class="note" id="count" aria-live="polite">${n} plugin${n === 1 ? "" : "s"}</p>
+<ul class="plugins">${items.join("\n")}</ul>
+<p class="note" id="empty" hidden>No plugin matches your search.</p>
+<p class="note">Updated ${esc(index.issued.slice(0, 10))}. Report a problem: <a href="https://github.com/homatic-community/plugins/issues/new?template=report.yml" rel="nofollow noopener noreferrer">open an issue</a>.</p>
+</main></body></html>
+`;
+}
+
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const index = JSON.parse(fs.readFileSync(opt("--index"), "utf8"));
+  if (index.channel !== "prod") throw new Error(`catalog is built from the prod index only (got ${index.channel})`);
   const out = path.resolve(opt("--out", "site"));
   fs.mkdirSync(out, { recursive: true });
   fs.copyFileSync(path.join(root, "registry/catalog.css"), path.join(out, "style.css"));
-  const items = [];
-  for (const [id, p] of Object.entries(index.plugins).sort()) {
+  fs.copyFileSync(path.join(root, "registry/catalog-search.js"), path.join(out, "search.js"));
+  for (const [id, p] of Object.entries(index.plugins)) {
     const latest = p.versions.at(-1);
-    const revoked = index.revoked.find((r) => r.id === id && (r.version === latest.version || r.version === "*"));
     const readmeFile = path.join(root, "plugins", id, "README.md");
     const readme = fs.existsSync(readmeFile) ? fs.readFileSync(readmeFile, "utf8") : "";
     fs.mkdirSync(path.join(out, id), { recursive: true });
-    fs.writeFileSync(path.join(out, id, "index.html"), page(latest, readme, revoked));
-    items.push(`<li><a href="${esc(id)}/">${esc(latest.name)}</a> — ${esc(latest.description)}</li>`);
+    fs.writeFileSync(path.join(out, id, "index.html"), page(latest, readme, revokedFor(index, id, latest.version)));
   }
-  fs.writeFileSync(path.join(out, "index.html"), `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${CSP}">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Homatic plugins</title><link rel="stylesheet" href="style.css">
-</head><body><main><h1>Homatic plugins</h1>
-<p class="lead">Cards the Homatic app can install when they appear on your Home Assistant dashboard. The app only offers a plugin for card types already on your dashboards and asks before installing it.</p>
-<ul>${items.join("\n")}</ul></main></body></html>
-`);
-  console.log(`catalog: ${items.length} plugin page(s) in ${out}`);
+  fs.writeFileSync(path.join(out, "index.html"), listPage(index));
+  console.log(`catalog: ${Object.keys(index.plugins).length} plugin page(s) in ${out}`);
 }

@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { canonical, verify, loadTrusted, verifyIndex, verifyArtifact, isRevoked, sha256, artifactPayload } from "../lib.mjs";
+import { listPage } from "../catalog.mjs";
 
 const root = path.resolve(import.meta.dirname, "../..");
 const vec = path.join(root, "test-vectors");
@@ -82,4 +83,19 @@ test("versions are immutable in the index", () => {
     "--add", path.join(stage, "entry.json"), "--out", path.join(tmp, "pub"), "--key-file", keyFile, "--trusted", path.join(vec, "trusted.json")]);
   assert.notEqual(r.status, 0);
   assert.match(r.stderr.toString(), /bad signature|immutable/);
+});
+
+test("catalog list page escapes plugin fields and lists every plugin", () => {
+  const entry = (id, name, extra = {}) => ({ id, name, version: "1.0.0", published: "2026-12-01", description: `<b>${id}</b>`, author: { name: "A\"uthor" },
+    license: "MIT", cardTypes: [`custom:${id}-card`], permissions: { services: ["light.toggle"] }, ...extra });
+  const index = { channel: "prod", issued: "2026-12-01T00:00:00Z", revoked: [{ id: "zeta", version: "*", reason: "<script>" }],
+    plugins: { zeta: { versions: [entry("zeta", "Zeta")] }, alpha: { versions: [entry("alpha", "Alpha", { permissions: {} })] } } };
+  const html = listPage(index);
+  assert.ok(html.indexOf('href="alpha/"') < html.indexOf('href="zeta/"'), "sorted by name");
+  assert.match(html, /&lt;b&gt;alpha&lt;\/b&gt;/);
+  assert.match(html, /data-search="alpha alpha &lt;b&gt;alpha&lt;\/b&gt; a&quot;uthor custom:alpha-card"/);
+  assert.match(html, /Removed by Homatic: &lt;script&gt;/);
+  assert.match(html, /<li>None<\/li>/);
+  assert.equal((html.match(/<script/g) ?? []).length, 1, "only search.js");
+  assert.match(html, /2 plugins/);
 });

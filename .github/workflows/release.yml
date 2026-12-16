@@ -1,17 +1,17 @@
-# After ci.yml passes on dev or main: rebuild, compare with CI's sha256s, sign new versions with the STAGING key,
+# After ci.yml passes on dev: rebuild, compare with CI's sha256s, sign new versions with the STAGING key,
 # publish to R2 registry/staging/. Prod is a separate, approved step (promote.yml).
 #
 # Trust boundaries:
 #   build   – no secrets; runs the pinned CLI (bundling never executes plugin code; install scripts off).
-#   sign    – environment plugin-signing-staging (dev, main); installs only the root tooling, runs only
+#   sign    – environment plugin-signing-staging (dev only); installs only the root tooling, runs only
 #             registry/ scripts from the same reviewed commit, refuses unless both builds agree.
-#   publish – environment registry-staging (dev, main); the staging upload token (registry Worker); tags/releases.
+#   publish – environment registry-staging (dev only); the staging upload token (registry Worker); tags/releases.
 name: release
 
 on:
   workflow_run:
     workflows: [ci]
-    branches: [dev, main]
+    branches: [dev]
     types: [completed]
 
 permissions: {}
