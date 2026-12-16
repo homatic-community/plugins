@@ -22,24 +22,34 @@ Do each step deliberately; most are outward-facing.
    `keys/trusted.json`; commit those. Copy the prod and staging public keys into the app
    (`ios-app/HANative/Plugins/Registry/TrustedKeys.swift`). Back up the prod private key offline (two
    places), then delete it from the machine after step 3.
-3. **Environments** (Settings → Environments), each limited to the `main` branch:
+3. **Branches**: work lands on `dev` (staging releases), `main` is protected and is the only source for prod.
+4. **Environments** (Settings → Environments):
 
-   | Environment | Secrets / variables | Protection |
-   | --- | --- | --- |
-   | `plugin-signing-staging` | secret `HOMATIC_SIGNING_KEY` = `~/.homatic-keys/staging.json` | branch `main` |
-   | `plugin-signing` | secret `HOMATIC_SIGNING_KEY` = `~/.homatic-keys/prod.json` | branch `main`, required reviewer, no self-approval once there are two maintainers |
-   | `r2-publish` | secrets `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` (token scoped to the bucket, object read/write only); variables `R2_ACCOUNT_ID`, `R2_BUCKET` | branch `main` |
+   | Environment | Secret | Branches | Protection |
+   | --- | --- | --- | --- |
+   | `plugin-signing-staging` | `HOMATIC_SIGNING_KEY` = `~/.homatic-keys/staging.json` | `dev`, `main` | |
+   | `registry-staging` | `REGISTRY_UPLOAD_TOKEN` = the Worker's `UPLOAD_TOKEN_STAGING` | `dev`, `main` | |
+   | `plugin-signing` | `HOMATIC_SIGNING_KEY` = `~/.homatic-keys/prod.json` | `main` | required reviewer (no self-approval once there are two maintainers) |
+   | `registry-prod` | `REGISTRY_UPLOAD_TOKEN` = the Worker's `UPLOAD_TOKEN_PROD` | `main` | |
 
    ```sh
    gh secret set HOMATIC_SIGNING_KEY --env plugin-signing-staging < ~/.homatic-keys/staging.json
    gh secret set HOMATIC_SIGNING_KEY --env plugin-signing < ~/.homatic-keys/prod.json
    ```
 
-4. **Cloudflare R2**: a bucket (no public listing), custom domain `plugins.homatic.app`, a response-header
-   rule for HTML: `Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'`,
-   `X-Content-Type-Options: nosniff`, no cookies.
-5. **Enable releases**: `gh variable set REGISTRY_ENABLED --body true` (until then `release` skips itself).
-6. **SDK**: tag `v0.1.0` in the sdk repo, then `node registry/use-sdk.mjs v0.1.0 && npm install` here and commit
+5. **Cloudflare**: R2 bucket `homatic-plugins` (no public access of its own) behind the registry Worker
+   (`registry/worker`, `npx wrangler deploy` there) on `plugins.homatic.app`. The Worker serves the registry and
+   catalog with security headers (CSP on HTML, nosniff, HSTS) and is the only write path: `PUT` with a per-channel
+   bearer token. The staging token writes only `registry/staging/*`; the prod token writes `registry/prod/*` and the
+   catalog. Published artifacts can't be overwritten. New tokens (rotation):
+
+   ```sh
+   t=$(openssl rand -base64 48 | tr -d '\n/+=' | cut -c1-48)
+   printf '%s' "$t" | npx wrangler secret put UPLOAD_TOKEN_STAGING          # in registry/worker
+   printf '%s' "$t" | gh secret set REGISTRY_UPLOAD_TOKEN --env registry-staging
+   ```
+6. **Enable releases**: `gh variable set REGISTRY_ENABLED --body true` (until then `release` skips itself).
+7. **SDK**: tag `v0.1.0` in the sdk repo, then `node registry/use-sdk.mjs v0.1.0 && npm install` here and commit
    the lockfile.
 
 ## Rotating a key

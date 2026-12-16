@@ -1,0 +1,16 @@
+# plugins.homatic.app – the registry + catalog (src/index.js). Deploy: cd registry/worker && npx wrangler deploy
+# Secrets (per channel, also stored in the matching GitHub environment):
+#   npx wrangler secret put UPLOAD_TOKEN_STAGING   → GitHub env registry-staging, secret REGISTRY_UPLOAD_TOKEN
+#   npx wrangler secret put UPLOAD_TOKEN_PROD      → GitHub env registry-prod,    secret REGISTRY_UPLOAD_TOKEN
+name = "homatic-plugins"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [
+  { pattern = "plugins.homatic.app", custom_domain = true }
+]
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "homatic-plugins"
