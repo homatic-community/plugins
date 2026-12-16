@@ -1,0 +1,15 @@
+{
+  "id": "__ID__",
+  "name": "__NAME__",
+  "version": "0.1.0",
+  "description": "What the card shows, in one sentence.",
+  "author": { "name": "__AUTHOR__" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/__ID__",
+  "cardTypes": ["custom:__ID__-card"],
+  "sdk": "^0.1.0",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["entity"] },
+    "services": []
+  }
+}

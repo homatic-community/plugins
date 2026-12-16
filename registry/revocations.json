@@ -1,0 +1,5 @@
+{
+  "$comment": "Revoked versions per channel. Never remove an entry: the index keeps revocations forever.",
+  "staging": [],
+  "prod": []
+}

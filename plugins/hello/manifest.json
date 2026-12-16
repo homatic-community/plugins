@@ -1,0 +1,17 @@
+{
+  "id": "hello",
+  "name": "Homatic Hello",
+  "version": "1.0.0",
+  "description": "A hello-world card: a sensor reading, a light switch, a tap counter and a greeting from a test integration.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/hello",
+  "cardTypes": ["custom:homatic-hello-card"],
+  "sdk": "^0.1.0",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["sensor", "light"] },
+    "services": ["light.toggle"],
+    "storage": 4096,
+    "integrations": ["homatic_hello"]
+  }
+}

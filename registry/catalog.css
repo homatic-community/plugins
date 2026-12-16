@@ -1,0 +1,10 @@
+:root { color-scheme: light dark; font-family: -apple-system, system-ui, sans-serif; line-height: 1.5; }
+main { max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
+.lead { font-size: 1.1rem; }
+.crumb a, a { color: #0a84ff; }
+dl { display: grid; grid-template-columns: 8rem 1fr; gap: .25rem 1rem; }
+dt { color: gray; }
+code { font-family: ui-monospace, monospace; font-size: .9em; word-break: break-all; }
+pre { overflow-x: auto; padding: .75rem; background: rgba(127,127,127,.12); border-radius: 8px; }
+.revoked { padding: .5rem .75rem; border-radius: 8px; background: rgba(255,59,48,.15); }
+.note { color: gray; font-size: .9rem; }

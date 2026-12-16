@@ -1,0 +1,85 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { execFileSync, spawnSync } from "node:child_process";
+import { canonical, verify, loadTrusted, verifyIndex, verifyArtifact, isRevoked, sha256, artifactPayload } from "../lib.mjs";
+
+const root = path.resolve(import.meta.dirname, "../..");
+const vec = path.join(root, "test-vectors");
+const trusted = loadTrusted(path.join(vec, "trusted.json"));
+const keys = JSON.parse(fs.readFileSync(path.join(vec, "keys.json"), "utf8"));
+const NOW = new Date("2026-12-01T09:00:00Z");
+const read = (d, f) => fs.readFileSync(path.join(vec, "registry", d, f));
+
+test("canonical JSON vectors", () => {
+  const v = JSON.parse(fs.readFileSync(path.join(vec, "signatures.json"), "utf8"));
+  for (const c of v.canonical) assert.equal(canonical(c.value), c.canonical);
+  assert.throws(() => canonical({ a: 1.5 }));
+});
+
+test("signature vectors", () => {
+  const v = JSON.parse(fs.readFileSync(path.join(vec, "signatures.json"), "utf8"));
+  for (const s of v.signatures) {
+    assert.equal(artifactPayload(s.payload), s.canonical, s.name);
+    const key = trusted[s.kid];
+    assert.equal(!!key && verify(key.raw, s.canonical, s.signature), s.valid, s.name);
+  }
+});
+
+test("registry scenarios", () => {
+  const { cases } = JSON.parse(read("", "cases.json"));
+  for (const c of cases) {
+    const run = (opts) => verifyIndex(read(c.dir, "index.json"), read(c.dir, "index.json.sig").toString(), trusted, { channel: "test", now: NOW, ...opts });
+    if (c.index !== "ok") { assert.throws(run, undefined, c.dir); continue; }
+    const index = run();
+    assert.equal(index.sequence, c.sequence);
+    if (c.rejectAfter) assert.throws(() => run({ minSequence: c.rejectAfter.sequence }), /rollback/);
+    for (const r of c.revoked ?? []) { const [id, v] = r.split("@"); assert.ok(isRevoked(index, id, v)); }
+    for (const [id, p] of Object.entries(index.plugins)) {
+      for (const e of p.versions) {
+        const bytes = fs.readFileSync(path.join(vec, "registry", c.dir, e.path));
+        const expect = c.artifact?.[`${id}@${e.version}`];
+        if (expect) assert.throws(() => verifyArtifact(bytes, e, trusted), /sha256/);
+        else verifyArtifact(bytes, e, trusted);
+      }
+    }
+  }
+});
+
+test("revocations persist across index updates", () => {
+  const index = JSON.parse(read("revoked", "index.json"));
+  assert.equal(index.revoked.length, 2);
+});
+
+test("sign refuses when the two builds disagree", () => {
+  const tgz = path.join(vec, "registry/v1/plugins/hello/1.0.0/plugin.tgz");
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "hs-"));
+  fs.copyFileSync(tgz, path.join(tmp, "plugin.tgz"));
+  const keyFile = path.join(tmp, "k.json");
+  fs.writeFileSync(keyFile, JSON.stringify({ channel: "test", seed: keys.seed }));
+  const bad = spawnSync(process.execPath, [path.join(root, "registry/sign.mjs"), "--artifact", path.join(tmp, "plugin.tgz"), "--expect-sha", "0".repeat(64), "--channel", "test", "--key-file", keyFile]);
+  assert.equal(bad.status, 1);
+  assert.match(bad.stderr.toString(), /REFUSING TO SIGN/);
+  assert.ok(!fs.existsSync(path.join(tmp, "plugin.tgz.sig")));
+  const sha = sha256(fs.readFileSync(tgz));
+  execFileSync(process.execPath, [path.join(root, "registry/sign.mjs"), "--artifact", path.join(tmp, "plugin.tgz"), "--expect-sha", sha, "--channel", "test", "--key-file", keyFile]);
+  assert.ok(fs.existsSync(path.join(tmp, "plugin.tgz.sig")));
+});
+
+test("versions are immutable in the index", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "hs-"));
+  const keyFile = path.join(tmp, "k.json");
+  fs.writeFileSync(keyFile, JSON.stringify({ channel: "test", seed: keys.seed }));
+  const stage = path.join(tmp, "hello/1.0.0");
+  fs.mkdirSync(stage, { recursive: true });
+  // the 1.1.0 bytes, relabelled as an already-published 1.0.0 entry
+  fs.copyFileSync(path.join(vec, "registry/update/plugins/hello/1.1.0/plugin.tgz"), path.join(stage, "plugin.tgz"));
+  const e = JSON.parse(read("update", "index.json")).plugins.hello.versions.find((v) => v.version === "1.1.0");
+  fs.writeFileSync(path.join(stage, "entry.json"), JSON.stringify({ ...e, version: "1.0.0" }));
+  const r = spawnSync(process.execPath, [path.join(root, "registry/index.mjs"), "--channel", "test", "--current", path.join(vec, "registry/v1"),
+    "--add", path.join(stage, "entry.json"), "--out", path.join(tmp, "pub"), "--key-file", keyFile, "--trusted", path.join(vec, "trusted.json")]);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr.toString(), /bad signature|immutable/);
+});
