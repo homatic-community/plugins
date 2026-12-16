@@ -1,0 +1,95 @@
+# Every PR and every push to main. Runs untrusted PR code, so: no secrets, read-only token, no caches, no
+# install scripts. Plugin tests (which execute plugin code) run in their own job that uploads nothing.
+# The `build` job records each plugin's sha256; the release workflow rebuilds and must get the same bytes.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run registry:test
+
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm audit signatures
+      - name: Version bumps and changed files
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node registry/check-pr.mjs --base "$BASE_SHA"
+      - name: Pack (validate + build with the pinned CLI)
+        run: node registry/pack.mjs --channel staging --out out
+      - name: Pack again; must be byte-identical
+        run: |
+          node registry/pack.mjs --channel staging --out out2 >/dev/null
+          diff out/build.json out2/build.json
+          { echo '### Plugin builds'; echo; echo '| Plugin | sha256 | bytes |'; echo '| --- | --- | --- |';
+            node -e 'for (const b of require("./out/build.json")) console.log(`| ${b.id}@${b.version} | \`${b.sha256}\` | ${b.size} |`)'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Prod rules (DEBUG-only profiles, reserved permissions)
+        run: node registry/each.mjs validate --prod || echo "::warning::some plugins can only be published to staging"
+      - name: Permission diff (data only; commented by perm-diff.yml)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          node registry/perm-diff.mjs collect --base "$BASE_SHA" > perm-diff.json
+          echo "$PR_NUMBER" > pr-number.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build
+          path: out/build.json
+          retention-days: 30
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'pull_request'
+        with:
+          name: perm-diff
+          path: |
+            perm-diff.json
+            pr-number.txt
+          retention-days: 7
+
+  secrets:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: .github/scripts/gitleaks.sh

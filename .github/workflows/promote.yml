@@ -1,0 +1,155 @@
+# Promote a staging version to prod: the SAME bytes, re-checked against prod rules, signed with the prod key
+# after a required reviewer approves the plugin-signing environment.
+name: promote
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: Plugin id
+        required: true
+      version:
+        description: Version (x.y.z) already on staging
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: registry-prod
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      sha: ${{ steps.check.outputs.sha }}
+      current: ${{ steps.current.outputs.dir }}
+    steps:
+      - name: Inputs
+        env:
+          ID: ${{ inputs.id }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$ID" =~ ^[a-z][a-z0-9-]{1,39}$ ]] || { echo "::error::bad id"; exit 1; }
+          [[ "$VERSION" =~ ^[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}$ ]] || { echo "::error::bad version"; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.id }}@${{ inputs.version }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - name: Staging artifact, verified like the app
+        env:
+          ID: ${{ inputs.id }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          .github/scripts/fetch-index.sh staging staging >/dev/null
+          base="https://plugins.homatic.app/registry/staging/plugins/$ID/$VERSION"
+          mkdir -p "staging/plugins/$ID/$VERSION"
+          curl -fsS -o "staging/plugins/$ID/$VERSION/plugin.tgz" "$base/plugin.tgz"
+          curl -fsS -o "staging/plugins/$ID/$VERSION/plugin.tgz.sig" "$base/plugin.tgz.sig"
+          node registry/verify.mjs staging --channel staging
+      - name: Prod rules, and the tag rebuilds to the same bytes
+        id: check
+        env:
+          ID: ${{ inputs.id }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          node registry/pack.mjs --channel prod --out out "$ID"
+          rebuilt=$(node -p 'require("./out/build.json")[0].sha256')
+          staged=$(sha256sum "staging/plugins/$ID/$VERSION/plugin.tgz" | cut -d' ' -f1)
+          [ "$rebuilt" = "$staged" ] || { echo "::error::rebuild $rebuilt ≠ staging $staged"; exit 1; }
+          mkdir -p "promote/$ID/$VERSION"
+          cp "staging/plugins/$ID/$VERSION/plugin.tgz" "promote/$ID/$VERSION/"
+          echo "sha=$staged" >> "$GITHUB_OUTPUT"
+          echo "Promoting **$ID@$VERSION** \`$staged\`" >> "$GITHUB_STEP_SUMMARY"
+      - id: current
+        run: echo "dir=$(.github/scripts/fetch-index.sh prod current)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: promote-input
+          path: |
+            promote/
+            current/
+          retention-days: 7
+
+  sign:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    environment: plugin-signing
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --workspaces=false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: promote-input
+          path: .
+      - name: Sign with the prod key
+        env:
+          HOMATIC_SIGNING_KEY: ${{ secrets.HOMATIC_SIGNING_KEY }}
+          ID: ${{ inputs.id }}
+          VERSION: ${{ inputs.version }}
+          SHA: ${{ needs.prepare.outputs.sha }}
+          CURRENT: ${{ needs.prepare.outputs.current }}
+        run: |
+          d="promote/$ID/$VERSION"
+          node registry/sign.mjs --artifact "$d/plugin.tgz" --expect-sha "$SHA" --channel prod
+          node registry/index.mjs --channel prod --current "$CURRENT" --add "$d/entry.json" --out publish
+          mkdir -p "publish/plugins/$ID/$VERSION"
+          cp "$d/plugin.tgz" "$d/plugin.tgz.sig" "publish/plugins/$ID/$VERSION/"
+          node registry/verify.mjs publish --channel prod
+          node registry/catalog.mjs --index publish/index.json --out site
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: publish
+          path: |
+            publish/
+            site/
+          retention-days: 7
+
+  publish:
+    needs: sign
+    runs-on: ubuntu-24.04
+    environment: r2-publish
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: main
+          sparse-checkout: .github/scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: publish
+          path: .
+      - name: Upload to R2
+        env:
+          CHANNEL: prod
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: .github/scripts/r2-publish.sh
+      - name: Mark the GitHub Release as prod
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ inputs.id }}@${{ inputs.version }}
+          SHA: ${{ needs.prepare.outputs.sha }}
+        run: |
+          gh release edit "$TAG" -R "$REPO" --prerelease=false --notes "Published to prod. sha256: $SHA"

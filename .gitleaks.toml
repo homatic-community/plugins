@@ -1,0 +1,7 @@
+# test-vectors/ holds throwaway Ed25519 test keys on purpose (shared with the app's tests). Nothing else is exempt.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Throwaway test-vector keys"
+paths = ['''^test-vectors/''']

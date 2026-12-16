@@ -1,0 +1,95 @@
+# Emergency revocation: re-signs the channel's index with the revocation added. Afterwards add the same entry
+# to registry/revocations.json in a PR, so every future index carries it too (index.mjs merges both).
+name: revoke
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: Plugin id
+        required: true
+      version:
+        description: Version (x.y.z) or * for all versions
+        required: true
+      reason:
+        description: Shown to users ("Removed by Homatic - <reason>"), max 200 characters
+        required: true
+      channel:
+        description: Channel
+        type: choice
+        options: [staging, prod]
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: registry-${{ inputs.channel }}
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    runs-on: ubuntu-24.04
+    environment: ${{ inputs.channel == 'prod' && 'plugin-signing' || 'plugin-signing-staging' }}
+    permissions:
+      contents: read
+    steps:
+      - name: Inputs
+        env:
+          ID: ${{ inputs.id }}
+          VERSION: ${{ inputs.version }}
+          REASON: ${{ inputs.reason }}
+        run: |
+          [[ "$ID" =~ ^[a-z][a-z0-9-]{1,39}$ ]] || { echo "::error::bad id"; exit 1; }
+          [[ "$VERSION" == "*" || "$VERSION" =~ ^[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}$ ]] || { echo "::error::bad version"; exit 1; }
+          [ ${#REASON} -ge 1 ] && [ ${#REASON} -le 200 ] || { echo "::error::reason must be 1-200 characters"; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --workspaces=false
+      - name: Re-sign the index with the revocation
+        env:
+          HOMATIC_SIGNING_KEY: ${{ secrets.HOMATIC_SIGNING_KEY }}
+          CHANNEL: ${{ inputs.channel }}
+          ID: ${{ inputs.id }}
+          VERSION: ${{ inputs.version }}
+          REASON: ${{ inputs.reason }}
+        run: |
+          current=$(.github/scripts/fetch-index.sh "$CHANNEL" current)
+          [ "$current" != none ] || { echo "::error::$CHANNEL has no index"; exit 1; }
+          node registry/index.mjs --channel "$CHANNEL" --current current --revoke "$ID@$VERSION:$REASON" --out publish
+          node registry/verify.mjs publish --channel "$CHANNEL"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: publish
+          path: publish/
+          retention-days: 7
+
+  publish:
+    needs: sign
+    runs-on: ubuntu-24.04
+    environment: r2-publish
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: main
+          sparse-checkout: .github/scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: publish
+          path: publish
+      - name: Upload the index
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: .github/scripts/r2-publish.sh

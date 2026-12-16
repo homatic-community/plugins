@@ -1,7 +1,7 @@
 # __NAME__
 
 ```yaml
-type: custom:__ID__-card
+type: custom:__ID__
 entity: sensor.example
 title: Optional title
 ```

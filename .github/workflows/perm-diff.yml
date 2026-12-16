@@ -1,0 +1,55 @@
+# Posts ci.yml's permission diff on the PR. Runs with a write token, so it must never execute PR code:
+# it checks out main (trusted scripts), treats the downloaded artifact as hostile data, and escapes
+# everything it prints (registry/perm-diff.mjs comment). The PR number from the artifact is only trusted
+# after it is confirmed to be an open PR whose head is the commit CI ran on.
+name: perm-diff
+
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      pull-requests: write
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: main
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: perm-diff
+          path: untrusted
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          pr=$(tr -dc '0-9' < untrusted/pr-number.txt | head -c 10)
+          [ -n "$pr" ] || { echo "no PR number"; exit 0; }
+          head=$(gh api "repos/$REPO/pulls/$pr" --jq 'select(.state == "open") | .head.sha')
+          [ "$head" = "$HEAD_SHA" ] || { echo "PR $pr isn't open at $HEAD_SHA; not commenting"; exit 0; }
+          node registry/perm-diff.mjs comment untrusted/perm-diff.json > comment.md
+          marker='<!-- homatic-perm-diff -->'
+          printf '%s\n%s\n' "$marker" "$(cat comment.md)" > body.md
+          existing=$(gh api "repos/$REPO/issues/$pr/comments" --paginate --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -1)
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$existing" -F body=@body.md >/dev/null
+          else
+            gh api "repos/$REPO/issues/$pr/comments" -F body=@body.md >/dev/null
+          fi

@@ -1,0 +1,9 @@
+# Maintainer review for anything that affects how every plugin is built, signed or published.
+*                @istvanmakary
+/.github/        @istvanmakary
+/registry/       @istvanmakary
+/keys/           @istvanmakary
+/templates/      @istvanmakary
+/test-vectors/   @istvanmakary
+/package.json    @istvanmakary
+/package-lock.json @istvanmakary
