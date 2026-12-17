@@ -58,22 +58,25 @@ write(path.join(out, "signatures.json"), JSON.stringify({
 
 function flip(b64) { const b = Buffer.from(b64, "base64"); b[5] ^= 1; return b.toString("base64"); }
 
-// --- hello 1.0.0 and 1.1.0 artifacts ----------------------------------------------------------------------
+// --- hello 1.0.0 and 1.1.0, scheduler artifacts -----------------------------------------------------------
 const node = process.execPath;
 const run = (script, args) => execFileSync(node, [path.join(root, "registry", script), ...args], { cwd: root, stdio: ["ignore", "pipe", "inherit"] }).toString();
 
-function variant(version) {
-  const dir = path.join(tmp, `hello-${version}`);
-  fs.cpSync(path.join(root, "plugins/hello"), dir, { recursive: true, filter: (s) => !s.includes("/dist") && !s.includes("node_modules") });
-  if (version !== "1.0.0") {
-    // 1.1.0 = 1.0.0 + an "Off" button (light.turn_off): the permission expansion that needs re-consent.
+function variant(version, id = "hello") {
+  const dir = path.join(tmp, `${id}-${version}`);
+  fs.cpSync(path.join(root, "plugins", id), dir, { recursive: true, filter: (s) => !s.includes("/dist") && !s.includes("node_modules") });
+  if (id === "hello") {
+    // The vectors pin hello's versions, whatever plugins/hello is at now.
     const m = JSON.parse(fs.readFileSync(path.join(dir, "manifest.json"), "utf8"));
     m.version = version;
-    m.permissions.services = ["light.toggle", "light.turn_off"];
+    // 1.1.0 = 1.0.0 + an "Off" button (light.turn_off): the permission expansion that needs re-consent.
+    if (version !== "1.0.0") m.permissions.services = ["light.toggle", "light.turn_off"];
     fs.writeFileSync(path.join(dir, "manifest.json"), JSON.stringify(m, null, 2) + "\n");
     const pkg = JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8"));
     pkg.version = version;
     fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify(pkg, null, 2) + "\n");
+  }
+  if (id === "hello" && version !== "1.0.0") {
     const src = path.join(dir, "src/index.tsx");
     const s = fs.readFileSync(src, "utf8");
     const anchor = "        <Toggle\n";
@@ -83,7 +86,7 @@ function variant(version) {
   execFileSync(node, [path.join(root, "node_modules/@homatic/cli/bin/homatic.mjs"), "build", dir], { stdio: "ignore" });
   const r = execFileSync(node, [path.join(root, "node_modules/@homatic/cli/bin/homatic.mjs"), "pack", dir]).toString();
   const file = r.split("\n")[0];
-  const staged = path.join(tmp, "stage", "hello", version);
+  const staged = path.join(tmp, "stage", id, version);
   fs.mkdirSync(staged, { recursive: true });
   fs.copyFileSync(file, path.join(staged, "plugin.tgz"));
   run("sign.mjs", ["--artifact", path.join(staged, "plugin.tgz"), "--expect-sha", sha256(fs.readFileSync(file)), "--channel", "test", "--key-file", keyFile, "--now", NOW]);
@@ -91,6 +94,8 @@ function variant(version) {
 }
 const e100 = variant("1.0.0");
 const e110 = variant("1.1.0");
+const scheduler = JSON.parse(fs.readFileSync(path.join(root, "plugins/scheduler/manifest.json"), "utf8")).version;
+const eSched = variant(scheduler, "scheduler");
 
 // --- registry scenarios -------------------------------------------------------------------------------------
 const reg = (name) => path.join(out, "registry", name);
@@ -113,8 +118,8 @@ const copyArtifacts = (from, to) => fs.cpSync(path.join(reg(from), "plugins"), p
 
 // sequence 1: rollback base; then v1 (2), update (3), revoked (4)
 index("rollback", { add: [e100] });
-index("v1", { from: reg("rollback"), add: [e100] });
-index("update", { from: reg("v1"), add: [e100, e110] });
+index("v1", { from: reg("rollback"), add: [e100, eSched] });
+index("update", { from: reg("v1"), add: [e100, e110, eSched] });
 index("revoked", { from: reg("update"), revoke: ["hello@1.0.0:Test revocation: unsafe behaviour", "hello@1.1.0:Test revocation: unsafe behaviour"] });
 copyArtifacts("update", "revoked");
 index("expired", { add: [e100], expires: "2026-11-30T00:00:00Z", now: "2026-11-23T00:00:00Z" });
