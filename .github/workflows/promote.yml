@@ -166,7 +166,7 @@ jobs:
           node registry/index.mjs --channel prod --current "$current" "${adds[@]}" --out publish
           node registry/verify.mjs publish --channel prod
           node registry/catalog.mjs --index publish/index.json --out site
-          # Previews of the plugins in the prod index (plugin pages link /storybook/#<id> and each /storybook/#<id>/<story>)
+          # Previews of the plugins in the prod index (plugin pages link /storybook/#<id>)
           npx homatic storybook --plugins plugins --out site/storybook --only "$(node -p 'Object.keys(require("./publish/index.json").plugins).join(",")')"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
