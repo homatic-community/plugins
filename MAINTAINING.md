@@ -66,7 +66,14 @@ new public key in an app release **before** signing with it.
 
 ## Revoking
 
-Run the `revoke` workflow, then add the same entry to `registry/revocations.json` in a PR.
+Run the `revoke` workflow, then add the same entry to `registry/revocations.json` in a PR. For prod, run
+`catalog` afterwards so the plugin's page shows the removal.
+
+## Rebuilding the catalog
+
+`promote` rebuilds the catalog pages and storybook with every promotion. For changes that promote nothing
+(catalog or storybook code, a new story, a revocation), run the `catalog` workflow: it rebuilds both from `main`
+and the current prod index and uploads only the site files, through the `registry-prod` environment.
 
 ## Reviewing a plugin PR
 

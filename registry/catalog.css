@@ -18,3 +18,4 @@ pre { overflow-x: auto; padding: .75rem; background: rgba(127,127,127,.12); bord
 .plugin dl ul { margin: 0; padding-left: 1.1rem; }
 .version { color: gray; font-size: .9rem; font-weight: normal; }
 .more { margin: .5rem 0 0; }
+.stories { margin: .25rem 0 0; padding-left: 1.1rem; }

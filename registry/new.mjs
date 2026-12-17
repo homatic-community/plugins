@@ -12,8 +12,8 @@ if (fs.existsSync(dest)) { console.error(`plugins/${id} exists`); process.exit(1
 const name = opt("--name", id.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" "));
 const author = opt("--author", "Your Name");
 fs.cpSync(path.join(root, "templates/plugin"), dest, { recursive: true });
-for (const f of ["manifest.json", "package.json", "src/index.tsx", "test/card.test.tsx", "README.md"]) {
+for (const f of ["manifest.json", "package.json", "src/index.tsx", "test/card.test.tsx", "stories.tsx", "README.md"]) {
   const p = path.join(dest, f);
   fs.writeFileSync(p, fs.readFileSync(p, "utf8").replaceAll("__ID__", id).replaceAll("__NAME__", name).replaceAll("__AUTHOR__", author));
 }
-console.log(`plugins/${id} created. Next:\n  npm install\n  npx vitest run plugins/${id}\n  npx homatic build plugins/${id} && npx homatic validate plugins/${id}`);
+console.log(`plugins/${id} created. Next:\n  npm install\n  npx vitest run plugins/${id}\n  npm run storybook   (http://localhost:6006)\n  npx homatic build plugins/${id} && npx homatic validate plugins/${id}`);
