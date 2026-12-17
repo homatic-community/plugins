@@ -69,7 +69,8 @@ export function permissionLines(e) {
 
 const revokedFor = (index, id, version) => index.revoked.find((r) => r.id === id && (r.version === version || r.version === "*"));
 
-export function page(e, readme, revoked) {
+/// `preview`: the plugin's id when it has stories in the storybook (/storybook/#<id>).
+export function page(e, readme, revoked, preview = null) {
   const perms = permissionLines(e);
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -89,7 +90,8 @@ ${revoked ? `<p class="revoked">Removed by Homatic: ${esc(revoked.reason)}</p>` 
 <dt>License</dt><dd>${esc(e.license)}</dd>
 <dt>Source</dt><dd><a href="${esc(e.source)}" rel="nofollow noopener noreferrer">${esc(new URL(e.source).host)}${esc(new URL(e.source).pathname)}</a></dd>
 <dt>Card types</dt><dd>${e.cardTypes.map((t) => `<code>${esc(t)}</code>`).join(" ")}</dd>
-<dt>SHA-256</dt><dd><code>${esc(e.sha256)}</code></dd>
+${preview ? `<dt>Preview</dt><dd><a href="../storybook/#${esc(preview)}">See the card in the storybook</a></dd>
+` : ""}<dt>SHA-256</dt><dd><code>${esc(e.sha256)}</code></dd>
 </dl>
 <h2>Permissions</h2>
 <ul>${perms.map((x) => `<li>${x}</li>`).join("") || "<li>None</li>"}</ul>
@@ -158,7 +160,8 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     const readmeFile = path.join(root, "plugins", id, "README.md");
     const readme = fs.existsSync(readmeFile) ? fs.readFileSync(readmeFile, "utf8") : "";
     fs.mkdirSync(path.join(out, id), { recursive: true });
-    fs.writeFileSync(path.join(out, id, "index.html"), page(latest, readme, revokedFor(index, id, latest.version)));
+    const preview = fs.existsSync(path.join(root, "plugins", id, "stories.tsx")) ? id : null;
+    fs.writeFileSync(path.join(out, id, "index.html"), page(latest, readme, revokedFor(index, id, latest.version), preview));
   }
   fs.writeFileSync(path.join(out, "index.html"), listPage(index));
   console.log(`catalog: ${Object.keys(index.plugins).length} plugin page(s) in ${out}`);

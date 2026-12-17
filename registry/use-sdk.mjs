@@ -14,7 +14,7 @@ if (!arg || !(arg === "--local" || /^v\d+\.\d+\.\d+$/.test(arg))) {
 const root = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
 const file = path.join(root, "package.json");
 const pkg = JSON.parse(fs.readFileSync(file, "utf8"));
-const names = ["cli", "renderer", "sdk", "testing", "runtime"];
+const names = ["cli", "renderer", "sdk", "testing", "storybook", "runtime"];
 
 const spec = (n) => arg === "--local"
   ? `file:../homatic-sdk/packages/${n}`

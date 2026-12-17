@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { canonical, verify, loadTrusted, verifyIndex, verifyArtifact, isRevoked, sha256, artifactPayload } from "../lib.mjs";
-import { listPage } from "../catalog.mjs";
+import { listPage, page } from "../catalog.mjs";
 import { planPromote } from "../plan-promote.mjs";
 
 const root = path.resolve(import.meta.dirname, "../..");
@@ -99,6 +99,13 @@ test("catalog list page escapes plugin fields and lists every plugin", () => {
   assert.match(html, /<li>None<\/li>/);
   assert.equal((html.match(/<script/g) ?? []).length, 1, "only search.js");
   assert.match(html, /2 plugins/);
+});
+
+test("plugin page links the storybook preview only when the plugin has stories", () => {
+  const e = { id: "hello", name: "Hello", version: "1.0.0", published: "2026-12-01", description: "d", author: { name: "A" },
+    license: "MIT", source: "https://github.com/homatic-community/plugins", cardTypes: ["custom:hello-card"], sha256: "00", permissions: {} };
+  assert.match(page(e, "", undefined, "hello"), /<a href="\.\.\/storybook\/#hello">/);
+  assert.doesNotMatch(page(e, "", undefined), /storybook/);
 });
 
 test("promote plan: staging versions on main that prod doesn't have", () => {
