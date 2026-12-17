@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { canonical, verify, loadTrusted, verifyIndex, verifyArtifact, isRevoked, sha256, artifactPayload } from "../lib.mjs";
-import { listPage, page } from "../catalog.mjs";
+import { listPage, page, storyNames } from "../catalog.mjs";
 import { planPromote } from "../plan-promote.mjs";
 
 const root = path.resolve(import.meta.dirname, "../..");
@@ -101,11 +101,20 @@ test("catalog list page escapes plugin fields and lists every plugin", () => {
   assert.match(html, /2 plugins/);
 });
 
-test("plugin page links the storybook preview only when the plugin has stories", () => {
+test("plugin page links the storybook preview and each story only when the plugin has stories", () => {
   const e = { id: "hello", name: "Hello", version: "1.0.0", published: "2026-12-01", description: "d", author: { name: "A" },
     license: "MIT", source: "https://github.com/homatic-community/plugins", cardTypes: ["custom:hello-card"], sha256: "00", permissions: {} };
-  assert.match(page(e, "", undefined, "hello"), /<a href="\.\.\/storybook\/#hello">/);
+  const html = page(e, "", undefined, { id: "hello", stories: ["Lamp on", "Fűtés <off>"] });
+  assert.match(html, /<a href="\.\.\/storybook\/#hello">/);
+  assert.match(html, /<a href="\.\.\/storybook\/#hello\/lamp-on">Lamp on<\/a>/);
+  assert.match(html, /<a href="\.\.\/storybook\/#hello\/futes-off">Fűtés &lt;off&gt;<\/a>/);
   assert.doesNotMatch(page(e, "", undefined), /storybook/);
+});
+
+test("story names come from the plugin's stories.tsx", async () => {
+  const names = await storyNames(path.join(import.meta.dirname, "../../plugins/scheduler/stories.tsx"));
+  assert.equal(names[0], "List");
+  assert.ok(names.includes("Editor: presets and conditions"));
 });
 
 test("promote plan: staging versions on main that prod doesn't have", () => {

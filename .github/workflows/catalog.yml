@@ -1,0 +1,71 @@
+# Rebuild the catalog pages and storybook from main and the current prod index, without promoting anything:
+# for catalog/storybook changes on main, a story added to a plugin, or showing a revocation on the plugin's page.
+# Nothing is signed and the index is not touched; only the site files (registry-publish.sh SITE_ONLY) are uploaded.
+#
+# Trust boundaries:
+#   build   – no secrets; verifies the prod index like the app, builds site/ from it.
+#   publish – environment registry-prod (main only); uploads site/ through the registry Worker.
+name: catalog
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: registry-prod
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: vars.REGISTRY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --workspaces=false
+      - name: Catalog and storybook from the prod index
+        run: |
+          current=$(.github/scripts/fetch-index.sh prod current)
+          [ "$current" != none ] || { echo "::error::prod has no index"; exit 1; }
+          node registry/verify.mjs current --channel prod
+          node registry/catalog.mjs --index current/index.json --out site
+          # Previews of the plugins in the prod index (plugin pages link /storybook/#<id> and each /storybook/#<id>/<story>)
+          npx homatic storybook --plugins plugins --out site/storybook --only "$(node -p 'Object.keys(require("./current/index.json").plugins).join(",")')"
+          { echo '### Catalog'; find site -type f | sort | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: site/
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment: registry-prod
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: main
+          sparse-checkout: .github/scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: site
+      - name: Upload the catalog
+        env:
+          CHANNEL: prod
+          SITE_ONLY: "true"
+          REGISTRY_UPLOAD_TOKEN: ${{ secrets.REGISTRY_UPLOAD_TOKEN }}
+        run: .github/scripts/registry-publish.sh
