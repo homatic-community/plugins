@@ -50,6 +50,10 @@ npx homatic validate plugins/my-card --prod
 ```
 
 - Test every option your README documents, missing config, `unavailable` entities and failed service calls.
+- Add a story to `plugins/my-card/stories.tsx` for every documented config option and every error state, and look
+  at them with `npm run storybook` (http://localhost:6006, light/dark, English/Hungarian). CI renders every
+  story, and the public catalog links to them as the plugin's preview. See
+  [storybook](https://github.com/homatic-community/sdk/blob/main/docs/storybook.md).
 - `validate` is what CI runs. You can't add npm scripts other than `test`, and dependencies must have exact
   versions.
 - Keep the bundle small (256 KB limit). React and the SDK are provided by the app and don't count.

@@ -3,6 +3,7 @@
 // GET  /registry/<channel>/index.json(.sig)                       signed index (no-cache)
 // GET  /registry/<channel>/plugins/<id>/<version>/plugin.tgz(.sig) artifacts (immutable)
 // GET  /, /style.css, /search.js, /<id>/                          catalog pages (strict CSP, only search.js)
+// GET  /storybook/ (+ storybook.js, storybook.css)                 plugin previews (same CSP)
 // PUT  same paths, `Authorization: Bearer <token>`                CI uploads (release / promote / revoke)
 //
 // Upload tokens are per channel (Worker secrets UPLOAD_TOKEN_STAGING / UPLOAD_TOKEN_PROD): the staging token can
@@ -13,7 +14,7 @@
 const MAX_BYTES = 2 * 1024 * 1024;
 const ARTIFACT = /^registry\/(staging|prod)\/plugins\/[a-z][a-z0-9-]{1,39}\/\d{1,4}\.\d{1,4}\.\d{1,4}\/plugin\.tgz(\.sig)?$/;
 const INDEX = /^registry\/(staging|prod)\/index\.json(\.sig)?$/;
-const CATALOG = /^(index\.html|style\.css|search\.js|[a-z][a-z0-9-]{1,39}\/index\.html)$/;
+const CATALOG = /^(index\.html|style\.css|search\.js|[a-z][a-z0-9-]{1,39}\/index\.html|storybook\/(index\.html|storybook\.js|storybook\.css))$/;
 
 const SECURITY_HEADERS = {
   "x-content-type-options": "nosniff",

@@ -1,5 +1,6 @@
 // node registry/check-pr.mjs --base <sha>: every changed plugin bumped its version (higher than on base), and
 // nothing outside plugins/<id>/ changes a plugin's build (no new root dependencies without CODEOWNERS review).
+// README, CHANGELOG, tests and stories.tsx aren't in the package, so changing only those needs no bump.
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -17,7 +18,7 @@ for (const id of ids) {
   const head = JSON.parse(fs.readFileSync(f, "utf8"));
   let prev;
   try { prev = JSON.parse(execFileSync("git", ["show", `${base}:plugins/${id}/manifest.json`], { cwd: root, stdio: ["ignore", "pipe", "ignore"] }).toString()); } catch {}
-  const onlyDocs = changed.filter((c) => c.startsWith(`plugins/${id}/`)).every((c) => /\/(README|CHANGELOG)\.md$|\/test\//.test(c));
+  const onlyDocs = changed.filter((c) => c.startsWith(`plugins/${id}/`)).every((c) => /\/(README|CHANGELOG)\.md$|\/test\/|\/stories\.tsx?$/.test(c));
   if (prev && !onlyDocs && !gt(head.version, prev.version)) {
     console.error(`${id}: version ${head.version} must be higher than ${prev.version} (published versions are immutable)`);
     failed = true;
