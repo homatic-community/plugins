@@ -5,6 +5,7 @@
 // a fixed set of tags is produced (allow-list by construction). Strict CSP in a meta tag; the Worker sends the same.
 import fs from "node:fs";
 import path from "node:path";
+import { build } from "esbuild";
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -69,7 +70,17 @@ export function permissionLines(e) {
 
 const revokedFor = (index, id, version) => index.revoked.find((r) => r.id === id && (r.version === version || r.version === "*"));
 
-/// `preview`: the plugin's id when it has stories in the storybook (/storybook/#<id>).
+/// Same as the storybook's (sdk packages/storybook/src/web/app.ts): story links are /storybook/#<id>/<slug>.
+export const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/// The story names in a plugin's stories.tsx (bundled and imported, the same module the storybook renders).
+export async function storyNames(file) {
+  const r = await build({ entryPoints: [file], bundle: true, write: false, format: "esm", platform: "node", jsx: "automatic", logLevel: "silent" });
+  const mod = await import(`data:text/javascript;base64,${Buffer.from(r.outputFiles[0].text).toString("base64")}`);
+  return mod.default.map((s) => s.name);
+}
+
+/// `preview`: `{ id, stories }` when the plugin has stories in the storybook; each one links /storybook/#<id>/<slug>.
 export function page(e, readme, revoked, preview = null) {
   const perms = permissionLines(e);
   return `<!doctype html>
@@ -90,7 +101,8 @@ ${revoked ? `<p class="revoked">Removed by Homatic: ${esc(revoked.reason)}</p>` 
 <dt>License</dt><dd>${esc(e.license)}</dd>
 <dt>Source</dt><dd><a href="${esc(e.source)}" rel="nofollow noopener noreferrer">${esc(new URL(e.source).host)}${esc(new URL(e.source).pathname)}</a></dd>
 <dt>Card types</dt><dd>${e.cardTypes.map((t) => `<code>${esc(t)}</code>`).join(" ")}</dd>
-${preview ? `<dt>Preview</dt><dd><a href="../storybook/#${esc(preview)}">See the card in the storybook</a></dd>
+${preview ? `<dt>Preview</dt><dd><a href="../storybook/#${esc(preview.id)}">See the card in the storybook</a>
+<ul class="stories">${preview.stories.map((s) => `<li><a href="../storybook/#${esc(preview.id)}/${esc(slug(s))}">${esc(s)}</a></li>`).join("")}</ul></dd>
 ` : ""}<dt>SHA-256</dt><dd><code>${esc(e.sha256)}</code></dd>
 </dl>
 <h2>Permissions</h2>
@@ -160,7 +172,8 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     const readmeFile = path.join(root, "plugins", id, "README.md");
     const readme = fs.existsSync(readmeFile) ? fs.readFileSync(readmeFile, "utf8") : "";
     fs.mkdirSync(path.join(out, id), { recursive: true });
-    const preview = fs.existsSync(path.join(root, "plugins", id, "stories.tsx")) ? id : null;
+    const storiesFile = path.join(root, "plugins", id, "stories.tsx");
+    const preview = fs.existsSync(storiesFile) ? { id, stories: await storyNames(storiesFile) } : null;
     fs.writeFileSync(path.join(out, id, "index.html"), page(latest, readme, revokedFor(index, id, latest.version), preview));
   }
   fs.writeFileSync(path.join(out, "index.html"), listPage(index));
