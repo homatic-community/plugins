@@ -1,5 +1,9 @@
 # Hue Like Light Card
 
+> **Rewritten from scratch.** This plugin is a new implementation for the Homatic app, written from the original
+> card's documentation and configuration format. It contains no code from [hue-like-light-card](https://github.com/Gh61/lovelace-hue-like-light-card) (LGPL-2.1). Credits and the
+> original licence: [LICENSE-ORIGINAL](LICENSE-ORIGINAL).
+
 A native port of [hue-like-light-card](https://github.com/Gh61/lovelace-hue-like-light-card) (Gh61): a tile for one
 or more lights in the style of the Philips Hue app, with a brightness slider and a "Hue screen" for colours,
 colour temperature and scenes. It reads the same Lovelace config, so an existing `custom:hue-like-light-card`

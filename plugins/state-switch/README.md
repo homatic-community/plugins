@@ -1,5 +1,9 @@
 # State Switch
 
+> **Rewritten from scratch.** This plugin is a new implementation for the Homatic app, written from the original
+> card's documentation and configuration format. It contains no code from [state-switch](https://github.com/thomasloven/lovelace-state-switch) (MIT). Credits and the
+> original licence: [LICENSE-ORIGINAL](LICENSE-ORIGINAL).
+
 A native port of [state-switch](https://github.com/thomasloven/lovelace-state-switch) (Thomas Lovén): shows one of
 several cards depending on the state of an entity. It reads the same Lovelace config, so an existing
 `custom:state-switch` works as is, except for `hash`, `deviceID` and the transitions. The

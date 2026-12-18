@@ -1,5 +1,9 @@
 # Vertical Stack In Card
 
+> **Rewritten from scratch.** This plugin is a new implementation for the Homatic app, written from the original
+> card's documentation and configuration format. It contains no code from [vertical-stack-in-card](https://github.com/ofekashery/vertical-stack-in-card) (MIT). Credits and the
+> original licence: [LICENSE-ORIGINAL](LICENSE-ORIGINAL).
+
 A native port of [vertical-stack-in-card](https://github.com/ofekashery/vertical-stack-in-card) (Ofek Ashery):
 groups several cards into one. It reads the same Lovelace config, so an existing
 `custom:vertical-stack-in-card` works as is. Each child card is drawn by the app itself (`ChildCard`), with its own

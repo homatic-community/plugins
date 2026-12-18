@@ -1,5 +1,9 @@
 # Simple Swipe Card
 
+> **Rewritten from scratch.** This plugin is a new implementation for the Homatic app, written from the original
+> card's documentation and configuration format. It contains no code from [simple-swipe-card](https://github.com/nutteloost/simple-swipe-card) (MIT). Credits and the
+> original licence: [LICENSE-ORIGINAL](LICENSE-ORIGINAL).
+
 A native port of [simple-swipe-card](https://github.com/nutteloost/simple-swipe-card) (nutteloost): swipe between
 several cards. It reads the same Lovelace config, so an existing `custom:simple-swipe-card` works as is for the
 options marked "yes". The shown card is drawn by the app itself (`ChildCard`), with its own permissions.

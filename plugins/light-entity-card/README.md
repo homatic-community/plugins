@@ -1,5 +1,9 @@
 # Light Entity Card
 
+> **Rewritten from scratch.** This plugin is a new implementation for the Homatic app, written from the original
+> card's documentation and configuration format. It contains no code from [light-entity-card](https://github.com/ljmerza/light-entity-card) (MIT). Credits and the
+> original licence: [LICENSE-ORIGINAL](LICENSE-ORIGINAL).
+
 A native port of [light-entity-card](https://github.com/ljmerza/light-entity-card) (Leonardo Merza): control a light
 or switch with a toggle, brightness, colour temperature, white, speed and intensity sliders, a colour control and an
 effect list. It reads the same Lovelace config, so an existing `custom:light-entity-card` works as is for the

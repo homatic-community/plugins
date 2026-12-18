@@ -1,5 +1,9 @@
 # Template Entity Row
 
+> **Rewritten from scratch.** This plugin is a new implementation for the Homatic app, written from the original
+> card's documentation and configuration format. It contains no code from [template-entity-row](https://github.com/thomasloven/lovelace-template-entity-row) (MIT). Credits and the
+> original licence: [LICENSE-ORIGINAL](LICENSE-ORIGINAL).
+
 A native port of [template-entity-row](https://github.com/thomasloven/lovelace-template-entity-row) by Thomas
 Lovén: an `entities` card row whose icon, name, state, secondary text, colour and actions come from Home Assistant
 templates. It reads the same config, so existing rows work as they are.

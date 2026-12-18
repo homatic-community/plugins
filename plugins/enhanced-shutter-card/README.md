@@ -1,5 +1,12 @@
 # Enhanced Shutter Card
 
+> **Rewritten from scratch.** This plugin is a new implementation for the Homatic app, written from the original
+> card's documentation and configuration format. It contains no code from [enhanced-shutter-card](https://github.com/marcelhoogantink/enhanced-shutter-card) (GPL-3.0). Credits and the
+> original licence: [LICENSE-ORIGINAL](LICENSE-ORIGINAL).
+>
+> Like the original, this plugin is licensed under **GPL-3.0** (the full text is in `LICENSE-ORIGINAL`), unlike
+> the rest of this repository (MIT).
+
 A native port of [enhanced-shutter-card](https://github.com/marcelhoogantink/enhanced-shutter-card) (Marcel
 Hoogantink): shutters, blinds, awnings and curtains drawn as a window with a moving shutter, open / stop / close
 buttons, partial-open and tilt controls and sliders. It reads the same Lovelace config, so an existing
@@ -63,4 +70,4 @@ Tapping the window sets the position (the point you tap is where the shutter end
 ## Original license
 
 The original project is GPL-3.0 licensed; its notice is in [LICENSE-ORIGINAL](LICENSE-ORIGINAL). This plugin is a
-reimplementation and contains none of its code.
+reimplementation and contains none of its code; it is released under GPL-3.0 as well.

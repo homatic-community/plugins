@@ -1,5 +1,9 @@
 # Slider Entity Row
 
+> **Rewritten from scratch.** This plugin is a new implementation for the Homatic app, written from the original
+> card's documentation and configuration format. It contains no code from [slider-entity-row](https://github.com/thomasloven/lovelace-slider-entity-row) (MIT). Credits and the
+> original licence: [LICENSE-ORIGINAL](LICENSE-ORIGINAL).
+
 A native port of [slider-entity-row](https://github.com/thomasloven/lovelace-slider-entity-row) (Thomas Lovén): a
 row for an `entities` card with a slider. It reads the same Lovelace config, so an existing
 `custom:slider-entity-row` works as is for the options marked "yes".

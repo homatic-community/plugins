@@ -1,5 +1,9 @@
 # My Cards
 
+> **Rewritten from scratch.** This plugin is a new implementation for the Homatic app, written from the original
+> card's documentation and configuration format. It contains no code from [my-cards](https://github.com/AnthonMS/my-cards) (MIT). Credits and the
+> original licence: [LICENSE-ORIGINAL](LICENSE-ORIGINAL).
+
 A native port of [my-cards](https://github.com/AnthonMS/my-cards) (Anthon Mølgaard Steiness), a bundle of three cards:
 `custom:my-slider-v2` (a slider for lights, numbers, covers, fans, media players, switches and scripts),
 `custom:my-slider` (its first version) and `custom:my-button` (a button with a built-in slider). They read the same

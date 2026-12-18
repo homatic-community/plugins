@@ -1,5 +1,9 @@
 # RGB Light Card
 
+> **Rewritten from scratch.** This plugin is a new implementation for the Homatic app, written from the original
+> card's documentation and configuration format. It contains no code from [rgb-light-card](https://github.com/bokub/rgb-light-card) (MIT). Credits and the
+> original licence: [LICENSE-ORIGINAL](LICENSE-ORIGINAL).
+
 A native port of [rgb-light-card](https://github.com/bokub/rgb-light-card) (Boris K): a row of colour circles; a tap
 sets a light to that colour (`light.turn_on` with everything you wrote in the colour) or runs an action. It reads the
 same Lovelace config, so an existing `custom:rgb-light-card` works as is for the options marked "yes". It works as a

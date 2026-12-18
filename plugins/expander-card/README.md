@@ -1,5 +1,9 @@
 # Expander Card
 
+> **Rewritten from scratch.** This plugin is a new implementation for the Homatic app, written from the original
+> card's documentation and configuration format. It contains no code from [expander-card](https://github.com/MelleD/lovelace-expander-card) (Apache-2.0). Credits and the
+> original licence: [LICENSE-ORIGINAL](LICENSE-ORIGINAL).
+
 A native port of [expander-card](https://github.com/MelleD/lovelace-expander-card) (MelleD, after Alia5): a
 collapsible card that shows other cards when expanded. It reads the same Lovelace config, so an existing
 `custom:expander-card` works as is for the options marked "yes". The child cards are drawn by the app itself

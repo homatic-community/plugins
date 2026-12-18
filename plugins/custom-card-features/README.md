@@ -1,5 +1,9 @@
 # Custom Card Features
 
+> **Rewritten from scratch.** This plugin is a new implementation for the Homatic app, written from the original
+> card's documentation and configuration format. It contains no code from [custom-card-features](https://github.com/Nerwyn/custom-card-features) (Apache-2.0). Credits and the
+> original licence: [LICENSE-ORIGINAL](LICENSE-ORIGINAL).
+
 A native port of [custom-card-features](https://github.com/Nerwyn/custom-card-features) (Nerwyn): configurable
 buttons, dropdowns, inputs, selectors, sliders, spinboxes and toggles under a tile card (`featureTypes`), or in a
 `custom:custom-features-card`. It reads the same config, so an existing `type: custom:service-call` feature works

@@ -1,5 +1,9 @@
 # Stack In Card
 
+> **Rewritten from scratch.** This plugin is a new implementation for the Homatic app, written from the original
+> card's documentation and configuration format. It contains no code from [stack-in-card](https://github.com/custom-cards/stack-in-card) (MIT). Credits and the
+> original licence: [LICENSE-ORIGINAL](LICENSE-ORIGINAL).
+
 A native port of [stack-in-card](https://github.com/custom-cards/stack-in-card) (RomRider): groups several cards
 into one. It reads the same Lovelace config, so an existing `custom:stack-in-card` works as is. Each child card is
 drawn by the app itself (`ChildCard`), with its own permissions.

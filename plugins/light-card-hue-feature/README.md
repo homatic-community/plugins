@@ -1,5 +1,9 @@
 # Light Card Hue Feature
 
+> **Rewritten from scratch.** This plugin is a new implementation for the Homatic app, written from the original
+> card's documentation and configuration format. It contains no code from [light-card-hue-feature](https://github.com/silvanocerza/light-card-hue-feature) (Apache-2.0). Credits and the
+> original licence: [LICENSE-ORIGINAL](LICENSE-ORIGINAL).
+
 A native port of [light-card-hue-feature](https://github.com/silvanocerza/light-card-hue-feature) (Silvano Cerza): a
 hue slider under a light tile.
 

@@ -1,5 +1,9 @@
 # Slider Button Card
 
+> **Rewritten from scratch.** This plugin is a new implementation for the Homatic app, written from the original
+> card's documentation and configuration format. It contains no code from [slider-button-card](https://github.com/custom-cards/slider-button-card) (MIT). Credits and the
+> original licence: [LICENSE-ORIGINAL](LICENSE-ORIGINAL).
+
 A native port of [slider-button-card](https://github.com/custom-cards/slider-button-card) (mattieha / custom-cards):
 a button whose background is a slider, with an icon, name, state and an action button. It reads the same Lovelace
 config, so an existing `custom:slider-button-card` works as is for the options marked "yes".

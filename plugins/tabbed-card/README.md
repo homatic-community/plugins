@@ -1,5 +1,9 @@
 # Tabbed Card
 
+> **Rewritten from scratch.** This plugin is a new implementation for the Homatic app, written from the original
+> card's documentation and configuration format. It contains no code from [tabbed-card](https://github.com/kinghat/tabbed-card) (MIT). Credits and the
+> original licence: [LICENSE-ORIGINAL](LICENSE-ORIGINAL).
+
 A native port of [tabbed-card](https://github.com/kinghat/tabbed-card) (kinghat): one card at a time under a tab
 bar. It reads the same Lovelace config, so an existing `custom:tabbed-card` works as is. The selected tab's card is
 drawn by the app itself (`ChildCard`), with its own permissions.

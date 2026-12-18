@@ -1,5 +1,9 @@
 # Paper Buttons Row
 
+> **Rewritten from scratch.** This plugin is a new implementation for the Homatic app, written from the original
+> card's documentation and configuration format. It contains no code from [paper-buttons-row](https://github.com/jcwillox/lovelace-paper-buttons-row) (MIT). Credits and the
+> original licence: [LICENSE-ORIGINAL](LICENSE-ORIGINAL).
+
 A native port of [paper-buttons-row](https://github.com/jcwillox/lovelace-paper-buttons-row) (Joshua
 Cowie-Willox): a row of buttons for an `entities` card. It reads the same Lovelace config, so an existing
 `custom:paper-buttons-row` works as is for the options marked "yes".

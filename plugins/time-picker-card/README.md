@@ -1,5 +1,9 @@
 # Time Picker Card
 
+> **Rewritten from scratch.** This plugin is a new implementation for the Homatic app, written from the original
+> card's documentation and configuration format. It contains no code from [time-picker-card](https://github.com/GeorgeSG/lovelace-time-picker-card) (MIT). Credits and the
+> original licence: [LICENSE-ORIGINAL](LICENSE-ORIGINAL).
+
 A native port of [time-picker-card](https://github.com/GeorgeSG/lovelace-time-picker-card) (Georgi Gardev): set a
 `time` or `input_datetime` entity with hour, minute and (optional) second spinners and an AM/PM picker. It reads the
 same Lovelace config, so an existing `custom:time-picker-card` works as is for the options marked "yes".
