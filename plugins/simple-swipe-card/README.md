@@ -1,0 +1,60 @@
+# Simple Swipe Card
+
+A native port of [simple-swipe-card](https://github.com/nutteloost/simple-swipe-card) (nutteloost): swipe between
+several cards. It reads the same Lovelace config, so an existing `custom:simple-swipe-card` works as is for the
+options marked "yes". The shown card is drawn by the app itself (`ChildCard`), with its own permissions.
+
+```yaml
+type: custom:simple-swipe-card
+cards:
+  - type: weather-forecast
+    entity: weather.home
+  - type: entities
+    entities:
+      - sensor.temperature
+    pagination_icon: mdi:fire
+loop_mode: loopback
+enable_auto_swipe: true
+auto_swipe_interval: 5000
+state_entity: input_select.dashboard_cards
+```
+
+## Options
+
+| Option | Default | Supported | Notes |
+| --- | --- | --- | --- |
+| `cards` | required | yes | At most 50 |
+| `view_mode` | `single` | yes | `carousel` shows as many cards side by side as fit the card's width (`useLayout`); vertical swiping stays single. Swiping moves one card; the neighbours don't peek in partially |
+| `card_min_width` | `200` | yes | 50 to 500 points; the legacy `cards_visible` also works |
+| `carousel_alignment` | `start` | partly | `start`: the active card first; `center`: the active card in the middle of the cards shown. No partial peeking of neighbours (cards are whole) |
+| `auto_height` | `false` | yes | The card always takes the height of the shown card |
+| `show_pagination` | `true` | yes | Dots, or the card's `pagination_icon`; none for a single card |
+| `auto_hide_pagination` | `0` | partly | Hides the dots after the delay (up to 30 s) and a swipe brings them back; taps on the card itself aren't visible to plugins, so they don't |
+| `card_spacing` | `15` | partly | The gap between cards in carousel mode (0 to 64). In single mode there is no sliding, so it has no effect |
+| `loop_mode` | `none` | partly | `none` and `loopback` yes; `infinite` wraps around like `loopback` (no continuous scroll) |
+| `swipe_direction` | `horizontal` | yes | `vertical`: swipe up for the next card, dots at the side |
+| `swipe_behavior` | `single` | partly | `single` yes; `free` (several cards per swipe, infinite loop only) is not supported: the swipe gesture reports a direction only, not speed or distance; SDK gap |
+| `swipe_effect` | `slide` | no | Slide, fade, flip, cube... are animations; plugins can't animate, the card changes instantly |
+| `scroll_strategy` | `js` | no | Chooses how the browser scrolls; no counterpart |
+| `enable_auto_swipe` | `false` | yes | Pauses for five seconds after a manual swipe, ping-pong with `loop_mode: none` |
+| `auto_swipe_interval` | `2000` | yes | Milliseconds, at least 500. A Jinja template is rendered by Home Assistant (`useTemplate`); a JavaScript template (`[[[ ... ]]]`) isn't available (the app can't run JavaScript from the config) and is ignored with a note |
+| `enable_reset_after` | `false` | yes | Starts at the target card and returns to it after inactivity |
+| `reset_after_timeout` | `30000` | yes | Milliseconds, at least 5000; templates as above |
+| `reset_target_card` | `1` | yes | 1-based; templates as above |
+| `state_entity` | none | yes | `input_select` (option position) and `input_number` (1-based), two-way. Uses `input_select.select_option` / `input_number.set_value` |
+| `enable_backdrop_filter` | `false` | no | CSS `backdrop-filter` for card-mod; the app has no CSS |
+| `cards[].pagination_icon` | none | yes | Icon in place of that slide's dot |
+| `cards[].visibility` | none | yes | `state` (`state`, `state_not`), `numeric_state` (`above`, `below`), `screen` (`media_query`: width, height, orientation, `and`, `,`, `not`, in points), `user` (`users`: ids; at most 8 user conditions per card, the rest count as met), `and`, `or` |
+| Theme variables, card-mod pagination styling (all `--simple-swipe-card-*`) | | no | The app has no CSS variables; the dots use the theme's accent and secondary colours |
+
+## Permissions
+
+- The entities named in `state_entity` and in the cards' `visibility` conditions (read).
+- `input_select.select_option` and `input_number.set_value`, for `state_entity`.
+- Templates written in the config (the timing options).
+- Which of the users listed in `user` visibility conditions is the signed-in one (the card never learns the name).
+
+## Original license
+
+The original project is MIT licensed; its notice is in [LICENSE-ORIGINAL](LICENSE-ORIGINAL). This plugin is a
+reimplementation and contains none of its code.

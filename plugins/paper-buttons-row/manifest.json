@@ -1,0 +1,58 @@
+{
+  "id": "paper-buttons-row",
+  "name": "Paper Buttons Row",
+  "version": "0.1.0",
+  "description": "paper-buttons-row: a row of buttons in an entities card, with icons, names, states and tap, hold and double-tap actions.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/paper-buttons-row",
+  "cardTypes": [
+    "custom:paper-buttons-row"
+  ],
+  "rowTypes": [
+    "custom:paper-buttons-row"
+  ],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "buttons[]",
+        "buttons[].entity",
+        "buttons[].name.entity",
+        "buttons[].state.entity",
+        "buttons[].icon.entity",
+        "buttons[].image.entity",
+        "buttons[].tap_action.entity",
+        "buttons[].hold_action.entity",
+        "buttons[].double_tap_action.entity",
+        "base_config.entity"
+      ]
+    },
+    "services": [
+      "light.toggle",
+      "switch.toggle",
+      "fan.toggle",
+      "input_boolean.toggle",
+      "automation.toggle",
+      "script.toggle",
+      "scene.turn_on"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "buttons[].tap_action.perform_action",
+        "buttons[].tap_action.service",
+        "buttons[].hold_action.perform_action",
+        "buttons[].hold_action.service",
+        "buttons[].double_tap_action.perform_action",
+        "buttons[].double_tap_action.service",
+        "base_config.tap_action.perform_action",
+        "base_config.tap_action.service"
+      ]
+    },
+    "templates": true
+  }
+}

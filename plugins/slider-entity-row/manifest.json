@@ -1,0 +1,61 @@
+{
+  "id": "slider-entity-row",
+  "name": "Slider Entity Row",
+  "version": "0.1.0",
+  "description": "slider-entity-row: an entities-card row with a slider for lights, fans, covers, media players, climate, numbers, selects and timers.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/slider-entity-row",
+  "cardTypes": [
+    "custom:slider-entity-row"
+  ],
+  "rowTypes": [
+    "custom:slider-entity-row"
+  ],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "tap_action.entity"
+      ]
+    },
+    "services": [
+      "light.turn_on",
+      "light.turn_off",
+      "light.toggle",
+      "fan.toggle",
+      "humidifier.toggle",
+      "fan.set_percentage",
+      "fan.turn_on",
+      "fan.turn_off",
+      "humidifier.set_humidity",
+      "humidifier.turn_on",
+      "humidifier.turn_off",
+      "climate.set_temperature",
+      "water_heater.set_temperature",
+      "cover.set_cover_position",
+      "cover.set_cover_tilt_position",
+      "cover.open_cover",
+      "cover.close_cover",
+      "cover.stop_cover",
+      "media_player.volume_set",
+      "media_player.volume_mute",
+      "input_number.set_value",
+      "input_select.select_option",
+      "number.set_value",
+      "timer.start",
+      "timer.finish"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.perform_action",
+        "tap_action.service"
+      ]
+    }
+  }
+}

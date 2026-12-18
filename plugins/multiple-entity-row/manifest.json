@@ -1,0 +1,62 @@
+{
+  "id": "multiple-entity-row",
+  "name": "Multiple Entity Row",
+  "version": "0.1.0",
+  "description": "multiple-entity-row: an entities-card row showing several entity states and attributes next to the row's own, with formats, hiding rules and actions.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/multiple-entity-row",
+  "cardTypes": [
+    "custom:multiple-entity-row"
+  ],
+  "rowTypes": [
+    "custom:multiple-entity-row"
+  ],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "entities[]",
+        "entities[].entity",
+        "secondary_info.entity",
+        "hide_if.entity",
+        "entities[].hide_if.entity",
+        "secondary_info.hide_if.entity",
+        "tap_action.entity",
+        "hold_action.entity",
+        "double_tap_action.entity",
+        "entities[].tap_action.entity",
+        "entities[].hold_action.entity",
+        "entities[].double_tap_action.entity"
+      ]
+    },
+    "services": [
+      "light.toggle",
+      "switch.toggle",
+      "input_boolean.toggle",
+      "fan.toggle",
+      "automation.toggle",
+      "humidifier.toggle",
+      "media_player.toggle",
+      "remote.toggle"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.perform_action",
+        "tap_action.service",
+        "hold_action.perform_action",
+        "hold_action.service",
+        "entities[].tap_action.perform_action",
+        "entities[].tap_action.service",
+        "entities[].hold_action.perform_action",
+        "entities[].hold_action.service"
+      ]
+    },
+    "templates": true
+  }
+}

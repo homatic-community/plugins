@@ -1,0 +1,25 @@
+{
+  "id": "state-switch",
+  "name": "State Switch",
+  "version": "0.1.0",
+  "description": "state-switch: shows one of several cards depending on the state of an entity, with a default for states you don't list.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/state-switch",
+  "cardTypes": [
+    "custom:state-switch"
+  ],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity"
+      ]
+    },
+    "templates": true
+  }
+}

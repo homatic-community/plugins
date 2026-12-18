@@ -1,0 +1,12 @@
+{
+  "id": "vertical-stack-in-card",
+  "name": "Vertical Stack In Card",
+  "version": "0.1.0",
+  "description": "vertical-stack-in-card: groups several cards into one card without borders, stacked vertically or horizontally, with an optional title.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/vertical-stack-in-card",
+  "cardTypes": ["custom:vertical-stack-in-card"],
+  "sdk": "^0.2.0",
+  "permissions": {}
+}
