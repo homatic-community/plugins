@@ -1,0 +1,16 @@
+{
+  "id": "light-card-hue-feature",
+  "name": "Light Card Hue Feature",
+  "version": "0.1.0",
+  "description": "light-card-hue-feature: a hue slider as a tile card feature for lights that support colours.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/light-card-hue-feature",
+  "cardTypes": ["custom:light-color-hue"],
+  "featureTypes": ["custom:light-color-hue"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["entity"] },
+    "services": ["light.turn_on"]
+  }
+}

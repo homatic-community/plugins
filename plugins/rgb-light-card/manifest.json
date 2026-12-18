@@ -1,0 +1,21 @@
+{
+  "id": "rgb-light-card",
+  "name": "RGB Light Card",
+  "version": "0.1.0",
+  "description": "rgb-light-card: a row of colour circles that set a light to a colour, or run an action. As a card, an entities row or a tile feature.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/rgb-light-card",
+  "cardTypes": ["custom:rgb-light-card"],
+  "rowTypes": ["custom:rgb-light-card"],
+  "featureTypes": ["custom:rgb-light-card-feature"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": ["entity", "colors[].entity_id", "colors[].data.entity_id"]
+    },
+    "services": ["light.turn_on"],
+    "servicesFromConfig": { "keys": ["colors[].action", "colors[].service"] }
+  }
+}

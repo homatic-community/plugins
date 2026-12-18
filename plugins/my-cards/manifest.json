@@ -1,0 +1,80 @@
+{
+  "id": "my-cards",
+  "name": "My Cards",
+  "version": "0.1.0",
+  "description": "my-cards: a slider card (my-slider-v2 and the older my-slider) and a button card with a built-in slider for lights, covers, fans, numbers, media players and switches.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/my-cards",
+  "cardTypes": [
+    "custom:my-slider-v2",
+    "custom:my-slider",
+    "custom:my-button"
+  ],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "tap_action.target.entity_id",
+        "tap_action.data.entity_id",
+        "tap_action.service_data.entity_id",
+        "hold_action.target.entity_id",
+        "hold_action.data.entity_id",
+        "hold_action.service_data.entity_id",
+        "double_tap_action.target.entity_id",
+        "double_tap_action.data.entity_id",
+        "double_tap_action.service_data.entity_id",
+        "icon.tap_action.target.entity_id",
+        "icon.tap_action.data.entity_id",
+        "icon.tap_action.service_data.entity_id",
+        "icon.hold_action.target.entity_id",
+        "icon.hold_action.data.entity_id",
+        "icon.hold_action.service_data.entity_id",
+        "buttons.*.tap_action.target.entity_id",
+        "buttons.*.tap_action.data.entity_id",
+        "buttons.*.tap_action.service_data.entity_id"
+      ]
+    },
+    "services": [
+      "light.turn_on",
+      "light.turn_off",
+      "light.toggle",
+      "input_number.set_value",
+      "number.set_value",
+      "media_player.volume_set",
+      "media_player.media_seek",
+      "media_player.toggle",
+      "cover.set_cover_position",
+      "cover.set_cover_tilt_position",
+      "cover.toggle",
+      "fan.set_percentage",
+      "fan.set_preset_mode",
+      "fan.toggle",
+      "humidifier.set_humidity",
+      "switch.toggle",
+      "input_boolean.toggle",
+      "script.turn_on"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.perform_action",
+        "tap_action.service",
+        "hold_action.perform_action",
+        "hold_action.service",
+        "double_tap_action.perform_action",
+        "double_tap_action.service",
+        "icon.tap_action.perform_action",
+        "icon.tap_action.service",
+        "icon.hold_action.perform_action",
+        "icon.hold_action.service",
+        "buttons.*.tap_action.perform_action",
+        "buttons.*.tap_action.service"
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "slider-button-card",
+  "name": "Slider Button Card",
+  "version": "0.1.0",
+  "description": "slider-button-card: a button with a built-in slider for lights, switches, fans, covers, media players, numbers, climate and more.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/slider-button-card",
+  "cardTypes": ["custom:slider-button-card"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "icon.tap_action.service_data.entity_id",
+        "icon.tap_action.target.entity_id",
+        "action_button.tap_action.service_data.entity_id",
+        "action_button.tap_action.target.entity_id"
+      ]
+    },
+    "services": [
+      "light.turn_on", "light.turn_off", "light.toggle",
+      "switch.turn_on", "switch.turn_off", "switch.toggle",
+      "input_boolean.turn_on", "input_boolean.turn_off", "input_boolean.toggle",
+      "automation.turn_on", "automation.turn_off", "automation.toggle",
+      "fan.set_percentage", "fan.turn_on", "fan.turn_off", "fan.toggle",
+      "cover.set_cover_position", "cover.set_cover_tilt_position", "cover.open_cover", "cover.close_cover", "cover.toggle",
+      "input_number.set_value", "number.set_value",
+      "media_player.volume_set", "media_player.volume_mute", "media_player.toggle",
+      "climate.set_temperature"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "icon.tap_action.service",
+        "icon.tap_action.perform_action",
+        "action_button.tap_action.service",
+        "action_button.tap_action.perform_action"
+      ]
+    }
+  }
+}
