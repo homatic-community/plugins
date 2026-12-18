@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
-import { canonical, verify, loadTrusted, verifyIndex, verifyArtifact, isRevoked, sha256, artifactPayload } from "../lib.mjs";
+import { canonical, verify, loadTrusted, verifyIndex, verifyArtifact, isRevoked, sha256, artifactPayload, entryFromManifest } from "../lib.mjs";
 import { listPage, page } from "../catalog.mjs";
 import { planPromote } from "../plan-promote.mjs";
 
@@ -84,6 +84,15 @@ test("versions are immutable in the index", () => {
     "--add", path.join(stage, "entry.json"), "--out", path.join(tmp, "pub"), "--key-file", keyFile, "--trusted", path.join(vec, "trusted.json")]);
   assert.notEqual(r.status, 0);
   assert.match(r.stderr.toString(), /bad signature|immutable/);
+});
+
+test("index entry carries row and feature types from the manifest, omits them when absent", () => {
+  const m = { id: "x", version: "1.0.0", cardTypes: ["custom:x-card"], rowTypes: ["custom:x-row"], featureTypes: ["custom:x-feature"], sdk: "^0.2.0", permissions: {} };
+  const meta = { channel: "prod", sha256: "00", size: 1, kid: "k", sig: "s", published: "2026-12-01", catalogBase: "https://c" };
+  const e = entryFromManifest(m, meta);
+  assert.deepEqual([e.rowTypes, e.featureTypes], [["custom:x-row"], ["custom:x-feature"]]);
+  const bare = canonical(entryFromManifest({ ...m, rowTypes: undefined, featureTypes: undefined }, meta));
+  assert.doesNotMatch(bare, /rowTypes|featureTypes/);
 });
 
 test("catalog list page escapes plugin fields and lists every plugin", () => {
