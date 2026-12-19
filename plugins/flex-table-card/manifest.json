@@ -1,0 +1,68 @@
+{
+  "id": "flex-table-card",
+  "name": "Flex Table Card",
+  "version": "0.1.0",
+  "description": "flex-table-card: a table of entities (by list or regular expression), attributes or static data, with sorting, search, formatters, footers and tap actions.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "GPL-3.0-only",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/flex-table-card",
+  "cardTypes": [
+    "custom:flex-table-card"
+  ],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entities[]",
+        "entities[].entity",
+        "columns[].tap_action.entity",
+        "columns[].hold_action.entity",
+        "columns[].double_tap_action.entity"
+      ],
+      "domains": [
+        {
+          "domain": "sensor"
+        },
+        {
+          "domain": "binary_sensor"
+        },
+        {
+          "domain": "light"
+        },
+        {
+          "domain": "switch"
+        },
+        {
+          "domain": "climate"
+        },
+        {
+          "domain": "fan"
+        },
+        {
+          "domain": "media_player"
+        },
+        {
+          "domain": "weather"
+        }
+      ]
+    },
+    "services": [
+      "homeassistant.toggle"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "columns[].tap_action.perform_action",
+        "columns[].tap_action.service",
+        "columns[].hold_action.perform_action",
+        "columns[].hold_action.service",
+        "columns[].double_tap_action.perform_action",
+        "columns[].double_tap_action.service",
+        "columns[].double__tap_action.perform_action"
+      ]
+    }
+  }
+}

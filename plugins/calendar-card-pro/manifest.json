@@ -1,0 +1,57 @@
+{
+  "id": "calendar-card-pro",
+  "name": "Calendar Card Pro",
+  "version": "0.1.0",
+  "description": "calendar-card-pro: your calendars as an agenda list, day columns or a month, with per-calendar colours, filters, countdowns, weather, a toolbar and event details.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/calendar-card-pro",
+  "cardTypes": [
+    "custom:calendar-card-pro"
+  ],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entities[]",
+        "entities[].entity",
+        "weather_entity",
+        "weather.entity",
+        "toolbar.buttons[].entity",
+        "tap_action.entity",
+        "hold_action.entity",
+        "event_tap_action.entity",
+        "event_hold_action.entity",
+        "day_tap_action.entity",
+        "toolbar.buttons[].tap_action.entity"
+      ],
+      "sensitiveDomains": [
+        "calendar"
+      ]
+    },
+    "services": [
+      "homeassistant.toggle"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.perform_action",
+        "tap_action.service",
+        "hold_action.perform_action",
+        "hold_action.service",
+        "event_tap_action.perform_action",
+        "event_tap_action.service",
+        "event_hold_action.perform_action",
+        "event_hold_action.service",
+        "day_tap_action.perform_action",
+        "day_tap_action.service",
+        "toolbar.buttons[].tap_action.perform_action",
+        "toolbar.buttons[].tap_action.service"
+      ]
+    },
+    "templates": true
+  }
+}
