@@ -1,0 +1,21 @@
+{
+  "id": "modern-circular-gauge",
+  "name": "Modern Circular Gauge",
+  "version": "0.1.0",
+  "description": "modern-circular-gauge: a modern circular gauge card with secondary and tertiary values, inner gauges, segments, needle, history graph and templates.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/modern-circular-gauge",
+  "cardTypes": ["custom:modern-circular-gauge", "custom:modern-circular-gauge-badge"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": ["entity", "secondary.entity", "tertiary.entity", "tap_action.entity", "hold_action.entity", "double_tap_action.entity", "tap_action.target.entity_id", "hold_action.target.entity_id", "double_tap_action.target.entity_id"]
+    },
+    "services": ["homeassistant.toggle"],
+    "servicesFromConfig": { "keys": ["tap_action.perform_action", "tap_action.service", "hold_action.perform_action", "hold_action.service", "double_tap_action.perform_action", "double_tap_action.service"] },
+    "history": true,
+    "templates": true
+  }
+}

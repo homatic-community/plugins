@@ -1,0 +1,25 @@
+{
+  "id": "compass-card",
+  "name": "Compass Card",
+  "version": "0.1.0",
+  "description": "compass-card: a compass that points where a sensor says (wind, sun, a friend), with direction text, value sensors, tick marks and dynamic styles.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/compass-card",
+  "cardTypes": ["custom:compass-card"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "indicator_sensors[].sensor", "value_sensors[].sensor", "tap_action.entity", "tap_action.target.entity_id", "tap_action.data.entity_id", "tap_action.service_data.entity_id",
+        "indicator_sensors[].tap_action.entity", "indicator_sensors[].tap_action.target.entity_id", "indicator_sensors[].tap_action.data.entity_id", "indicator_sensors[].tap_action.service_data.entity_id",
+        "value_sensors[].tap_action.entity", "value_sensors[].tap_action.target.entity_id", "value_sensors[].tap_action.data.entity_id", "value_sensors[].tap_action.service_data.entity_id",
+        "*.*.dynamic_style.sensor", "indicator_sensors[].*.dynamic_style.sensor", "value_sensors[].*.dynamic_style.sensor",
+        "*.*.dynamic_style[].sensor", "indicator_sensors[].*.dynamic_style[].sensor", "value_sensors[].*.dynamic_style[].sensor"
+      ]
+    },
+    "services": ["homeassistant.toggle"],
+    "servicesFromConfig": { "keys": ["tap_action.perform_action", "tap_action.service", "indicator_sensors[].tap_action.perform_action", "indicator_sensors[].tap_action.service", "value_sensors[].tap_action.perform_action", "value_sensors[].tap_action.service"] }
+  }
+}

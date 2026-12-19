@@ -1,0 +1,12 @@
+{
+  "id": "digital-clock",
+  "name": "Digital Clock",
+  "version": "0.1.0",
+  "description": "digital-clock: a two-line digital clock card with configurable time and date formats, locale and time zone.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/digital-clock",
+  "cardTypes": ["custom:digital-clock"],
+  "sdk": "^0.2.0",
+  "permissions": {}
+}

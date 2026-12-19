@@ -1,0 +1,30 @@
+{
+  "id": "gauge-card-pro",
+  "name": "Gauge Card Pro",
+  "version": "0.1.0",
+  "description": "gauge-card-pro: gauge cards with gradients, an inner gauge, needles, min/max indicators, setpoint, value texts, icons, titles, templates and climate or custom control features.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/gauge-card-pro",
+  "cardTypes": ["custom:gauge-card-pro"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity", "entity2", "feature_entity", "min_indicator.value", "max_indicator.value", "setpoint.value", "inner.min_indicator.value", "inner.max_indicator.value", "inner.setpoint.value",
+        "icons.left.value", "icons.right.value", "icons.left.state", "icons.right.state", "features[].controls[].entity", "features[].controls[].target.entity_id",
+        "tap_action.entity", "hold_action.entity", "double_tap_action.entity", "*.*.tap_action.entity", "*.*.hold_action.entity", "*.*.double_tap_action.entity",
+        "tap_action.target.entity_id", "tap_action.data.entity_id", "tap_action.service_data.entity_id", "entity_id", "entity_id[]"
+      ]
+    },
+    "services": ["climate.set_temperature", "climate.set_hvac_mode", "climate.set_fan_mode", "climate.set_preset_mode", "climate.set_swing_mode", "homeassistant.toggle"],
+    "servicesFromConfig": {
+      "keys": [
+        "features[].controls[].action", "tap_action.perform_action", "tap_action.service", "hold_action.perform_action", "hold_action.service", "double_tap_action.perform_action", "double_tap_action.service",
+        "*.*.tap_action.perform_action", "*.*.tap_action.service", "*.*.hold_action.perform_action", "*.*.hold_action.service", "*.*.double_tap_action.perform_action", "*.*.double_tap_action.service"
+      ]
+    },
+    "templates": true
+  }
+}

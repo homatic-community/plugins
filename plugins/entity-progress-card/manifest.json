@@ -1,0 +1,25 @@
+{
+  "id": "entity-progress-card",
+  "name": "Entity Progress Card",
+  "version": "0.1.0",
+  "description": "entity-progress-card: progress bars for entities as a card, badge, tile feature or several stacked rows, with themes, color zones, watermarks, alerts and templates.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "GPL-3.0-only",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/entity-progress-card",
+  "cardTypes": ["custom:entity-progress-card", "custom:entity-progress-card-template", "custom:entity-progress-badge", "custom:entity-progress-badge-template", "custom:entity-progress-multi-card"],
+  "featureTypes": ["custom:entity-progress-feature", "custom:entity-progress-multi-feature"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity", "entities[]", "entities[].entity", "min_value.entity", "max_value.entity", "entities[].min_value.entity", "entities[].max_value.entity",
+        "alert_when.above.entity", "alert_when.below.entity", "tap_action.entity", "hold_action.entity", "double_tap_action.entity", "icon_tap_action.entity", "entities[].tap_action.entity"
+      ]
+    },
+    "services": ["homeassistant.toggle"],
+    "servicesFromConfig": { "keys": ["tap_action.perform_action", "tap_action.service", "hold_action.perform_action", "hold_action.service", "double_tap_action.perform_action", "double_tap_action.service", "icon_tap_action.perform_action", "icon_tap_action.service", "entities[].tap_action.perform_action", "entities[].tap_action.service"] },
+    "history": true,
+    "templates": true
+  }
+}
