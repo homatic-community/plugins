@@ -1,0 +1,14 @@
+{
+  "id": "horizon-card",
+  "name": "Horizon Card",
+  "version": "0.1.0",
+  "description": "horizon-card: the sun and the moon travelling over the horizon in a 24-hour graph, with dawn, sunrise, noon, sunset and dusk times, moon rise and set, azimuth, elevation and the moon phase.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/horizon-card",
+  "cardTypes": ["custom:horizon-card"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["entity"], "extra": ["zone.home"] }
+  }
+}

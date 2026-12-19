@@ -1,0 +1,14 @@
+{
+  "id": "meteoalarm-card",
+  "name": "Meteoalarm Card",
+  "version": "0.1.0",
+  "description": "meteoalarm-card: severe weather warnings from the warning entities of Meteoalarm, Meteo-France, DWD, Environment Canada, NINA, Burze.dzis.net and weatheralerts, as a coloured banner per warning.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/meteoalarm-card",
+  "cardTypes": ["custom:meteoalarm-card"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["entities", "entities[]", "entities[].entity", "entities.entity"] }
+  }
+}

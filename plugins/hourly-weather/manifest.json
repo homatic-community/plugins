@@ -1,0 +1,20 @@
+{
+  "id": "hourly-weather",
+  "name": "Hourly Weather",
+  "version": "0.1.0",
+  "description": "hourly-weather: upcoming weather as a coloured bar of condition spans with hour, temperature, wind, precipitation and date labels, day and night aware.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/hourly-weather",
+  "cardTypes": ["custom:hourly-weather"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": ["entity", "tap_action.entity", "tap_action.target.entity_id", "tap_action.data.entity_id", "hold_action.entity", "hold_action.target.entity_id", "double_tap_action.entity", "double_tap_action.target.entity_id"],
+      "extra": ["zone.home"]
+    },
+    "servicesFromConfig": { "keys": ["tap_action.perform_action", "tap_action.service", "hold_action.perform_action", "hold_action.service", "double_tap_action.perform_action", "double_tap_action.service"] },
+    "templates": true
+  }
+}

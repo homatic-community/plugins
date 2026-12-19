@@ -1,0 +1,18 @@
+{
+  "id": "weather-chart-card",
+  "name": "Weather Chart Card",
+  "version": "0.1.0",
+  "description": "weather-chart-card: current weather, optional clock and attributes, and a forecast chart with temperature lines, precipitation bars, condition icons and wind, daily or hourly.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/weather-chart-card",
+  "cardTypes": ["custom:weather-chart-card"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": ["entity", "temp", "press", "humid", "uv", "winddir", "windspeed", "feels_like", "dew_point", "wind_gust_speed", "visibility", "description"],
+      "extra": ["sun.sun"]
+    }
+  }
+}
