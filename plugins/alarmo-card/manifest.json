@@ -1,0 +1,16 @@
+{
+  "id": "alarmo-card",
+  "name": "Alarmo Card",
+  "version": "0.1.0",
+  "description": "alarmo-card for the Alarmo integration: arm and disarm your alarm with a code, with exit / entry countdown, diagnostics messages, ready indicators and arming options.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/alarmo-card",
+  "cardTypes": ["custom:alarmo-card"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["entity"], "sensitiveDomains": ["alarm_control_panel"] },
+    "services": ["alarmo.arm", "alarmo.disarm"],
+    "integrations": ["alarmo"]
+  }
+}

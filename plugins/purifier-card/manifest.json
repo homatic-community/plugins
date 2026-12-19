@@ -1,0 +1,20 @@
+{
+  "id": "purifier-card",
+  "name": "Purifier Card",
+  "version": "0.1.0",
+  "description": "purifier-card: an air purifier fan with its state and preset, air quality, speed slider, stats, a power button and preset / percentage shortcuts.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/purifier-card",
+  "cardTypes": ["custom:purifier-card"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": ["entity", "aqi.entity_id", "stats[].entity_id", "shortcuts[].service_data.entity_id", "shortcuts[].target.entity_id"]
+    },
+    "services": ["fan.turn_on", "fan.turn_off", "fan.set_percentage", "fan.set_preset_mode"],
+    "servicesFromConfig": { "keys": ["shortcuts[].service"] },
+    "templates": true
+  }
+}
