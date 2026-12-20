@@ -189,11 +189,29 @@ describe("actions", () => {
     expect(r.calls).toEqual([{ domain: "switch", service: "turn_off", data: {}, target: { entity_id: "switch.coffee" } }]);
     expect(r.actions[0]!.action.confirmation).toBe(true);
   });
-  it("an action target 7 levels deep can't be granted (configKeys stop at 6 levels)", async () => {
+  it("action targets (target.entity_id) are readable, also on icons and dropdown options", async () => {
     const r = await setup(card([mod("button", { label: "Off", tap_action: { action: "perform-action", perform_action: "switch.turn_off", target: { entity_id: "switch.coffee" } } })]));
     await r.press(r.find("Pressable"));
-    expect(r.calls).toEqual([]);
-    expect(r.text()).toContain("Failed (EDENIED)");
+    expect(r.calls).toEqual([{ domain: "switch", service: "turn_off", data: {}, target: { entity_id: "switch.coffee" } }]);
+    const d = await setup(card([mod("dropdown", { options: [{ id: "o", label: "Kitchen on", action: { action: "perform-action", perform_action: "light.turn_on", target: { entity_id: "light.kitchen" } } }] })]));
+    await d.pick(d.find("Picker"), "o");
+    expect(d.calls).toEqual([{ domain: "light", service: "turn_on", data: {}, target: { entity_id: "light.kitchen" } }]);
+  });
+  it("entities inside tabs and nested layout modules are readable", async () => {
+    const r = await setup(card([
+      mod("tabs", { sections: [{ id: "t", title: "Tab", modules: [mod("info", { info_entities: [{ id: "a", entity: "sensor.temperature" }] }, "ti"), mod("bar", { entity: "sensor.phone_battery" }, "tb")] }] }, "tabs"),
+      mod("horizontal", { modules: [mod("icon", { icons: [{ id: "i", entity: "light.living_room", name: "Ceiling", // An item action's `target.entity_id` would be 9 levels deep here; its `entity` (8) is granted.
+        tap_action: { action: "perform-action", perform_action: "light.turn_off", entity: "light.kitchen" } }] }, "hi"),
+        mod("text", { text: "coffee on", display_mode: "every", display_conditions: [{ id: "c", type: "entity_state", entity: "switch.coffee", value: "on" }] }, "ht")] }, "h"),
+    ]));
+    expect(r.text()).toContain("21.6 °C");
+    expect(r.text()).toContain("76%");
+    expect(r.text()).toContain("On");
+    expect(r.text()).not.toContain("coffee on");
+    await r.setEntity("switch.coffee", "on");
+    expect(r.text()).toContain("coffee on");
+    await r.press(r.find("Pressable", (n) => n.props.accessibilityLabel === "Ceiling"));
+    expect(r.calls).toEqual([{ domain: "light", service: "turn_off", data: {}, target: { entity_id: "light.kitchen" } }]);
   });
   it("row actions override module actions", async () => {
     const r = await setup({ type, _config_version: 3, layout: { rows: [{ tap_action: { action: "navigate", navigation_path: "/lovelace/room" }, columns: [{ modules: [mod("bar", { entity: "sensor.phone_battery" })] }] }] } });

@@ -275,7 +275,7 @@ describe("layout modules", () => {
   });
   it("state switcher shows the first match, else the fallback", async () => {
     const r = await one(mod("state_switcher", { fallback_mode: "last", modules: [
-      // Nested modules' condition entities are 7 levels deep (not grantable); templates work at any depth.
+      // Template conditions work at any depth (entity conditions of nested modules too, see card.test).
       mod("text", { text: "coffee", display_mode: "every", display_conditions: [{ id: "c", type: "template", template: "{{ is_state('switch.coffee', 'on') }}" }] }, "a"),
       mod("text", { text: "idle" }, "b"),
     ] }));

@@ -369,15 +369,18 @@ Options not listed in a module's table are supported. "No" options of every modu
 
 ## Permissions
 
-- **Entities** (read): entity ids written in the card config at these paths (the app reads nothing else):
-  - every string option of a module, of its nested objects and of its list items:
-    `layout.rows[].columns[].modules[].*`, `….modules[].*.*` (actions' `entity`, `design.*_entity`),
-    `….modules[].*[].*` (icons, info items, graph entities, slider bars, light preset `entities`, toggle points, conditions);
-  - the direct options of modules inside layout modules: `layout.rows[].columns[].modules[].modules[].*`;
-  - row and column conditions, actions and design (`layout.rows[].display_conditions[].entity`,
-    `layout.rows[].*.entity`, `layout.rows[].design.*`, and the same for columns), the card's
-    `display_conditions[].entity` and `card_background_image_entity`;
-  - the same module paths under a top-level `rows`.
+- **Entities** (read): entity ids written in the card config at these paths (the app reads nothing else). With
+  `M` = `layout.rows[].columns[].modules[]` (30 paths, up to 8 levels):
+  - every string of a module, of its nested objects and of its list items: `M.*`, `M.*.*` (actions' `entity`,
+    `design.*_entity`), `M.*.*.*` (action `target.entity_id` / `data.entity_id`, responsive design), `M.*[].*`
+    (icons, info items, graph entities, slider bars, light preset `entities`, toggle points, conditions, and the
+    options of nested modules), `M.*[].*.*` and `M.*[].*.*.*` (actions of items and of nested modules, with targets);
+  - modules one more level down (children of layout modules, and **modules inside `tabs`**, `sections[].modules[]`):
+    `M.*[].*[].*`, `M.*[].*[].*.*`, `M.*[].*[].*[].*` (their options, actions' `entity`, design, items and conditions);
+  - rows and columns: `layout.rows[].*.*`, `layout.rows[].*[].*`, `layout.rows[].*.*.*` and the same three for
+    `layout.rows[].columns[]` (conditions, actions with targets, design), the card's `display_conditions[].entity`
+    and `card_background_image_entity`;
+  - the module paths and the row/column paths (without targets) under a top-level `rows`.
   The broad `*` paths are needed because Ultra Card has well over a hundred entity options; they only reach strings
   the user wrote into this card.
 - **Sensitive domains**: `camera` (camera and camera-grid modules, pictures of camera entities), `lock` (lock module),
@@ -391,24 +394,25 @@ Options not listed in a module's table are supported. "No" options of every modu
   `input_datetime.set_datetime`, `input_button`/`button.press`, `counter.increment/decrement/reset`,
   `scene.turn_on`, `script.turn_on` (the original's default tap on scenes and scripts), `timer.start/pause/cancel`,
   `todo.get_items/update_item/add_item`. Every call targets an entity the card can read.
-- **Services from the config**: the `service` / `perform_action` of module, row and column actions
-  (`….modules[].*.service`, `….modules[].*.perform_action`, legacy item `service`, image `single_service`), never
-  `homeassistant.*`, `notify.*`, scripts, automations, locks or alarms from the config.
+- **Services from the config** (20 paths): the `service` / `perform_action` of module, row and column actions and of
+  item actions (icons, toggle points, dropdown options, bar sides, `on_expire_action`), of nested modules and their
+  items (`M.*.service`, `M.*.perform_action`, `M.*[].*.service`, `M.*[].*.perform_action`, `M.*[].*[].*.service`,
+  `M.*[].*[].*.perform_action`, legacy item `service`, image `single_service`), never `homeassistant.*`, `notify.*`,
+  scripts, automations, locks or alarms from the config.
 - **History**: the graphs module's history charts.
 - **Templates**: unified templates, template conditions, markdown templates and row/column visibility templates
   written in this card's config.
 
 ## Limits (SDK gaps)
 
-- **Config path depth.** `configKeys` reach 6 levels, and a module already sits 4 levels deep
-  (`layout.rows[].columns[].modules[]`). So entities deeper than that can't be granted: items of modules nested in
-  layout modules (icons, info items, bars of a slider inside a `horizontal`), **every module inside `tabs`**
-  (`sections[].modules[]`), conditions and actions of nested modules, and action `target.entity_id` /
-  `data.entity_id` (use the action's `entity`, or name the entity in a module option, to make it readable). These
-  entities look unavailable and their actions are refused. Templates, time conditions and native cards work at any
-  depth. A recursive path (`**`) or a deeper limit in the SDK would fix this.
-- **Services named deeper than 6 levels** (actions of icons inside nested modules, dropdown options) are allowed
-  only when they're in the manifest's service list.
+- **Config path depth.** `configKeys` and `servicesFromConfig` reach 8 levels; a module already sits 4 levels deep
+  (`layout.rows[].columns[].modules[]`). Everything up to one nesting level below a module is granted, including
+  tabs and action targets. What's still out of reach (9+ levels): the `target.entity_id` / `data.entity_id` of item
+  actions inside nested modules or tabs (an icon in a `horizontal`), items of modules nested two layout levels deep
+  (a `horizontal` inside a `vertical` inside a column), and modules inside tabs inside a layout module. Use the
+  action's `entity` (or name the entity in a module option) there. Such entities look unavailable and their actions
+  are refused; templates, time conditions and native cards work at any depth.
+- **Services named deeper than 8 levels** are allowed only when they're in the manifest's service list.
 - **8 templates per card** (see Templates).
 - **No CSS**: shadows, gradients as fills, filters, transforms, animations, fonts, italics/underline, `custom_css`.
 - **No URLs or network**: remote images, `url` actions, feeds, maps.

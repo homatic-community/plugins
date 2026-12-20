@@ -160,7 +160,7 @@ export default defineStories([
     mod("accordion", { title_text: "Opens while the light is on", open_mode: "every", open_conditions: [{ id: "c", type: "entity_state", entity: "light.living_room", operator: "=", value: "on" }], modules: [mod("text", { text: "Opened by a condition", font_size: 15 }, "a3")] }, "acc3"),
   ])),
   one("Tabs", mod("tabs", { alignment: "stretch", sections: [
-    { id: "t1", title: "Climate", icon: "mdi:thermometer", modules: [mod("text", { text: "Native cards and static modules work inside tabs", font_size: 15 }, "tm1"), mod("native_card", { card_type: "hui-entities-card", card_config: { type: "entities", entities: ["sensor.temperature"] } }, "tm2")] },
+    { id: "t1", title: "Climate", icon: "mdi:thermometer", modules: [mod("text", { text: "Living room", font_size: 15 }, "tm1"), mod("native_card", { card_type: "hui-entities-card", card_config: { type: "entities", entities: ["sensor.temperature"] } }, "tm2"), mod("info", { info_entities: [{ id: "h", entity: "sensor.humidity", icon: "mdi:water-percent" }] }, "tm4")] },
     { id: "t2", title: "Energy", icon: "mdi:flash", modules: [mod("clock", { show_date: false, time_size: 28 }, "tm3")] },
   ] }), { childCards: { "layout.rows[0].columns[0].modules[0].sections[0].modules[1].card_config": "Entities card: Temperature 21.6 °C" } }),
   one("Popup", mod("popup", { title_text: "Details", trigger_type: "button", trigger_button_text: "Open details", trigger_button_icon: "mdi:dots-horizontal-circle", modules: [mod("boolean_input", { entity: "switch.coffee" }, "p1"), mod("bar", { entity: "sensor.phone_battery", name: "Phone battery" }, "p2")] }), { play: pressFirst }),
