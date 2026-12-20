@@ -1,0 +1,17 @@
+{
+  "id": "uptime-card",
+  "name": "Uptime Card",
+  "version": "0.1.0",
+  "description": "uptime-card: a status-page style timeline of a binary sensor or any entity's recorded states, with uptime percentage, status text and a tooltip per bar.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/uptime-card",
+  "cardTypes": ["custom:uptime-card"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["entity", "tap_action.entity", "tap_action.target.entity_id"] },
+    "services": ["homeassistant.toggle"],
+    "servicesFromConfig": { "keys": ["tap_action.perform_action", "tap_action.service"] },
+    "history": true
+  }
+}

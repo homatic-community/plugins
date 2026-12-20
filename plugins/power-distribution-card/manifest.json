@@ -1,0 +1,22 @@
+{
+  "id": "power-distribution-card",
+  "name": "Power Distribution Card",
+  "version": "0.1.0",
+  "description": "power-distribution-card: producers and consumers (grid, solar, battery, home and more) around a centre panel of autarky and ratio bars or another card, with animated direction arrows.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/power-distribution-card",
+  "cardTypes": ["custom:power-distribution-card"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entities[].entity", "entities[].secondary_info_entity", "entities[].battery_percentage_entity", "entities[].grid_buy_entity", "entities[].grid_sell_entity", "center.bars[].entity",
+        "entities[].tap_action.entity", "entities[].double_tap_action.entity", "center.bars[].tap_action.entity", "center.bars[].double_tap_action.entity", "entities[].tap_action.target.entity_id"
+      ]
+    },
+    "services": ["homeassistant.toggle"],
+    "servicesFromConfig": { "keys": ["entities[].tap_action.perform_action", "entities[].tap_action.service", "entities[].double_tap_action.perform_action", "entities[].double_tap_action.service", "center.bars[].tap_action.perform_action", "center.bars[].tap_action.service"] }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "statistics-graph-chart-card",
+  "name": "Statistics Graph Chart Card",
+  "version": "0.1.0",
+  "description": "statistics-graph-chart-card: line, area, bar and step charts from recorded history and long-term statistics, plus pie, ranking, gauge, heatmap and other chart modes, with state rows, legend, thresholds and period pickers.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/statistics-graph-chart-card",
+  "cardTypes": ["custom:statistics-graph-chart-card"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity", "entities[]", "entities[].entity", "entities[].statistic_id", "entities[].ref_entity", "entities[].price_entity", "battery_entity", "battery_low_threshold",
+        "lower_bound", "upper_bound", "lower_bound_secondary", "upper_bound_secondary", "entities[].lower_bound", "entities[].upper_bound", "annotations[].value", "annotations[].value_end",
+        "entities[].tap_action.entity", "entities[].tap_action.target.entity_id"
+      ]
+    },
+    "services": ["homeassistant.toggle"],
+    "servicesFromConfig": { "keys": ["entities[].tap_action.perform_action", "entities[].tap_action.service"] },
+    "history": true
+  }
+}
