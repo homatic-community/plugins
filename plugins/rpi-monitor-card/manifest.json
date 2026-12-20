@@ -1,0 +1,28 @@
+{
+  "id": "rpi-monitor-card",
+  "name": "RPi Monitor Card",
+  "version": "0.1.0",
+  "description": "rpi-monitor-card: the status of a Raspberry Pi from the RPi Reporter MQTT2HA daemon, as a full or glance card with storage, memory, temperature, uptime, OS and update health indicators.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/rpi-monitor-card",
+  "cardTypes": ["custom:rpi-monitor-card"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "tap_action.entity", "tap_action.target.entity_id", "tap_action.data.entity_id", "tap_action.service_data.entity_id",
+        "hold_action.entity", "hold_action.target.entity_id", "hold_action.data.entity_id", "hold_action.service_data.entity_id",
+        "double_tap_action.entity", "double_tap_action.target.entity_id", "double_tap_action.data.entity_id", "double_tap_action.service_data.entity_id"
+      ]
+    },
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.service", "tap_action.perform_action", "hold_action.service", "hold_action.perform_action",
+        "double_tap_action.service", "double_tap_action.perform_action"
+      ]
+    }
+  }
+}

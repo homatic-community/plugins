@@ -1,0 +1,62 @@
+{
+  "id": "vehicle-status-card",
+  "name": "Vehicle Status Card",
+  "version": "0.1.0",
+  "description": "vehicle-status-card: a vehicle's indicators, range bars, images, button grid with entity lists, tire pressures and embedded cards, laid out in the order you choose.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/vehicle-status-card",
+  "cardTypes": [
+    "custom:vehicle-status-card"
+  ],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "indicator_rows[].row_items[].entity",
+        "indicator_rows[].row_items[].items[].entity",
+        "indicators.single[].entity",
+        "indicators.group[].items[].entity",
+        "range_info[].energy_level.entity",
+        "range_info[].range_level.entity",
+        "range_info[].charging_entity",
+        "range_info[].charge_target_entity",
+        "images[].image_entity",
+        "image_entities[]",
+        "image_entities[].entity",
+        "button_cards[].entity",
+        "button_cards[].sub_card.default_card[].items[].entity",
+        "button_cards[].sub_card.tire_card.*.entity",
+        "button_cards[].sub_card.tire_card.background_entity",
+        "layout_config.single_tire_card.tire_card.*.entity",
+        "indicator_rows[].row_items[].*.target.entity_id",
+        "indicator_rows[].row_items[].items[].*.target.entity_id",
+        "range_info[].*.*.target.entity_id",
+        "button_cards[].*.target.entity_id"
+      ],
+      "sensitiveDomains": [
+        "lock"
+      ]
+    },
+    "services": [
+      "homeassistant.toggle"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "indicator_rows[].row_items[].*.perform_action",
+        "indicator_rows[].row_items[].*.service",
+        "indicator_rows[].row_items[].items[].*.perform_action",
+        "indicator_rows[].row_items[].items[].*.service",
+        "range_info[].*.*.perform_action",
+        "range_info[].*.*.service",
+        "button_cards[].*.perform_action",
+        "button_cards[].*.service"
+      ]
+    },
+    "templates": true
+  }
+}

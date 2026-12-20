@@ -1,0 +1,19 @@
+{
+  "id": "firemote",
+  "name": "Firemote",
+  "version": "0.1.0",
+  "description": "firemote-card: a remote control for Fire TV, Android TV, Shield, Chromecast, Apple TV and Roku with app launchers, custom launchers, button overrides and a keyboard.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "GPL-3.0-only",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/firemote",
+  "cardTypes": ["custom:firemote-card"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": ["entity", "android_tv_remote_entity", "apple_tv_remote_entity", "roku_remote_entity", "custom_launchers[].target.entity_id", "button_overrides.*.target.entity_id"]
+    },
+    "services": ["androidtv.adb_command", "remote.send_command", "media_player.select_source", "media_player.turn_on", "media_player.turn_off"],
+    "servicesFromConfig": { "keys": ["custom_launchers[].action", "button_overrides.*.action"] }
+  }
+}

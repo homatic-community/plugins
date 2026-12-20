@@ -1,0 +1,27 @@
+{
+  "id": "universal-remote-card",
+  "name": "Universal Remote Card",
+  "version": "0.1.0",
+  "description": "custom:android-tv-card / universal-remote-card: buttons, circlepads, touchpads and sliders for Android TV, Fire TV, Apple TV, Roku, LG webOS, Samsung, Kodi and generic remotes, with your own elements and layout.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/universal-remote-card",
+  "cardTypes": ["custom:universal-remote-card", "custom:android-tv-card"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "remote_id", "media_player_id", "keyboard_id", "custom_actions[].entity_id",
+        "custom_actions[].*.remote_id", "custom_actions[].*.media_player_id", "custom_actions[].*.keyboard_id", "custom_actions[].*.entity_id", "custom_actions[].*.target.entity_id",
+        "custom_actions[].*.*.remote_id", "custom_actions[].*.*.media_player_id", "custom_actions[].*.*.target.entity_id"
+      ]
+    },
+    "services": [
+      "remote.send_command", "remote.turn_on", "webostv.button", "kodi.call_method", "unfoldedcircle.send_button_command",
+      "media_player.select_source", "media_player.play_media", "media_player.volume_set", "androidtv.adb_command"
+    ],
+    "servicesFromConfig": { "keys": ["custom_actions[].*.perform_action", "custom_actions[].*.*.perform_action"] },
+    "templates": true
+  }
+}
