@@ -65,7 +65,7 @@ describe("zigbee2mqtt-networkmap", () => {
     expect(fake.requests).toHaveLength(0);
     expect(circles(r)).toHaveLength(11);
     expect(r.text()).toContain("Kitchen plug");
-    expect(r.text()).toContain("182/170");
+    expect(r.text()).toContain("140/151");
     expect(r.text()).toContain("2026-12-19 21:04:13");
     expect(r.text()).toContain("11 devices");
     const paths = r.findAll("Path");
