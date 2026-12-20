@@ -7,6 +7,6 @@
   "license": "MIT",
   "source": "https://github.com/homatic-community/plugins/tree/main/plugins/tabbed-card",
   "cardTypes": ["custom:tabbed-card"],
-  "sdk": "^0.2.0",
+  "sdk": "^0.2.1",
   "permissions": {}
 }

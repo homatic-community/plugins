@@ -7,7 +7,7 @@
   "license": "GPL-3.0-only",
   "source": "https://github.com/homatic-community/plugins/tree/main/plugins/firemote",
   "cardTypes": ["custom:firemote-card"],
-  "sdk": "^0.2.0",
+  "sdk": "^0.2.1",
   "permissions": {
     "entities": {
       "fromConfig": true,

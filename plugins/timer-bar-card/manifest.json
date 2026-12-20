@@ -8,7 +8,7 @@
   "source": "https://github.com/homatic-community/plugins/tree/main/plugins/timer-bar-card",
   "cardTypes": ["custom:timer-bar-card"],
   "rowTypes": ["custom:timer-bar-card", "custom:timer-bar-entity-row"],
-  "sdk": "^0.2.0",
+  "sdk": "^0.2.1",
   "permissions": {
     "entities": {
       "fromConfig": true,

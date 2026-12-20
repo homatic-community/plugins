@@ -7,7 +7,7 @@
   "license": "MIT",
   "source": "https://github.com/homatic-community/plugins/tree/main/plugins/time-picker-card",
   "cardTypes": ["custom:time-picker-card"],
-  "sdk": "^0.2.0",
+  "sdk": "^0.2.1",
   "permissions": {
     "entities": {
       "fromConfig": true,

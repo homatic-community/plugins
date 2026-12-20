@@ -7,7 +7,7 @@
   "license": "MIT",
   "source": "https://github.com/homatic-community/plugins/tree/main/plugins/alarmo-card",
   "cardTypes": ["custom:alarmo-card"],
-  "sdk": "^0.2.0",
+  "sdk": "^0.2.1",
   "permissions": {
     "entities": { "fromConfig": true, "configKeys": ["entity"], "sensitiveDomains": ["alarm_control_panel"] },
     "services": ["alarmo.arm", "alarmo.disarm"],

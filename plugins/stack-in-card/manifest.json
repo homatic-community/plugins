@@ -7,6 +7,6 @@
   "license": "MIT",
   "source": "https://github.com/homatic-community/plugins/tree/main/plugins/stack-in-card",
   "cardTypes": ["custom:stack-in-card"],
-  "sdk": "^0.2.0",
+  "sdk": "^0.2.1",
   "permissions": {}
 }

@@ -7,7 +7,7 @@
   "license": "MIT",
   "source": "https://github.com/homatic-community/plugins/tree/main/plugins/lunar-phase-card",
   "cardTypes": ["custom:lunar-phase-card", "custom:lunar-phase-badge"],
-  "sdk": "^0.2.0",
+  "sdk": "^0.2.1",
   "permissions": {
     "entities": { "fromConfig": true, "configKeys": ["entity", "tap_action.entity", "hold_action.entity", "double_tap_action.entity"], "extra": ["zone.home"] },
     "services": ["homeassistant.toggle"],

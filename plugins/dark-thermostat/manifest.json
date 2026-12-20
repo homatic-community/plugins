@@ -7,7 +7,7 @@
   "license": "MIT",
   "source": "https://github.com/homatic-community/plugins/tree/main/plugins/dark-thermostat",
   "cardTypes": ["custom:thermostat-dark-card"],
-  "sdk": "^0.2.0",
+  "sdk": "^0.2.1",
   "permissions": {
     "entities": { "fromConfig": true, "configKeys": ["entity", "ambient_temperature", "status_entity"] },
     "services": ["climate.set_temperature", "climate.turn_on", "climate.turn_off"]

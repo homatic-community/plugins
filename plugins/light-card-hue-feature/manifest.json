@@ -8,7 +8,7 @@
   "source": "https://github.com/homatic-community/plugins/tree/main/plugins/light-card-hue-feature",
   "cardTypes": ["custom:light-color-hue"],
   "featureTypes": ["custom:light-color-hue"],
-  "sdk": "^0.2.0",
+  "sdk": "^0.2.1",
   "permissions": {
     "entities": { "fromConfig": true, "configKeys": ["entity"] },
     "services": ["light.turn_on"]

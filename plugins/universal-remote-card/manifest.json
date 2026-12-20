@@ -7,7 +7,7 @@
   "license": "MIT",
   "source": "https://github.com/homatic-community/plugins/tree/main/plugins/universal-remote-card",
   "cardTypes": ["custom:universal-remote-card", "custom:android-tv-card"],
-  "sdk": "^0.2.0",
+  "sdk": "^0.2.1",
   "permissions": {
     "entities": {
       "fromConfig": true,

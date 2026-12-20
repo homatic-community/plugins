@@ -15,7 +15,7 @@
   "rowTypes": [
     "custom:fold-entity-row"
   ],
-  "sdk": "^0.2.0",
+  "sdk": "^0.2.1",
   "permissions": {
     "entities": {
       "fromConfig": true,

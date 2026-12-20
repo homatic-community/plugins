@@ -8,7 +8,7 @@
   "source": "https://github.com/homatic-community/plugins/tree/main/plugins/entity-progress-card",
   "cardTypes": ["custom:entity-progress-card", "custom:entity-progress-card-template", "custom:entity-progress-badge", "custom:entity-progress-badge-template", "custom:entity-progress-multi-card"],
   "featureTypes": ["custom:entity-progress-feature", "custom:entity-progress-multi-feature"],
-  "sdk": "^0.2.0",
+  "sdk": "^0.2.1",
   "permissions": {
     "entities": {
       "fromConfig": true,

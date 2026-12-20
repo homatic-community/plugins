@@ -7,7 +7,7 @@
   "license": "AGPL-3.0-only",
   "source": "https://github.com/homatic-community/plugins/tree/main/plugins/better-thermostat-ui-card",
   "cardTypes": ["custom:better-thermostat-normal-climate-card", "custom:better-thermostat-mini-climate-card", "custom:better-thermostat-ui-card"],
-  "sdk": "^0.2.0",
+  "sdk": "^0.2.1",
   "permissions": {
     "entities": {
       "fromConfig": true,
