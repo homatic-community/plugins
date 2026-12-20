@@ -1,0 +1,19 @@
+{
+  "id": "dreame-vacuum-map-card",
+  "name": "Dreame Vacuum Map Card",
+  "version": "0.1.0",
+  "description": "dreame-vacuum-map-card: a Dreame robot vacuum with its live map, room and zone cleaning on the map or from a room list, cleaning times, suction and water, and start / pause / stop / dock.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/dreame-vacuum-map-card",
+  "cardTypes": ["custom:dreame-vacuum-map-card"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["entity", "map_entity"], "sensitiveDomains": ["camera"] },
+    "services": [
+      "vacuum.start", "vacuum.pause", "vacuum.stop", "vacuum.return_to_base",
+      "dreame_vacuum.vacuum_clean_segment", "dreame_vacuum.vacuum_clean_zone"
+    ],
+    "integrations": ["dreame_map"]
+  }
+}

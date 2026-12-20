@@ -1,0 +1,15 @@
+{
+  "id": "zigbee2mqtt-networkmap",
+  "name": "Zigbee2MQTT Networkmap",
+  "version": "0.1.0",
+  "description": "zigbee2mqtt-networkmap: the Zigbee2MQTT network map as a graph of devices and links with signal quality (LQI), with a refresh button and device details.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/zigbee2mqtt-networkmap",
+  "cardTypes": ["custom:zigbee2mqtt-networkmap"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["entity"] },
+    "integrations": ["z2m_networkmap"]
+  }
+}
