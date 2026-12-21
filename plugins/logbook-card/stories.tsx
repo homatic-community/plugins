@@ -9,7 +9,6 @@ const s = (name: string, config: Record<string, unknown>, extra: Record<string, 
 
 export default defineStories([
   s("Single entity", {}),
-  s("Hungarian", {}, { locale: { language: "hu", uses24h: true } }),
   s("Multiple entities", multi),
   s("State map and hidden states", { hidden_state: ["unknown"], state_map: [{ value: "on", label: "Lit", icon: "mdi:lightbulb-on", icon_color: "#ffc107" }, { value: "off", label: "Dark", icon: "mdi:lightbulb-off", icon_color: "#9e9e9e" }] }),
   s("Attributes", { attributes: [{ value: "brightness", label: "Level" }, "color", { value: "since", type: "date" }], date_format: "D MMM HH:mm" }),

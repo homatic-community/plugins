@@ -10,7 +10,6 @@ const unavailable = (id: string, name: string) => ({ ...entities, [id]: { state:
 
 export default defineStories([
   { name: "One entity", config: { ...row, entities: ["sensor.bedroom_max_temp"] }, entities, locale },
-  { name: "Hungarian", config: { type: row.type, entity: "switch.livingroom_tv", name: "TV", entities: [{ entity: "sensor.power", name: "Teljesítmény" }] }, entities, locale: { language: "hu", uses24h: true } },
   { name: "Three entities", config: { ...row, secondary_info: "last-changed", entities: [{ entity: "sensor.bedroom_max_temp", name: "humidity" }, ...more] }, entities, locale },
   { name: "attribute and unit", config: { type: row.type, entity: "vacuum.xiaomi", name: "Attributes", entities: [{ attribute: "battery_level", name: "Battery", unit: "%" }, { attribute: "status", name: "Status" }] }, entities, locale },
   { name: "secondary_info: object", config: { type: row.type, entity: "vacuum.xiaomi", name: "Vacuum", secondary_info: { attribute: "battery_level", name: "Battery", unit: "%" } }, entities, locale },

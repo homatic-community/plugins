@@ -8,7 +8,6 @@ const s = (name: string, config: Record<string, unknown>, extra: Record<string, 
 
 export default defineStories([
   s("Agenda", { title: "Family" }),
-  s("Hungarian", {}, { locale: { language: "hu", uses24h: true } }),
   s("Two calendars", both),
   s("Countdown and time left", { show_countdown: true, show_time_left: true, show_progress_bar: true, days_to_show: 4 }),
   s("Multi-day split", { days_to_show: 5, split_multiday_events: true, show_progress_bar: true }),

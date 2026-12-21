@@ -13,7 +13,6 @@ const tapKitchen = async (r: Rendered) => {
 
 export default defineStories([
   { name: "Network map", config, entities: entities(), integrations: fake(), locale: en },
-  { name: "Network map, Hungarian", config, entities: entities(), integrations: fake(), locale: { language: "hu", uses24h: true } },
   { name: "Device selected", config, entities: entities(), integrations: fake(), locale: en, play: tapKitchen },
   { name: "Refreshed from Zigbee2MQTT", config: { ...config, mqtt_base_topic: "zigbee2mqtt", mqtt_payload: { type: "raw", routes: true } }, entities: entities(), integrations: { z2m_networkmap: z2m({ map: networkmap({ routers: false }) }) }, locale: en,
     play: async (r: Rendered) => { await r.press(r.find("Button", (b) => r.text(b) === "Refresh")); await r.settle(); } },

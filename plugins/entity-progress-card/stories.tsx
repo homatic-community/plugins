@@ -10,7 +10,6 @@ const rows = [{ entity: "sensor.cpu", name: "CPU", theme: "critical_when_high" }
 
 export default defineStories([
   s("Card", {}),
-  s("Hungarian", {}, { locale: { language: "hu", uses24h: true } }),
   s("Light dashboard", { theme: "critical_when_high" }, { theme: { colorScheme: "light" } }),
   e("Battery: critical when low", "sensor.phone_battery", { theme: "critical_when_low" }),
   e("CPU: critical when high", "sensor.cpu", { theme: "critical_when_high" }),

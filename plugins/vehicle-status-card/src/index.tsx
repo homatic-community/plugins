@@ -362,7 +362,7 @@ export default function VehicleStatusCard() {
   const [failed, setFailed] = useState(false);
   const allowed = templatePaths(c);
   const ctx: Ctx = {
-    s, allowed, width: Math.max(160, width - 24),
+    s, allowed, width: Math.max(160, width),
     act: (cfg, id, fallback = true) => {
       const a = isObj(cfg) ? cfg : fallback ? { action: "more-info" } : undefined;
       if (!a || a.action === "none") return;

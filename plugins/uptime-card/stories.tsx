@@ -8,7 +8,6 @@ const s = (name: string, config: Record<string, unknown>, extra: Record<string, 
 
 export default defineStories([
   s("Default", base),
-  s("Hungarian", base, { locale: { language: "hu", uses24h: true } }),
   s("Dark", base, { theme: { colorScheme: "dark" } }),
   s("Example 1: update sensor, adaptive status", { type: "custom:uptime-card", entity: "binary_sensor.nas", icon: "mdi:raspberry-pi", title_template: "HA update", status_adaptive_color: true, alias: { ok: "Update available!", ko: "Nothing new" }, color: { icon: "grey" }, show: { footer: false }, duration: { quantity: 1, unit: "week" } }),
   s("Example 2: sun", { type: "custom:uptime-card", entity: "sun.sun", title_template: "Sun", icon: "mdi:weather-sunny", ko_icon: "mdi:weather-sunny-off", ko: "below_horizon", icon_adaptive_color: true, title_adaptive_color: true, color: { ok: "#F9d71C", ko: "#053752", half: "#EF810E" }, bar: { spacing: 4, height: 10, round: 4 }, show: { average: false, status: false }, alignment: { status: "spaced", header: "left", icon_first: true }, tap_action: { action: "more-info" }, duration: { quantity: 1, unit: "day" } }),

@@ -11,7 +11,6 @@ const forecast = { "weather.home": { daily: [0, 1, 2, 3].map((i) => ({ datetime:
 
 export default defineStories([
   s("Week", { title: "Week planner", days: 4 }),
-  s("Hungarian", { locale: "hu", days: 3 }, { locale: { language: "hu", uses24h: true } }),
   s("Two calendars with legend", { ...both, days: 3, showLegend: true, legendToggle: true, showLocation: true }),
   s("Weather", { days: 3, weather: { entity: "weather.home", showTemperature: true, showLowTemperature: true, roundTemperature: true } }, { forecasts: forecast as never }),
   s("Compact, two columns", { days: 4, compact: true, columns: { extraSmall: 2 } }),

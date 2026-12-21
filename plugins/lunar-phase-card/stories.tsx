@@ -17,7 +17,6 @@ export default defineStories([
   s("Last quarter", {}, { now: AT.lastQuarter }),
   s("Waning crescent", {}, { now: AT.oldCrescent }),
   s("Light dashboard", {}, { theme: { colorScheme: "light" } }),
-  s("Hungarian", {}, { locale: { language: "hu", uses24h: true } }),
   s("Second page of data", {}, { play: press("Next") }),
   s("All items on one page, miles, 12 hour", { max_data_per_page: 12, mile_unit: true, "12hr_format": true, number_decimals: 1 }),
   s("Hidden items", { hide_items: ["moonAge", "distance", "azimuthDegress", "altitudeDegrees"] }),

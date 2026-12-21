@@ -255,7 +255,8 @@ export default function ModernCircularGauge() {
   const iconName = str(config.icon) ?? entityIcon(iconOwner);
   const iconPct = clamp(numOf(config.icon_size) ?? 12, 4, 40);
   const iconSize = Math.round(clamp((S * iconPct) / 100, 12, 56));
-  const iconY = clamp(numOf(config.icon_vertical_position) ?? (gaugeType === "half" ? 62 : 80), 0, 100);
+  // A half gauge centres its value low in the arc, so its icon sits above the value.
+  const iconY = clamp(numOf(config.icon_vertical_position) ?? (gaugeType === "half" ? 30 : 80), 0, 100);
   const iconColor = config.adaptive_icon_color === true ? iconLevel.color ?? "secondary" : "secondary";
   const picture = config.show_entity_picture === true && typeof iconOwner.attributes.entity_picture === "string";
   const showIcon = config.show_icon !== false && !badge;

@@ -92,13 +92,15 @@ function Row({ cfg, now, run, s, width }: { cfg: Obj; now: number; run: ReturnTy
     ? { value: clamp(1 - fraction, 0, 1), color: bg ?? "secondary", trackColor: fg }
     : { value: clamp(fraction, 0, 1), color: fg, ...(bg ? { trackColor: bg } : {}) };
   const barPct = cssPercent(eff.bar_width);
-  const barWidth = barPct !== undefined ? Math.round(clamp(width * (barPct / 100), 20, 1000)) : undefined;
   const textW = cssPoints(eff.text_width);
   const hideTime = textW === 0;
   const layout = str(eff.layout) ?? "normal";
   const showIcon = layout !== "full_row" && mush.icon_type !== "none";
   const showName = layout === "normal" && !mushroom;
   const nameWidth = Math.round(clamp(width * 0.28, 60, 150));
+  // A percentage bar never pushes the time past the card edge.
+  const room = width - (showIcon ? 30 : 0) - (showName ? nameWidth + 8 : 0) - (hideTime ? 0 : (textW ?? 56) + 8);
+  const barWidth = barPct !== undefined ? Math.round(clamp(Math.min(width * (barPct / 100), room), 20, 1000)) : undefined;
   const tapDefault: ActionConfig = id ? { action: "more-info" } : { action: "none" };
   const tap = asAction(cfg.tap_action, tapDefault), hold = asAction(cfg.hold_action, { action: "none" }), dbl = asAction(cfg.double_tap_action, { action: "none" });
   const go = (a: ActionConfig) => () => { run({ ...a, entity: str(a.entity) ?? id }, id).catch(() => {}); };

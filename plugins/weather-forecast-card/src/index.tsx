@@ -62,7 +62,7 @@ function attrValue(item: { name?: string; entity?: string }, c: Cx): { text: str
   return { text, label, icon };
 }
 
-function Current({ cfg, c, cur, name }: { cfg: Obj; c: Cx; cur: Obj; name: string }) {
+function Current({ cfg, c, cur, name, narrow }: { cfg: Obj; c: Cx; cur: Obj; name: string; narrow: boolean }) {
   const w = c.weather;
   const night = c.sun.state === "below_horizon";
   const tEnt = c.byId.get(str(cur.temperature_entity) ?? str(cfg.temperature_entity) ?? "");
@@ -84,12 +84,21 @@ function Current({ cfg, c, cur, name }: { cfg: Obj; c: Cx; cur: Obj; name: strin
           <Text style="title" weight="semibold" lineLimit={1}>{temp}</Text>
           {secondary ? <HStack spacing={3} align="center"><Icon name={secondary.icon} size={14} color="secondary" /><Text size={13} color="secondary" lineLimit={1}>{secondary.text}</Text></HStack> : null}
         </VStack>
-        <Spacer />
-        <VStack spacing={0} align="trailing">
+        {narrow ? null : <Spacer />}
+        {narrow ? null : (
+          <VStack spacing={0} align="trailing">
+            <Text style="subheadline" weight="semibold" lineLimit={1}>{name}</Text>
+            <Text size={13} color="secondary" lineLimit={1}>{conditionLabel(w.state, c.language)}</Text>
+          </VStack>
+        )}
+      </HStack>
+      {/* A narrow card (a 2-column phone grid) can't fit the temperature and the name side by side: the name goes below. */}
+      {narrow ? (
+        <VStack spacing={0} align="leading">
           <Text style="subheadline" weight="semibold" lineLimit={1}>{name}</Text>
           <Text size={13} color="secondary" lineLimit={1}>{conditionLabel(w.state, c.language)}</Text>
         </VStack>
-      </HStack>
+      ) : null}
       {rows.length === 0 ? null : compact ? (
         <VStack spacing={4} fillWidth>
           {Array.from({ length: Math.ceil(rows.length / 2) }, (_, i) => (
@@ -176,7 +185,7 @@ function ChartView({ slots, type, f, c, attr }: { slots: Slot[]; type: FcType; f
   const srcUnit = str(c.weather.attributes.temperature_unit);
   const x = slots.map((s) => s.t);
   const tc = (v: number | undefined) => (v === undefined ? null : Math.round(convertTemp(v, srcUnit, c.tempUnit) * 10 ** f.prec) / 10 ** f.prec);
-  const w = c.width - 8;
+  const w = c.width;
   const label = <Text size={11} color="secondary">{`${c.s.chartAttr[attr] ?? attr}`}</Text>;
   if (attr === "temperature_and_precipitation") {
     const hi = slots.map((s) => tc(s.temperature)), lo = slots.map((s) => (type === "daily" ? tc(s.templow) : null));
@@ -294,7 +303,7 @@ export default function WeatherForecastCard() {
       disabled={isObj(cfg.tap_action) && cfg.tap_action.action === "none" && !holdCfg && !dblCfg}
     >
       <VStack spacing={10} align="leading" fillWidth>
-        {cfg.show_current === false ? null : <Current cfg={cfg} c={c} cur={cur} name={name} />}
+        {cfg.show_current === false ? null : <Current cfg={cfg} c={c} cur={cur} name={name} narrow={layout.width < 260} />}
         {forecastNode}
         {failed ? <Text size={12} color="error">{failed}</Text> : null}
       </VStack>

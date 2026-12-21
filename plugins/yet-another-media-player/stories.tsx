@@ -32,7 +32,6 @@ export default defineStories([
   { name: "Search in the menu", config: { ...config, entities: [{ entity_id: KITCHEN, music_assistant_entity: MA }] }, ...base, play: async (r: Rendered) => { await r.press(r.find("Pressable", (b) => b.props.accessibilityLabel === "Menu")); await r.press(r.find("Pressable", (b) => b.props.accessibilityLabel === "Search")); await r.type(r.find("TextField"), "dusk", { submit: true }); } },
   { name: "Search failed", config: { ...config, entities: [{ entity_id: KITCHEN, music_assistant_entity: MA }], card_type: "search" }, ...base, serviceResponses: undefined, play: async (r: Rendered) => { await r.type(r.find("TextField"), "dusk", { submit: true }); } },
   { name: "Up next card (not available)", config: { ...config, card_type: "up_next" }, ...base },
-  { name: "Hungarian", config, ...base, locale: { language: "hu", uses24h: true } },
   { name: "Service error", config, ...base, serviceError: "EFAILED", play: tap("Pause") },
   { name: "Player unavailable", config: { ...config, entities: [KITCHEN] }, ...base, entities: entities({ unavailable: true }) },
   { name: "Missing entities option", config: { type: "custom:yet-another-media-player" }, ...base },

@@ -46,9 +46,9 @@ export default function PowerDistributionCard() {
 
   const center = isObj(cfg.center) ? cfg.center : {};
   const centerType = str(center.type) ?? "none";
-  const W = Math.round(width - 8);
+  const W = Math.round(width);
   const colW = centerType === "none" ? Math.floor((W - 8) / 2) : Math.floor((W - 16) * 0.32);
-  const centerW = W - 2 * colW - 16;
+  const centerW = W - 2 * colW - 32; // three 8 pt gaps and the 8 pt spacer beside the centre
   const flash = animation === "flash" && Math.floor(tick / 1000) % 2 === 0;
 
   const arrow = (it: Item, left: boolean): ReactNode => {
@@ -113,6 +113,7 @@ export default function PowerDistributionCard() {
   const bars = (): ReactNode => {
     const list = objs(center.bars);
     const bw = clamp(Math.floor((centerW - 8) / Math.max(list.length, 1)) - 6, 14, 30), bh = 76;
+    const cw = Math.max(bw + 8, Math.floor((centerW - 2 * (list.length - 1)) / Math.max(list.length, 1)));
     const cells = list.map((b, i) => {
       const preset = str(b.preset);
       const e = str(b.entity) ? ents[str(b.entity)!] : undefined;
@@ -124,11 +125,12 @@ export default function PowerDistributionCard() {
       const color = colourOf(b.bar_color) ?? "accent", bg = colourOf(b.bar_bg_color) ?? "secondary";
       const unit = str(b.unit_of_measurement) ?? (preset === "autarky" || preset === "ratio" || !preset ? "%" : "");
       const name = str(b.name) ?? (preset === "autarky" ? s.autarky : preset === "ratio" ? s.ratio : String(e?.attributes.friendly_name ?? ""));
+      const valueText = v === undefined ? "–" : `${Math.round(v)}${unit ? ` ${unit}` : ""}`;
       const fill = f > 0 ? `M0 ${round2(bh * (1 - f))}H${bw}V${bh}H0Z` : "";
       return (
         <Pressable key={i} onPress={() => go(b.tap_action ?? (e ? { action: "more-info" } : undefined), str(b.entity))} onDoubleTap={b.double_tap_action ? () => go(b.double_tap_action, str(b.entity)) : undefined}>
-          <VStack spacing={2} align="center" width={bw + 8}>
-            <Text size={11} weight="semibold" monospacedDigit>{v === undefined ? "–" : `${Math.round(v)}${unit ? ` ${unit}` : ""}`}</Text>
+          <VStack spacing={2} align="center" width={cw}>
+            <Text size={clamp(Math.floor(cw / (0.64 * valueText.length)), 8, 11)} weight="semibold" monospacedDigit lineLimit={1}>{valueText}</Text>
             <ZStack width={bw} height={bh} cornerRadius={4}>
               <Path d={`M0 0H${bw}V${bh}H0Z`} fill={bg} opacity={0.25} viewBox={`0 0 ${bw} ${bh}`} width={bw} height={bh} />
               {fill ? <Path d={fill} fill={color} viewBox={`0 0 ${bw} ${bh}`} width={bw} height={bh} /> : null}

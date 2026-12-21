@@ -24,7 +24,6 @@ export default defineStories([
   { name: "Theme background", config: { ...fire, use_theme_background: true }, ...base },
   { name: "Keyboard", config: { ...fire, button_overrides: { "keyboard-button": {} } }, ...base, play: async (r: Rendered) => { await r.press(r.find("Pressable", (b) => b.props.accessibilityLabel === "Keyboard")); } },
   { name: "No device (overrides only)", config: { type: "custom:firemote-card", entity: "none", device_family: "none", button_overrides: { "home-button": { action: "light.toggle", target: { entity_id: "light.bedroom_lamp" } } } }, ...base },
-  { name: "Hungarian", config: fire, ...base, locale: { language: "hu", uses24h: true } },
   { name: "Service error", config: fire, ...base, serviceError: "EFAILED", play: async (r: Rendered) => { await r.press(r.find("Pressable", (b) => b.props.accessibilityLabel === "Up")); } },
   { name: "Device unavailable", config: fire, ...base, entities: entities({ unavailable: true }) },
   { name: "Missing entity option", config: { type: "custom:firemote-card" }, ...base },

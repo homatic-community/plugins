@@ -10,7 +10,6 @@ const slotsCfg = { ...sensors, entity_possible_tomorrow: "sensor.pos_tom", entit
 
 export default defineStories([
   s("Weather entity only", weatherOnly),
-  s("Hungarian", weatherOnly, ents(), { locale: { language: "hu", uses24h: true } }),
   s("Sensors: all sections", { ...sensors, ...daily, text_card_title: "Home", text_card_title_2: "Budapest", text_update_time_prefix: "Updated", entity_extended: "sensor.extended" }),
   s("Overview: complete with decimals and separator", { ...sensors, ...only("overview"), text_card_title: "Home", text_update_time_prefix: "Updated", option_show_overview_decimals: true, option_show_overview_separator: true }),
   s("Overview: observations", { ...sensors, ...only("overview"), overview_layout: "observations", text_card_title: "Home" }),

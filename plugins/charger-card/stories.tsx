@@ -30,7 +30,6 @@ export default defineStories([
   { name: "Own state texts", config: { ...full, details: { ...details, statetext: { charging: "_Juice flowing" } } }, ...base },
   { name: "Raw texts (localize off)", config: { ...full, localize: false }, ...base },
   { name: "Without details", config: { ...config, name: "Garage charger" }, ...base },
-  { name: "Hungarian", config: full, ...base, locale: { language: "hu", uses24h: true }, play: open("Korlátok") },
   { name: "Service error", config: full, ...base, serviceError: "EFAILED", play: open("Pause") },
   { name: "Unavailable charger", config: full, ...base, entities: entities({ unavailable: true }) },
   { name: "Missing entity option", config: { type: "custom:charger-card" }, ...base },

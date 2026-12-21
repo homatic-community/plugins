@@ -7,7 +7,6 @@ const s = (name: string, config: Record<string, unknown>, extra: Record<string, 
 
 export default defineStories([
   s("Whole home", card),
-  s("Hungarian", card, { locale: { language: "hu", uses24h: true } }),
   s("Title and collapse", { ...card, title: "Batteries", collapse: 2 }),
   s("Expanded", { ...card, title: "Batteries", collapse: 2 }, { play: async (r: Rendered) => { await r.press(r.find("Pressable", (p) => p.props.accessibilityLabel === "Show all")); } }),
   s("Listed entities and options", { ...card, filter: {}, sort: { by: "name" }, entities: [

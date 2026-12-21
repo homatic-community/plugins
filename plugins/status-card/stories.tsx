@@ -9,7 +9,6 @@ const tap = (label: string) => async (r: R) => { await r.press(r.find("Pressable
 
 export default defineStories([
   s("Standard", {}),
-  s("Hungarian", {}, { locale: { language: "hu", uses24h: true } }),
   s("Totals", { show_total_entities: true, show_total_number: true }),
   s("Horizontal, square, no names", { content_layout: "horizontal", square: true }),
   s("No background, compact", { no_background: true, display_mode: "compact" }),

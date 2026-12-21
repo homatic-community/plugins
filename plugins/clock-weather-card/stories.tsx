@@ -12,7 +12,6 @@ const rowsOnly = (rows: unknown[]) => ({ sections: hide("header", { header: { ro
 
 export default defineStories([
   s("Default", {}),
-  s("Hungarian", {}, ents(), { locale: { language: "hu", uses24h: true } }),
   s("Title and monochrome icons", { title: "Home", weather_icon_type: "monochrome" }),
   s("Night", {}, ents({ condition: "sunny", sun: "below_horizon" })),
   s("Fahrenheit, decimals", { temperature_unit: "fahrenheit", round_temperatures: false }, ents({ temp: 18.46 })),

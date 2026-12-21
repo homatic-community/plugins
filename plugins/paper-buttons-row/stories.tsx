@@ -8,7 +8,6 @@ const locale = { language: "en", uses24h: true };
 
 export default defineStories([
   { name: "Minimal", config: row({ buttons: ["scene.daylight", { entity: "script.light_colour_flow", icon: "mdi:all-inclusive" }, { entity: "light.bedroom_light", name: false }] }), entities, locale },
-  { name: "Hungarian", config: row({ buttons: ["light.bedroom_light", "light.kitchen_light"] }), entities, locale: { language: "hu", uses24h: true } },
   { name: "Active and inactive", config: row({ buttons: ["light.bedroom_light", "light.kitchen_light", "switch.fan"] }), entities, locale },
   { name: "name, icon, image", config: row({ buttons: [{ entity: "light.bedroom_light", name: "Lamp", icon: "mdi:lamp" }, { image: "/local/custom.png", name: "Photo" }, { icon: "mdi:power", name: false }] }), entities, locale },
   { name: "state and state_text", config: row({ buttons: [{ entity: "fan.bedroom", layout: "icon|state", state: { attribute: "speed" }, state_text: { high: "III", medium: "II", low: "I" } }, { entity: "switch.fan", layout: "icon|name|state", state: true }] }), entities, locale },

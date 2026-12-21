@@ -18,7 +18,6 @@ const s = (name: string, config: Record<string, unknown>, extra: Record<string, 
 export default defineStories([
   s("Home flows (auto layout, narrow: vertical)", { ...home, title: "Power" }),
   s("Horizontal layout", { ...home, layout: "horizontal", height: 220, show_icons: true }),
-  s("Hungarian", home, { locale: { language: "hu", uses24h: true } }),
   s("Dark", { ...home, layout: "horizontal" }, { theme: { colorScheme: "dark" } }),
   s("Wide card, auto layout is horizontal", { ...home }, { layout: { width: 600 } }),
   s("Section min_width forces vertical", { ...home, layout: "auto", sections: [{ min_width: 300 }, { min_width: 300 }, { min_width: 300 }] }, { layout: { width: 600 } }),

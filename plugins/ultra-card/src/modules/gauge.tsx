@@ -102,7 +102,8 @@ export function GaugeModule({ m, tpl }: ModuleProps) {
   const vPos = m.show_value === false ? "none" : str(m.value_position) ?? "center";
   const nPos = m.show_name === false ? "none" : str(m.name_position) ?? "top";
   const scale = size / 100;
-  const vSize = clamp((num(m.value_font_size) ?? 24) * Math.min(1, scale * 0.6 + 0.2), 10, 96);
+  const inner = 2 * (r - thick / 2) * scale * 0.85;
+  const vSize = clamp(Math.min((num(m.value_font_size) ?? 24) * Math.min(1, scale * 0.6 + 0.2), inner / (0.62 * Math.max(3, valueText.length))), 10, 96);
   const off = (x: unknown, y: unknown) => ({ ...(num(x) ? { offsetX: clamp(num(x)!, -500, 500) } : {}), ...(num(y) ? { offsetY: clamp(num(y)!, -500, 500) } : {}) });
   const valueNode = <VStack {...off(m.value_x_offset, m.value_y_offset)}><T size={vSize} weight={m.value_bold === true ? "bold" : "semibold"} color={fg(m.value_color)} mono transform={m.value_uppercase === true ? "uppercase" : undefined} lines={1}>{valueText}</T></VStack>;
   const nameNode = name ? <VStack {...off(m.name_x_offset, m.name_y_offset)}><T size={num(m.name_font_size) ?? 16} weight={m.name_bold === true ? "bold" : undefined} color={fg(m.name_color) ?? "secondary"} transform={m.name_uppercase === true ? "uppercase" : undefined} lines={1} align="center">{name}</T></VStack> : null;

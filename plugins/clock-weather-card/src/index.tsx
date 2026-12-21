@@ -110,8 +110,8 @@ function TemplateText({ path, size }: { path: string; size: number }) {
 }
 
 const widthOf = (it: Item, size: number): number => {
-  if (it.k === "text") return it.text.length * size * 0.56;
-  if (it.k === "badge") return it.text.length * size * 0.56 + 14;
+  if (it.k === "text") return it.text.length * size * 0.62; // bold digits run wider than average text
+  if (it.k === "badge") return it.text.length * size * 0.62 + 14;
   if (it.k === "icon") return size * 1.2;
   if (it.k === "tpl") return size * 8;
   return 0;
@@ -122,10 +122,13 @@ function Row({ row, rowPath, c, avail }: { row: Obj; rowPath: string; c: Cx; ava
   const items = segs.map((s, i) => describe(s, `${rowPath}.segments[${i}].template`, c)).filter((x): x is Item => !!x);
   if (items.length === 0) return null;
   let size = clamp(lengthOf(row.font_size, 16, c.len), 8, 96);
-  const need = items.reduce((a, it) => a + widthOf(it, size), 0) + (items.length - 1) * 6;
-  if (need > avail) size = Math.max(8, Math.floor((size * avail) / need));
   const hasSpacer = items.some((i) => i.k === "spacer");
   const align = row.alignment === "center" ? "center" : row.alignment === "right" ? "right" : "left";
+  // Every spacer (the row's own, or the pair that aligns it) takes at least 8 pt plus the 6 pt gap beside it.
+  const spacers = hasSpacer ? items.filter((i) => i.k === "spacer").length : (align === "center" ? 2 : 1);
+  const fixed = (items.length - 1) * 6 + spacers * 14;
+  const need = items.reduce((a, it) => a + widthOf(it, size), 0);
+  if (need + fixed > avail) size = Math.max(8, Math.floor((size * Math.max(1, avail - fixed)) / need));
   const nodes = items.map((it, i): ReactNode => {
     switch (it.k) {
       case "text": return <Text key={i} size={size} weight={it.weight} lineLimit={1} color={it.color as never}>{it.text}</Text>;
@@ -314,8 +317,11 @@ function List({ sec, c, id, width }: { sec: Obj; c: Cx; id: string; width: numbe
   const th = clamp(Math.round(sec.bar_thickness === undefined ? rowH * 0.6 : typeof sec.bar_thickness === "string" && sec.bar_thickness.trim().endsWith("%") ? (rowH * (numOf(sec.bar_thickness.replace("%", "")) ?? 60)) / 100 : lengthOf(sec.bar_thickness, rowH * 0.6, c.len)), 3, 24);
   const stops: Stop[] = stopsOf(sec.gradient);
   const tempUnit = c.tempUnit, srcUnit = str(w.attributes.temperature_unit);
-  const fnt = Math.round(14 * scale), labW = Math.round((type === "hourly" ? 46 : 40) * scale);
-  let valW = Math.round(34 * scale);
+  // A narrow card (a 2-column phone grid is ~150 pt inside) packs the columns tighter so the high value still fits.
+  const narrow = width < 240, gap = narrow ? 4 : 10;
+  const fnt = Math.round(14 * scale);
+  let labW = Math.round((type === "hourly" ? 46 : 40) * scale);
+  let valW = Math.round((narrow ? 26 : 34) * scale);
   const hasUnit = typeof sec.attribute_unit === "string";
   const unitFor = () => (hasUnit ? String(sec.attribute_unit) : isTemp ? tempUnit : weatherUnit(attr, w.attributes, tempUnit) ?? "");
   const dispTemp = (v: number) => convertTemp(v, srcUnit, tempUnit);
@@ -348,8 +354,9 @@ function List({ sec, c, id, width }: { sec: Obj; c: Cx; id: string; width: numbe
       prev = hiRaw;
     }
   });
+  if (narrow) labW = Math.min(labW, Math.ceil(Math.max(...data.map((d) => d.label.length)) * fnt * 0.62) + 4);
   valW = Math.max(valW, Math.ceil(Math.max(...data.flatMap((d) => [d.lowText?.length ?? 0, d.highText?.length ?? 0])) * fnt * 0.68) + 6);
-  const barW = Math.max(30, width - labW - iconPx - valW * (isTemp ? 2 : 1) - 10 * (isTemp ? 4 : 3) - 4);
+  const barW = Math.max(narrow ? 12 : 30, width - labW - iconPx - valW * (isTemp ? 2 : 1) - gap * (isTemp ? 4 : 3) - 4);
   const axisLo = Math.min(...data.map((d) => d.lo), isTemp ? Infinity : 0), axisHi = Math.max(...data.map((d) => d.hi), isTemp ? -Infinity : 0);
   const span = axisHi - axisLo || 1;
   const px = (v: number) => ((v - axisLo) / span) * barW;
@@ -363,7 +370,7 @@ function List({ sec, c, id, width }: { sec: Obj; c: Cx; id: string; width: numbe
         const bw = Math.max(1, w2 - th);
         const blocks = Array.from({ length: n }, (_, i) => d.lo + ((i + 0.5) / n) * (d.hi - d.lo));
         return (
-          <HStack key={d.key} spacing={10} align="center" fillWidth>
+          <HStack key={d.key} spacing={gap} align="center" fillWidth>
             <Text size={fnt} width={labW} lineLimit={1}>{d.label}</Text>
             <Icon name={d.icon} size={clamp(Math.round(iconPx), 8, 64)} color={d.iconColor as never} />
             {isTemp ? <Text size={fnt} color="secondary" width={valW} alignment="trailing" lineLimit={1}>{d.lowText ?? ""}</Text> : null}

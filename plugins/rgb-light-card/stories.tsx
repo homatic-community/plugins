@@ -31,7 +31,6 @@ export default defineStories([
   { name: "Narrow card", config: card({ justify: "between" }), ...base, layout: { width: 200 } },
   { name: "hide_when_off: on", config: card({ hide_when_off: true }), ...base },
   { name: "hide_when_off: off", config: card({ hide_when_off: true, entity: "light.off" }), ...base },
-  { name: "Hungarian error", config: { type: "custom:rgb-light-card", entity: "light.example" }, ...base, locale: { language: "hu", uses24h: true } },
   { name: "Service error", config: card({}), ...base, serviceError: "EFAILED", play: async (r) => { await r.press(r.findAll("Pressable")[0]!); } },
   { name: "Unavailable light", config: card({ entity: "light.gone" }), ...base },
   { name: "Not a light", config: card({ entity: "switch.plug" }), ...base },

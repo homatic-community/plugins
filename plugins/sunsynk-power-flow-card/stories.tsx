@@ -12,7 +12,6 @@ const loadEnt = { essential_load1: "sensor.heater", essential_load2: "sensor.pum
 
 export default defineStories([
   s("Lite, defaults", cfg()),
-  s("Hungarian", cfg(), { locale: { language: "hu", uses24h: true } }),
   s("Dark", cfg(), { theme: { colorScheme: "dark" } }),
   s("Compact", cfg({ cardstyle: "compact", title: "Inverter one", title_colour: "#ff7043", title_size: "18px" })),
   s("Full", cfg({ cardstyle: "full", battery: { show_daily: true, battery_one: { energy: 15960, shutdown_soc: 20 } }, solar: { show_daily: true, efficiency: 3, mppts: 4, max_power: 5000, pv1_max_power: 2000, pv2_max_power: 1500 }, grid: { show_daily_buy: true, show_daily_sell: true }, load: { show_daily: true } },

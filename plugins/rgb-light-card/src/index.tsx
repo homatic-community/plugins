@@ -37,8 +37,11 @@ export default function RgbLightCard() {
     call("light", "turn_on", data, id ? { entity_id: id } : undefined).catch(() => {});
   };
 
-  // Circles wrap into rows like the original's flex-wrap (each takes the circle and its margins).
-  const perRow = Math.max(1, Math.floor(layout.width / (size * 1.5)));
+  // Circles wrap into rows like the original's flex-wrap: each takes a slot of the circle and its margins (a label
+  // stays on one line within it); spread rows also need a spacer (at least 8 pt) between slots.
+  const slot = Math.round(size * 1.5);
+  const spread = justify === "between" || justify === "around";
+  const perRow = Math.max(1, spread ? Math.floor((layout.width + 8) / (slot + 8)) : Math.floor(layout.width / slot));
   const rows: ColorConfig[][] = [];
   for (let i = 0; i < colors.length; i += perRow) rows.push(colors.slice(i, i + perRow));
 
@@ -46,11 +49,11 @@ export default function RgbLightCard() {
     const color = circleColor(c);
     const label = typeof c.label === "string" ? plainLabel(c.label) : "";
     return (
-      <VStack key={i} spacing={2} align="center">
+      <VStack key={i} spacing={2} align="center" width={slot}>
         <Pressable accessibilityLabel={label || (c.type === "action" ? String(c.action) : `${color}`)} onPress={() => apply(c)}>
           <VStack width={size} height={size} cornerRadius={Math.min(24, size / 2)} background={color.slice(0, 7)} backgroundOpacity={color.length === 9 ? parseInt(color.slice(7), 16) / 255 : 1} />
         </Pressable>
-        {label ? <Text size={labelSize} alignment="center" lineLimit={2}>{label}</Text> : null}
+        {label ? <Text size={labelSize} alignment="center" lineLimit={1}>{label}</Text> : null}
       </VStack>
     );
   };
@@ -59,10 +62,9 @@ export default function RgbLightCard() {
     <VStack spacing={Math.round(size / 4)} align="leading" fillWidth>
       {rows.map((row, r) => {
         const items = row.map((c, i) => circle(c, r * perRow + i));
-        const spread = justify === "between" || justify === "around";
         const children = spread ? items.flatMap((it, i) => (i === 0 ? [it] : [<Spacer key={`s${i}`} />, it])) : items;
         return (
-          <HStack key={r} spacing={Math.round(size / 2)} align="top" fillWidth>
+          <HStack key={r} spacing={0} align="top" fillWidth>
             {justify === "right" || justify === "center" || justify === "around" ? <Spacer key="lead" /> : null}
             {children}
             {justify === "left" || justify === "center" || justify === "around" ? <Spacer key="trail" /> : null}

@@ -188,7 +188,7 @@ function ListView({ days, c, h, limitEvents, completeDays }: { days: Day[]; c: C
 function ColumnView({ days, c, h, cols, scroll }: { days: Day[]; c: Ctx; h: Handlers; cols: number; scroll: boolean }) {
   const { opt, today } = c;
   const minW = num(opt("min_day_width"), 140);
-  const colW = scroll ? minW : Math.floor((c.width - 24 - (cols - 1) * 6) / cols);
+  const colW = scroll ? minW : Math.floor((c.width - (cols - 1) * 6) / cols);
   const shown = days.slice(0, scroll ? days.length : cols);
   const per = Math.max(1, Math.floor(NODE_BUDGET / Math.max(1, shown.length) / 14));
   const columns = shown.map((d) => (
@@ -209,7 +209,7 @@ function ColumnView({ days, c, h, cols, scroll }: { days: Day[]; c: Ctx; h: Hand
 function MonthView({ days, c, h, selected, onSelect }: { days: Day[]; c: Ctx; h: Handlers; selected: number | undefined; onSelect: (d: number) => void }) {
   const { opt, today } = c;
   const weeks = Math.round(days.length / 7);
-  const cellW = (c.width - 24) / 7;
+  const cellW = c.width / 7;
   const wide = cellW >= num(opt("min_day_width"), 80);
   const weekendBg = colour(opt("weekend_background_color")) ?? "#808080";
   const todayBg = colour(opt("today_background_color"));
@@ -224,13 +224,15 @@ function MonthView({ days, c, h, selected, onSelect }: { days: Day[]; c: Ctx; h:
       const bg = sel ? token("accent", "accent") : isToday && todayBg ? todayBg : weekend && opt("weekend_background_color") !== "transparent" ? weekendBg : undefined;
       return (
         <Pressable key={d.day} onPress={() => onSelect(d.day)} accessibilityLabel={intl(c.f.locale, { dateStyle: "full" }, d.day)}>
-          <VStack spacing={2} align="center" width={Math.floor(cellW)} height={wide ? 70 : 46} padding={2} cornerRadius={6} opacity={out ? 0.45 : 1}
+          <VStack spacing={2} align="center" width={Math.floor(cellW)} height={wide ? 78 : 46} padding={2} cornerRadius={6} opacity={out ? 0.45 : 1}
             {...(bg ? { background: bg, backgroundOpacity: sel ? 0.3 : 0.08 } : {})} {...(isToday ? { borderColor: todayAccent(c), borderWidth: 1 } : {})}>
             <Text size={13} weight={isToday ? "bold" : "regular"} color={isToday ? todayAccent(c) : "primary"}>{String(new Date(d.day).getDate())}</Text>
             {wide
               ? d.items.slice(0, 2).map((it, i) => <Text key={i} size={px(opt("cell_event_font_size"), 10)} lineLimit={1} background={it.row.accent} backgroundOpacity={0.3} cornerRadius={3} padding={1}>{it.row.priv ? c.s.private : it.row.title}</Text>)
               : <HStack spacing={2}>{d.items.slice(0, 3).map((it, i) => <VStack key={i} width={5} height={5} cornerRadius={3} background={it.row.accent} backgroundOpacity={1} />)}</HStack>}
             {wide && d.items.length > 2 ? <Text size={9} color="secondary">{c.s.more(d.items.length - 2)}</Text> : null}
+            {/* Keeps the day number at the top of every cell, with or without events. */}
+            <Spacer />
           </VStack>
         </Pressable>
       );
@@ -417,7 +419,7 @@ export default function CalendarCardPro() {
   if (eff === "month") body = <MonthView days={days} c={c} h={h} selected={pickedDay} onSelect={dayTap} />;
   else if (eff === "column") {
     const minW = num(opt("min_day_width"), 140);
-    const fit = Math.floor((width - 24) / minW);
+    const fit = Math.floor(width / minW);
     const want = Math.min(count, Math.floor(num(opt("days_to_show"), 3)) || 3);
     const cols = Math.min(want, fit);
     const minCols = Math.max(1, Math.floor(num(opt("min_days_to_show"), 1)));

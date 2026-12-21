@@ -24,7 +24,6 @@ export default defineStories([
   { name: "Key overrides", config: { ...config, keys: { PLAY: { icon: "mdi:play-circle", style: "color: green;" }, VOLUME_UP: { service: "media_player.volume_up", data: { entity_id: "media_player.soundbar" }, icon: "mdi:volume-plus", style: "color: green;" }, VOLUME_DOWN: { service: "media_player.volume_down", data: { entity_id: "media_player.soundbar" }, icon: "mdi:volume-minus" }, RECORD: { service: "script.movie_mode", icon: "mdi:movie-open", style: "color: orange;" } } }, ...base },
   { name: "Channel pad", config: { ...config, channels: [{ image: "/local/tv_logo/one.png", number: "501" }, { image: "/local/tv_logo/two.png", number: "502" }, { number: "503" }] }, ...base, play: tap("Channels") },
   { name: "Channel pad without channels", config, ...base, play: tap("Channels") },
-  { name: "Hungarian", config, ...base, locale: { language: "hu", uses24h: true } },
   { name: "Service error", config, ...base, serviceError: "EFAILED", play: tap("Up") },
   { name: "TV unavailable", config, ...base, entities: entities({ unavailable: true }) },
   { name: "Missing entity option", config: { type: "custom:lg-remote-control" }, ...base },

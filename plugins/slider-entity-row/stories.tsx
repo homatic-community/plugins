@@ -9,7 +9,6 @@ const slide = (v: number) => async (r: import("@homatic/testing").Rendered) => {
 
 export default defineStories([
   { name: "Light brightness", config: row({ entity: "light.bed_light" }), entities, locale },
-  { name: "Hungarian", config: row({ entity: "light.ceiling_lights", name: "Mennyezet" }), entities, locale: { language: "hu", uses24h: true } },
   { name: "Dragged to 75", config: row({ entity: "light.bed_light" }), entities, locale, play: slide(75) },
   { name: "Light off", config: row({ entity: "light.ceiling_lights" }), entities, locale },
   { name: "Light: color_temp", config: row({ entity: "light.temp_lamp", attribute: "color_temp" }), entities, locale },

@@ -102,7 +102,7 @@ export default function StatisticsGraphChartCard() {
 
   if (!series.length) return <Text color="error">{s.noEntities}</Text>;
 
-  const W = Math.round(width - 8);
+  const W = Math.round(width);
   const height = Math.round(clamp(numOf(cfg.height) ?? 150, 40, 600));
   const sparkline = cfg.sparkline === true && mode === "timeline";
   const visible = series.filter((x) => x.def.show_graph !== false && !hidden.includes(x.idx) && (only === null || only === x.idx));

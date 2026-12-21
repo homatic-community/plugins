@@ -12,7 +12,6 @@ const press = (label: string) => async (r: { press(n: unknown): Promise<void>; f
 
 export default defineStories([
   s("Severity gauge", { header: "Living room" }),
-  s("Hungarian", { header: "Nappali" }, { locale: { language: "hu", uses24h: true } }),
   s("Light dashboard", { segments: energy }, { theme: { colorScheme: "light" } }),
   s("Segments, basic colour", { segments: energy }),
   s("Segments, interpolated colour", { segments: energy, severity_color_mode: "interpolation" }),

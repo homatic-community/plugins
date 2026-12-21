@@ -234,9 +234,9 @@ export default function GaugeCardPro() {
       ? <Icon key={key} name={icon} size={size} color={color} />
       : (
         <HStack key={key} spacing={2} align="bottom">
-          {t.before && t.unit ? <Text size={Math.round(size * 0.55)} color={color} lineLimit={1}>{t.unit}</Text> : null}
+          {t.before && t.unit ? <Text size={Math.max(8, Math.round(size * 0.55))} color={color} lineLimit={1}>{t.unit}</Text> : null}
           <Text size={size} weight="semibold" color={color} lineLimit={1} monospacedDigit>{t.text}</Text>
-          {!t.before && t.unit ? <Text size={Math.round(size * 0.55)} color={color} lineLimit={1}>{t.unit}</Text> : null}
+          {!t.before && t.unit ? <Text size={Math.max(8, Math.round(size * 0.55))} color={color} lineLimit={1}>{t.unit}</Text> : null}
         </HStack>
       );
     const handlers = act(cfg, false);

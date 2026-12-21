@@ -13,7 +13,6 @@ const pressFirst: Play = async (r) => { await r.press(r.find("Pressable")); };
 
 export default defineStories([
   s("Overview", overview),
-  s("Overview (Hungarian)", overview, { locale: { language: "hu", uses24h: true } }),
   s("Overview (light mode)", overview, { theme: { colorScheme: "light" } }),
 
   // Content

@@ -8,7 +8,6 @@ const s = (name: string, config: Record<string, unknown>, ents: Record<string, u
 
 export default defineStories([
   s("Wind: friend direction and value", wind),
-  s("Hungarian", wind, entities(), { locale: { language: "hu", uses24h: true } }),
   s("Sun: circle indicator and an attribute", sun),
   s("Indicator arrow_inward", { ...minimal, indicator_sensors: [{ sensor: "sensor.wind_dir", indicator: { image: "arrow_inward" } }] }),
   s("Indicator mdi icon outside the circle", { ...minimal, indicator_sensors: [{ sensor: "sensor.wind_dir", indicator: { image: "mdi:weather-sunset-down", size: 24, radius: 85, color: "#ff00ff" } }] }),

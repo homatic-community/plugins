@@ -40,7 +40,6 @@ export default defineStories([
   { name: "my-slider-v2: unsupported domain", config: v2({ entity: "sensor.temperature" }), ...base },
   { name: "my-slider-v2: entity not found", config: v2({ entity: "light.nope" }), ...base },
   { name: "my-slider-v2: no entity", config: { type: "custom:my-slider-v2" }, ...base },
-  { name: "my-slider-v2: Hungarian", config: v2({ entity: "lock.front" }), ...base, locale: { language: "hu", uses24h: true } },
   { name: "my-slider: brightness", config: v1({}), ...base },
   { name: "my-slider: warmth, colours, height", config: v1({ function: "Warmth", height: "30px", mainSliderColor: "green", secondarySliderColor: "red", thumbColor: "black" }), ...base },
   { name: "my-slider: input_number with step", config: v1({ entity: "input_number.eq", step: "3", minSet: -6, maxSet: 6 }), ...base },

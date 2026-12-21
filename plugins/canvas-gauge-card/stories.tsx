@@ -11,7 +11,6 @@ export default defineStories([
   s("Example 2: half gauge with a shadow text", halfNamed),
   s("Example 3: full gauge with a shadow text", full),
   s("Example 4: small gauge, light card", small),
-  s("Hungarian", half, { locale: { language: "hu", uses24h: true } }),
   s("Library defaults", { type: "custom:canvas-gauge-card", entity: "sensor.processor_use" }),
   s("Needle: arrow and line", g({ needleType: "arrow", needleWidth: 4, colorNeedle: "#e53935", needleCircleSize: 12, borders: false })),
   s("Needle: line", g({ needleType: "line", needleWidth: 3, colorNeedle: "#43a047", borders: false })),

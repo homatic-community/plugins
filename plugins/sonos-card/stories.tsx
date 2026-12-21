@@ -30,7 +30,6 @@ export default defineStories([
   { name: "Search section (not available)", config: { ...config, sections: ["player", "search"] }, ...base, play: tap("Search") },
   { name: "Player names", config: { ...config, sections: ["groups"], entityNameRegexToReplace: "^Kitchen$", entityNameReplacement: "Cooking", mediaTitleRegexToReplace: " Song", mediaTitleReplacement: "" }, ...base },
   { name: "Only some players", config: { ...config, sections: ["groups"], entities: [B, L] }, ...base },
-  { name: "Hungarian", config, ...base, locale: { language: "hu", uses24h: true } },
   { name: "Service error", config, ...base, serviceError: "EFAILED", play: tap("Pause") },
   { name: "Selected player unavailable", config, ...base, entities: entities({ unavailable: true }) },
   { name: "No players", config, ...base, entities: {} },

@@ -406,7 +406,7 @@ export default function WindroseCard() {
       {labels.map((l, i) => {
         const a = ((l.deg + rot) * Math.PI) / 180, rr = ((R + 10) * S) / 200;
         const size = fz(l.size * 0.9, 9, 20);
-        return <Text key={`d${i}`} size={size} weight="semibold" color={l.color as never} lineLimit={1} alignment="center" width={28} offsetX={Math.round(Math.sin(a) * rr)} offsetY={-Math.round(Math.cos(a) * rr)}>{l.text}</Text>;
+        return <Text key={`d${i}`} size={size} weight="semibold" color={l.color as never} lineLimit={1} alignment="center" width={Math.ceil(l.text.length * size * 0.9) + 6} offsetX={Math.round(Math.sin(a) * rr)} offsetY={-Math.round(Math.cos(a) * rr)}>{l.text}</Text>;
       })}
     </ZStack>
   );

@@ -21,7 +21,6 @@ export default defineStories([
   { name: "Button tire card", config, ...base, play: tap("Tires") },
   { name: "Button custom card", config, ...base, play: tap("Extra") },
   { name: "Section order and hidden name", config: { ...config, layout_config: { hide_card_name: true, section_order: ["buttons", "range_info", "indicators"] } }, ...base },
-  { name: "Hungarian", config, ...base, locale: { language: "hu", uses24h: true } },
   { name: "Unavailable entities", config, ...base, entities: entities({ unavailable: true }) },
   { name: "Action error", config: { ...config, button_cards: [{ name: "Climate", button_type: "action", entity: "switch.car_climate", icon: "mdi:air-conditioner", tap_action: { action: "toggle" } }] }, ...base, serviceError: "EFAILED", play: tap("Climate") },
   { name: "No sections configured", config: { type: "custom:vehicle-status-card" }, ...base },

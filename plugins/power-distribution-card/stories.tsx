@@ -10,7 +10,6 @@ const s = (name: string, config: Record<string, unknown>, extra: Record<string, 
 
 export default defineStories([
   s("Home, solar, battery, grid with bars", c()),
-  s("Hungarian", c(), { locale: { language: "hu", uses24h: true } }),
   s("Dark", c(), { theme: { colorScheme: "dark" } }),
   s("Every preset", c({ center: { type: "none" } }, ["home", "solar", "battery", "grid", "car_charger", "consumer", "hydro", "pool", "producer", "wind", "heating"].map((p, i) => ({ preset: p, entity: ["sensor.home", "sensor.solar", "sensor.battery", "sensor.grid", "sensor.car", "sensor.lamp", "sensor.hydro", "sensor.pool", "sensor.wind", "sensor.wind", "sensor.heating"][i] })))),
   s("Placeholder items", c({ center: { type: "none" } }, [{ entity: "sensor.solar", preset: "solar" }, {}, { preset: "placeholder" }, { entity: "sensor.home", preset: "home" }])),

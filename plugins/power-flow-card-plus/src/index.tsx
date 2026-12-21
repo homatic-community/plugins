@@ -100,7 +100,7 @@ export default function PowerFlowCardPlus() {
   });
   const indShown = devs.filter(({ d, v }) => boolOf(d.display_zero, false) || (v !== undefined && Math.abs(v) > (numOf(d.display_zero_tolerance) ?? 0)));
   if (cfg.sort_individual_devices !== false) indShown.sort((a, b) => Math.abs(b.total) - Math.abs(a.total) || a.id.localeCompare(b.id));
-  const W0 = Math.round(width - 8);
+  const W0 = Math.round(width);
   const maxDev = boolOf(cfg.allow_layout_break, false) || W0 >= 300 ? 4 : 2;
   const shownDevs = indShown.slice(0, maxDev);
   const indSum = devs.reduce((a, x) => a + Math.max(x.v ?? 0, 0), 0);

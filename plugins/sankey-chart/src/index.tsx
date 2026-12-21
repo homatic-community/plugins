@@ -106,7 +106,7 @@ export default function SankeyChart() {
   void splitUnit;
 
   // ---- layout ----
-  const W = Math.round(width - 8);
+  const W = Math.round(width);
   const secCfg = objs(cfg.sections);
   const secs = [...new Set(g2.nodes.filter((n) => n.value > 0).map((n) => n.section))].sort((a, b) => a - b);
   const minWidth = secs.reduce((a, _x, i) => a + (numOf(secCfg[i]?.min_width) ?? 150), 0);

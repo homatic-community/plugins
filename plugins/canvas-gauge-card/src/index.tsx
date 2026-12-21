@@ -103,7 +103,10 @@ export default function CanvasGaugeCard() {
     path("tmaj", dMaj, { stroke: majorC.color, strokeWidth: Math.max(0.5, numOf(g.ticksWidth) ?? 2) * k, opacity: majorC.alpha });
     // Numbers.
     const numC = col("colorNumbers", "#444444");
-    const numSize = (numOf(g.fontNumbersSize) ?? 20) * k * 0.85;
+    // Shrunk to the arc between two majors, so neighbouring labels never run into each other.
+    const longest = Math.max(1, ...majors.map((m) => m.length));
+    const step = (rNumFloor * sweep * Math.PI) / 180 / nMaj;
+    const numSize = Math.min((numOf(g.fontNumbersSize) ?? 20) * k * 0.85, step / (0.6 * longest + 0.25));
     const rNum = rNumFloor - numSize * 0.55;
     if (g.fontNumbersSize !== 0)
       majors.forEach((label, i) => { const [x, y] = pt(cx, cy, rNum, from + (i / nMaj) * sweep); if (y + numSize * 0.6 <= viewH) txt(`n${i}`, x, y, label, numSize, numC.color, { opacity: numC.alpha }); });

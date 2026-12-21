@@ -57,17 +57,24 @@ export default function WeatherChartCard() {
     if (iconsDir && cond) return <Image path={`${iconsDir}/${night2 && cond === "sunny" ? "clear-night" : cond}.svg`} width={size} height={size} contentMode="fit" />;
     return <Icon name={conditionIcon(cond, night2)} size={clamp(size, 8, 64)} color="accent" />;
   };
+  const mainIcon = clamp(iconSize * 2, 16, 64);
+  const tempSize0 = clamp(Math.round(numOf(cfg.current_temp_size) ?? 28), 10, 60);
+  const timeSize0 = clamp(Math.round(numOf(cfg.time_size) ?? 26), 10, 60);
+  const timeText = format(ctx.hour12 === false ? (showSeconds ? "HH:mm:ss" : "HH:mm") : (showSeconds ? "h:mm:ss a" : "h:mm a"), now, ctx);
+  const headNeed = (cfg.show_temperature === false ? 0 : 0.62 * tempText(temp).length * tempSize0) + (cfg.show_time === true ? 0.62 * timeText.length * timeSize0 : 0);
+  const headFit = headNeed > 0 ? Math.min(1, (layout.width - mainIcon - 32) / headNeed) : 1;
+  const tempSize = Math.max(10, Math.floor(tempSize0 * headFit)), timeSize = Math.max(10, Math.floor(timeSize0 * headFit));
   const main = cfg.show_main === false ? null : (
     <HStack spacing={8} align="center" fillWidth>
-      {condIcon(weather.state, clamp(iconSize * 2, 16, 64), night)}
+      {condIcon(weather.state, mainIcon, night)}
       <VStack spacing={0} align="leading">
-        {cfg.show_temperature === false ? null : <Text size={clamp(Math.round(numOf(cfg.current_temp_size) ?? 28), 10, 60)} weight="semibold" lineLimit={1}>{tempText(temp)}</Text>}
+        {cfg.show_temperature === false ? null : <Text size={tempSize} weight="semibold" lineLimit={1}>{tempText(temp)}</Text>}
         {cfg.show_current_condition === false ? null : <Text size={13} color="secondary" lineLimit={1}>{conditionLabel(weather.state, language)}</Text>}
       </VStack>
       <Spacer />
       {cfg.show_time === true ? (
         <VStack spacing={0} align="trailing">
-          <Text size={clamp(Math.round(numOf(cfg.time_size) ?? 26), 10, 60)} weight="semibold" monospacedDigit lineLimit={1}>{format(ctx.hour12 === false ? (showSeconds ? "HH:mm:ss" : "HH:mm") : (showSeconds ? "h:mm:ss a" : "h:mm a"), now, ctx)}</Text>
+          <Text size={timeSize} weight="semibold" monospacedDigit lineLimit={1}>{timeText}</Text>
           {cfg.show_day === true || cfg.show_date === true ? <Text size={clamp(Math.round(numOf(cfg.day_date_size) ?? 15), 8, 40)} color="secondary" lineLimit={1}>{[cfg.show_day === true ? format("EEEE", now, ctx) : undefined, cfg.show_date === true ? format("d MMM yyyy", now, ctx) : undefined].filter(Boolean).join(", ")}</Text> : null}
         </VStack>
       ) : null}
@@ -113,11 +120,12 @@ export default function WeatherChartCard() {
       add("changed", "mdi:update", min < 1 ? s.justNow : min < 60 ? s.minAgo(min) : min < 1440 ? s.hourAgo(Math.round(min / 60)) : s.dayAgo(Math.round(min / 1440)), true);
     }
   }
+  const perRow = layout.width < 300 ? 2 : 3;
   const attrs = cfg.show_attributes === false ? null : (
     <VStack spacing={4} fillWidth>
       {(() => {
         const rows: Item[][] = []; let cur: Item[] = [];
-        for (const it of items) { if (it.wide) { if (cur.length) rows.push(cur), cur = []; rows.push([it]); } else { cur.push(it); if (cur.length === 3) rows.push(cur), cur = []; } }
+        for (const it of items) { if (it.wide) { if (cur.length) rows.push(cur), cur = []; rows.push([it]); } else { cur.push(it); if (cur.length === perRow) rows.push(cur), cur = []; } }
         if (cur.length) rows.push(cur);
         return rows.map((r, i) => (
           <HStack key={i} spacing={10} align="center" fillWidth>

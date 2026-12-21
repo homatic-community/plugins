@@ -77,7 +77,7 @@ function EventRow({ i, c, di, isNext, firstOfDay }: { i: Item; c: Ctx; di: numbe
   const showDate = bool(cfg.showEventDate, true) && (firstOfDay || bool(cfg.showDatePerEvent, false));
   const left = bool(cfg.showEventDate, true) ? (
     <VStack width={compact ? 44 : 56} align="center">
-      {showDate ? <DateText ms={i.start >= i.day ? i.day : i.day} c={c} /> : null}
+      {showDate ? <DateText ms={i.start >= i.day ? i.day : i.day} c={c} width={compact ? 44 : 56} /> : null}
     </VStack>
   ) : null;
   const hoursLine = [hours, rel ? `(${rel})` : "", remaining].filter(Boolean).join(" ");
@@ -107,7 +107,7 @@ function EventRow({ i, c, di, isNext, firstOfDay }: { i: Item; c: Ctx; di: numbe
   );
 }
 
-function DateText({ ms, c }: { ms: number; c: Ctx }) {
+function DateText({ ms, c, width }: { ms: number; c: Ctx; width: number }) {
   const { cfg, s, now } = c;
   let text: string;
   const d = dayDiff(now, ms);
@@ -117,7 +117,8 @@ function DateText({ ms, c }: { ms: number; c: Ctx }) {
   const lines = text.split(/\s+/).filter(Boolean).slice(0, 3);
   return (
     <VStack align="center" spacing={0}>
-      {lines.map((l, k) => <Text key={k} size={k === 1 && lines.length > 2 ? 20 : 12} weight={k === 1 ? "bold" : "regular"} color={d === 0 ? "accent" : "primary"} lineLimit={1}>{l}</Text>)}
+      {/* A one-word label ("Tomorrow", "Übermorgen") shrinks to the column instead of being cut off. */}
+      {lines.map((l, k) => <Text key={k} size={k === 1 && lines.length > 2 ? 20 : Math.max(8, Math.min(12, Math.floor(width / (0.6 * l.length))))} weight={k === 1 ? "bold" : "regular"} color={d === 0 ? "accent" : "primary"} lineLimit={1}>{l}</Text>)}
       {bool(cfg.showMonth, false) && lines.length < 3 ? <Text size={11} color="secondary">{intl(c.f.locale, { month: "short" }, ms)}</Text> : null}
     </VStack>
   );
@@ -152,7 +153,7 @@ function MonthGrid({ c, items, anchor, selected, onSelect, inline }: { c: Ctx; i
   const { cfg, now } = c;
   const g = monthGrid(anchor, c.first, bool(cfg.showLastCalendarWeek, false));
   const weekCol = bool(cfg.showWeekNumber, false) ? 22 : 0;
-  const cellW = Math.floor((c.width - 24 - weekCol) / 7);
+  const cellW = Math.floor((c.width - weekCol) / 7);
   const gridColor = color(cfg.calGridColor, "secondary") ?? "secondary";
   const byDay = new Map<number, Item[]>();
   for (const i of items) {
@@ -220,7 +221,7 @@ function Summary({ day, items, c }: { day: number; items: Item[]; c: Ctx }) {
 
 function Planner({ c, groups, ens, plannerDays }: { c: Ctx; groups: { day: number; items: Item[] }[]; ens: Entry[]; plannerDays: number }) {
   const { cfg, f } = c;
-  const colW = clamp(Math.floor((c.width - 24 - 64) / Math.max(1, ens.length)), 96, 200);
+  const colW = clamp(Math.floor((c.width - 64) / Math.max(1, ens.length)), 96, 200);
   const head = (
     <HStack spacing={4} align="center">
       <VStack width={60} />

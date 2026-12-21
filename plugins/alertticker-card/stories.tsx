@@ -11,7 +11,6 @@ const clearCfg = { alerts: [{ ...door, entity: "binary_sensor.back_door" }], sho
 
 export default defineStories([
   s("One alert", { alerts: [door] }),
-  s("Hungarian", { alerts: [smoke] }, { locale: { language: "hu", uses24h: true } }),
   s("Cycling alerts with counter", { alerts: [smoke, door, co2], cycle_interval: 5 }),
   s("Themes and levels", { alerts: [{ ...smoke, theme: "fire" }] }),
   s("Battery filter with placeholders", { alerts: [{ entity_filter: "battery", attribute: "battery_level", operator: "<=", state: "20", message: "Low battery: {name} ({state}%)", theme: "battery", battery_trim_name: true }] }),

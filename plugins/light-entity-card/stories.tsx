@@ -34,7 +34,6 @@ export default defineStories([
   { name: "shorten_cards, full_width_sliders, child_card", config: card({ shorten_cards: true, full_width_sliders: true, child_card: true, consolidate_entities: true, group: true }), ...base },
   { name: "transition", config: card({ transition: 2 }), ...base, play: async (r) => { await r.toggle(r.find("Toggle"), false); } },
   { name: "Narrow card", config: card({ show_slider_percent: true, header: "A very long light name for a narrow card" }), ...base, layout: { width: 200 } },
-  { name: "Hungarian", config: card({}), ...base, locale: { language: "hu", uses24h: true } },
   { name: "Unavailable", config: card({ entity: "light.gone" }), ...base },
   { name: "Service error", config: card({}), ...base, serviceError: "EFAILED", play: async (r) => { await r.toggle(r.find("Toggle"), false); } },
   { name: "Wrong domain", config: card({ entity: "sensor.temperature" }), ...base },

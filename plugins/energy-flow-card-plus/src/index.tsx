@@ -127,7 +127,7 @@ export default function PowerFlowCardPlus() {
   });
   const indShown = devs.filter(({ d, v }) => boolOf(d.display_zero, false) || (v !== undefined && Math.abs(v) > (numOf(d.display_zero_tolerance) ?? 0)));
   if (cfg.sort_individual_devices !== false) indShown.sort((a, b) => Math.abs(b.total) - Math.abs(a.total) || a.id.localeCompare(b.id));
-  const W0 = Math.round(width - 8);
+  const W0 = Math.round(width);
   const maxDev = boolOf(cfg.allow_layout_break, false) || W0 >= 300 ? 4 : 2;
   const shownDevs = indShown.slice(0, maxDev);
   const indSum = devs.reduce((a, x) => a + Math.max(x.v ?? 0, 0), 0);
@@ -222,8 +222,10 @@ export default function PowerFlowCardPlus() {
     return <Pressable key={key} onPress={tapA ? () => go(tapA, entity) : undefined} onLongPress={h ? () => go(h, entity) : undefined} onDoubleTap={dd ? () => go(dd, entity) : undefined}>{inner}</Pressable>;
   };
   const tc = (c: string | undefined) => c ?? "primary";
+  // A long value ("7,470.0 Wh") shrinks to the circle's inner chord instead of running into the ring.
+  const fitSize = (text: string, extra: number) => clamp(Math.min(Math.round(d / 7.6), Math.floor((d * 0.78 - extra) / (0.62 * Math.max(1, text.length)))), 8, 11);
   const valueRow = (key: string, arrow: string | undefined, text: string, color?: string) => (
-    <HStack key={key} spacing={1} align="center">{arrow ? <Icon name={arrow} size={9} color={tc(color)} /> : null}<Text size={clamp(Math.round(d / 7.6), 8, 11)} weight="semibold" color={color} lineLimit={1} monospacedDigit>{text}</Text></HStack>
+    <HStack key={key} spacing={1} align="center">{arrow ? <Icon name={arrow} size={9} color={tc(color)} /> : null}<Text size={fitSize(text, arrow ? 10 : 0)} weight="semibold" color={color} lineLimit={1} monospacedDigit>{text}</Text></HStack>
   );
   const circle = (key: string, p: Pt, color: string, content: ReactNode[], label: string | undefined, sec: { text: string; icon?: string } | undefined, def: Obj | undefined, entity: string | undefined, name?: string) => {
     const body = (

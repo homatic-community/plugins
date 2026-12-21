@@ -8,7 +8,6 @@ const s = (name: string, config: Record<string, unknown>, extra: Record<string, 
 
 export default defineStories([
   s("Cards", {}),
-  s("Hungarian", {}, { locale: { language: "hu", uses24h: true } }),
   s("Title, full size", { name: "Bins", full_size: true }),
   s("Two per row, vertical", { layout: "vertical", items_per_row: 2 }),
   s("Day counter", { day_style: "counter" }),

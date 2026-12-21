@@ -15,7 +15,6 @@ const select = (state: string) => ({ "input_select.dashboard_cards": { state, at
 
 export default defineStories([
   { name: "First card", config, childCards, locale },
-  { name: "Hungarian", config, childCards, locale: { language: "hu", uses24h: true } },
   { name: "Swiped to the second card", config, childCards, locale, play: swipe("left") },
   { name: "show_pagination: false", config: { ...config, show_pagination: false }, childCards, locale },
   { name: "auto_hide_pagination", config: { ...config, auto_hide_pagination: 3000 }, childCards, locale },

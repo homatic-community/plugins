@@ -14,7 +14,6 @@ const unfold = async (r: Rendered) => { await r.press(r.find("Pressable", (n) =>
 export default defineStories([
   { name: "Folded", config, entities, locale },
   { name: "Unfolded", config, entities, locale, play: unfold },
-  { name: "Hungarian", config: { ...config, open: true }, entities, locale: { language: "hu", uses24h: true } },
   { name: "open", config: { ...config, open: true }, entities, locale },
   { name: "head: section", config: { ...config, head: { type: "section", label: "Customizations" } }, entities, locale, play: unfold },
   { name: "head: customised entity", config: { ...config, head: { entity: "light.bed_light", name: "Lamp", icon: "mdi:lamp" }, open: true }, entities, locale },

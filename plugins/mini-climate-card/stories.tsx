@@ -21,7 +21,6 @@ const full = {
 
 export default defineStories([
   { name: "Default", config, entities: entities(), locale: en },
-  { name: "Hungarian", config: full, entities: entities(), locale: { language: "hu", uses24h: true } },
   { name: "Everything", config: full, entities: entities(), locale: en },
   { name: "Heating", config: { ...config, secondary_info: "hvac-action" }, entities: entities({ hvac_mode: "heat", hvac_action: "heating", current_temperature: 19, temperature: 21 }), locale: en },
   { name: "Off", config, entities: entities({ hvac_mode: "off" }), locale: en },

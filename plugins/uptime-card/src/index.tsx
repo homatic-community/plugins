@@ -75,7 +75,7 @@ export default function UptimeCard() {
   const spacingTotal = cfg.bar.spacing * (cfg.bar.amount - 1);
   const barW = Math.max(1, Math.floor((VIEW_W - spacingTotal) / cfg.bar.amount));
   const left = Math.max(0, (VIEW_W - spacingTotal - barW * cfg.bar.amount) / 2);
-  const W = Math.max(60, Math.round(width - 8));
+  const W = Math.max(60, Math.round(width));
   const H = Math.max(2, Math.round((viewH * W) / VIEW_W));
   const byColor = new Map<string, string[]>();
   reps.forEach((r, i) => {

@@ -16,7 +16,6 @@ const titleCard = { type: "button", entity: "light.bed_light" };
 export default defineStories([
   { name: "Collapsed", config, childCards, locale },
   { name: "Expanded by tap", config, childCards, locale, play: expand },
-  { name: "Hungarian", config: { ...config, expanded: true, title: "Lámpák" }, childCards, locale: { language: "hu", uses24h: true } },
   { name: "expanded", config: { ...config, expanded: true }, childCards, locale },
   { name: "icon", config: { ...config, icon: "mdi:menu-down" }, childCards, locale },
   { name: "icon-rotate-degree (0deg: no flip)", config: { ...config, "icon-rotate-degree": "0deg", expanded: true }, childCards, locale },

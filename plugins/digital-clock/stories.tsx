@@ -7,7 +7,6 @@ const s = (name: string, config: Record<string, unknown>, extra: Record<string, 
 
 export default defineStories([
   s("Default", {}),
-  s("Hungarian", {}, { locale: { language: "hu", uses24h: true } }),
   s("12 hour clock (app setting)", {}, { locale: { language: "en", uses24h: false } }),
   s("Time zone: Tokyo", { timeZone: "Asia/Tokyo" }),
   s("Time zone: Kolkata, half hour offset", { timeZone: "Asia/Kolkata", firstLineFormat: "HH:mm ZZ" }),

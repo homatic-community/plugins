@@ -97,17 +97,19 @@ function Button({ r, ctx, w = 0, h = 48, tint, labels = true }: { r: Resolved; c
     if (repeated.current) { repeated.current = false; return; }
     ctx.exec(cfg.tap_action, { entity: ent_, value });
   };
+  const lines = (showIcon ? 22 : 0) + (showText ? (textOnly ? 24 : showIcon ? 13 : 17) : 0) + (unit && value !== undefined ? 13 : 0);
+  const hh = Math.max(h, lines + 12);
   return (
     <Pressable accessibilityLabel={accessibility} onPress={press} onLongPress={hasHold && !holdRepeat ? hold : undefined}
       onPressStart={momentary || holdRepeat ? pressStart : undefined} onPressEnd={momentary || holdRepeat ? pressEnd : undefined}
       onDoubleTap={hasDouble ? () => ctx.exec(cfg.double_tap_action, { entity: str(cfg.entity_id), value }) : undefined}
-      fillWidth={w === 0} width={w || undefined} height={h} cornerRadius={14} background={bg ?? "secondary"} backgroundOpacity={bg ? 1 : 0.15}>
-      <VStack spacing={2} align="center" fillWidth={w === 0} width={w || undefined} height={h}>
-        <Spacer />
+      fillWidth={w === 0} width={w || undefined} height={hh} cornerRadius={14} background={bg ?? "secondary"} backgroundOpacity={bg ? 1 : 0.15}>
+      <VStack spacing={2} align="center" fillWidth={w === 0} width={w || undefined} height={hh}>
+        <Spacer minLength={0} />
         {showIcon ? <Icon name={icon!} size={22} color={fg} /> : null}
         {showText ? <Text size={textOnly ? 20 : showIcon ? 10 : 14} weight="semibold" color={fg} lineLimit={1}>{text}</Text> : null}
         {unit && value !== undefined ? <Text size={10} color="secondary" lineLimit={1}>{`${value} ${unit}`}</Text> : null}
-        <Spacer />
+        <Spacer minLength={0} />
       </VStack>
     </Pressable>
   );

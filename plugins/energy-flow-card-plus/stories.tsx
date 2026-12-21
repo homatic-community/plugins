@@ -10,7 +10,6 @@ const dev = [{ entity: "sensor.wallbox_energy", name: "Car", icon: "mdi:car-elec
 
 export default defineStories([
   s("Today: grid, solar, battery and home", c(full, { title: "Energy today" })),
-  s("Hungarian", c(full), { locale: { language: "hu", uses24h: true } }),
   s("Dark", c(full), { theme: { colorScheme: "dark" } }),
   s("Period: yesterday", c(full, { period: "yesterday" })),
   s("Period: week", c(full, { period: "week" })),

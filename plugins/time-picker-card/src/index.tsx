@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { HStack, Icon, Pressable, Spacer, Text, VStack, entityIcon, useAction, useAreas, useConfig, useEntity, useLocale, useService } from "@homatic/sdk";
+import { HStack, Icon, Pressable, Spacer, Text, VStack, entityIcon, useAction, useAreas, useConfig, useEntity, useLayout, useLocale, useService } from "@homatic/sdk";
 import type { ActionConfig, HassEntity, JSONValue } from "@homatic/sdk";
 import { bump, fmt, hourLabel, pad, parseTime, serviceFor, step, type Config, type NamePart, type Time, type Unit } from "./model.ts";
 import { strings } from "./strings.ts";
@@ -44,7 +44,10 @@ export default function TimePickerCard() {
   const lay = config.layout ?? {};
   const hide = config.hide ?? {};
   const showSeconds = hide.seconds === false;
-  const thin = lay.thin === true, embedded = lay.embedded === true;
+  const { width } = useLayout();
+  // The thin layout also kicks in by itself when the full one (about 46 pt a column, 12 pt gaps) doesn't fit.
+  const wide = 2 * 46 + 8 + 12 * 2 + (showSeconds ? 46 + 8 + 24 : 0) + (mode12 ? 45 + 12 : 0) + 32;
+  const thin = lay.thin === true || width < wide, embedded = lay.embedded === true;
   const inside = lay.name === "inside";
   const align = lay.align_controls === "left" || lay.align_controls === "right" ? lay.align_controls : "center";
 

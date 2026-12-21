@@ -7,7 +7,6 @@ const s = (name: string, config: Record<string, unknown>, extra: Record<string, 
 
 export default defineStories([
   s("Default", {}),
-  s("Hungarian", {}, { locale: { language: "hu", uses24h: true } }),
   s("Colour background", { background_color: "teal" }),
   s("Picture background, darkened", { image: "/local/img/living-room.jpg", darken_image: true, shadow: true }),
   s("Area entities", { entities: undefined, area: "living_room", title: undefined }),

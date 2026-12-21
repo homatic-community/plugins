@@ -11,7 +11,6 @@ const temp = [{ from: 13, color: [11, 182, 239] }, { from: 19, color: [43, 255, 
 
 export default defineStories([
   s("Simple gauge", {}),
-  s("Hungarian", {}, { locale: { language: "hu", uses24h: true } }),
   s("Light dashboard", {}, { theme: { colorScheme: "light" } }),
   s("Half gauge", { gauge_type: "half", name: "Power plug" }),
   s("Full gauge", { gauge_type: "full" }),

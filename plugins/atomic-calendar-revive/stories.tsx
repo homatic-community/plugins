@@ -10,7 +10,6 @@ const tap = (label: string) => async (r: R) => { await r.press(r.find("Pressable
 
 export default defineStories([
   s("Event list", { name: "Agenda", showDate: true }),
-  s("Hungarian", {}, { locale: { language: "hu", uses24h: true } }),
   s("Two calendars", both),
   s("Today and tomorrow, week numbers", { showTodayTomorrow: true, showWeekNumber: true, eventDateFormat: "ddd D MMM" }),
   s("Time remaining, progress, current line", { showTimeRemaining: true, showProgressBar: true, showCurrentEventLine: true, maxDaysToShow: 2 }),

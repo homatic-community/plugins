@@ -9,6 +9,8 @@ type Run = (domain: string, service: string, data: Record<string, JSONValue>, id
 
 const num = (v: unknown) => (typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN);
 const sz = (n: number, scale: number, min = 8, max = 96) => Math.max(min, Math.min(max, Math.round(n * scale)));
+/** A temperature keeps its full width; the name is what a tight row truncates. */
+const fitW = (text: string, size: number) => Math.ceil(text.length * size * 0.62) + 4;
 const options = (items: Item[]) => items.slice(0, 50).map((i) => ({ value: i.value.slice(0, 64), label: i.label, ...(i.icon ? { icon: i.icon } : {}) }));
 
 /** The value an entity/attribute source points at; the climate entity when it names no entity. */
@@ -176,11 +178,13 @@ export default function MiniClimateCard() {
   };
   const curNode = !hasCur ? null : (() => {
     const p = tapOf(tempCfg.tap_action, cur.entity, !!sourceOf(tempCfg.source).entity);
-    const t = <Text size={sz(swapped(config) ? 14 : 20, scale)} weight="semibold" lineLimit={1}>{`${curText}${tUnit}`}</Text>;
+    const size = sz(swapped(config) ? 14 : 20, scale), text = `${curText}${tUnit}`;
+    const t = <Text size={size} weight="semibold" lineLimit={1} width={fitW(text, size)}>{text}</Text>;
     return p ? <Pressable onPress={p}>{t}</Pressable> : t;
   })();
   const tgtNode = !isClimate && !hasTarget ? null : !hasTarget ? null : (() => {
-    const t = <Text size={sz(swapped(config) ? 20 : 14, scale)} weight="medium" color={swapped(config) ? "primary" : "secondary"} lineLimit={1}>{`${formatValue(targetShown, targetCfg, 1)}${gUnit}`}</Text>;
+    const size = sz(swapped(config) ? 20 : 14, scale), text = `${formatValue(targetShown, targetCfg, 1)}${gUnit}`;
+    const t = <Text size={size} weight="medium" color={swapped(config) ? "primary" : "secondary"} lineLimit={1} alignment="center" width={fitW(text, size)}>{text}</Text>;
     const p = tapOf(targetCfg.tap_action, tgt.entity, !!sourceOf(targetCfg.source).entity);
     return (
       <HStack spacing={0} align="center">

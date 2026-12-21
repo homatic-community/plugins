@@ -71,7 +71,8 @@ export function flowDuration(value: number, r: FlowRate, total: number): number 
   const v = Math.abs(value);
   return clamp(r.max - (total > 0 ? v / total : 0) * (r.max - r.min), r.min, r.max);
 }
-export const dotSpeed = (duration: number): number => Math.round((175 / Math.max(0.2, duration)) * 10) / 10;
+/** Dot speed in pt/s. The phone draws the lines on a calmer scale than the web card: 0.6 × the original pace. */
+export const dotSpeed = (duration: number): number => Math.round(((175 * 0.6) / Math.max(0.2, duration)) * 10) / 10;
 
 export function colorsOf(o: unknown, defIn: string, defOut: string): { production: string; consumption: string; idle?: string } {
   const c = isObj(o) ? o : {};

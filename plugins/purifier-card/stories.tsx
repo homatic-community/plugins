@@ -20,7 +20,6 @@ const stats = [
 export default defineStories([
   { name: "Default", config, entities: entities(), locale: en },
   { name: "Shortcuts and stats", config: { ...config, shortcuts, stats }, entities: entities(), templates, locale: en },
-  { name: "Hungarian", config: { ...config, shortcuts, stats }, entities: entities(), templates, locale: { language: "hu", uses24h: true } },
   { name: "AQI from an entity", config: { ...config, aqi: { entity_id: "sensor.purifier_aqi", unit: "µg/m³" } }, entities: entities(), locale: en },
   { name: "Off", config: { ...config, shortcuts }, entities: entities({ state: "off", attributes: { percentage: 0, preset_mode: null as never } }), locale: en },
   { name: "Compact view", config: { ...config, compact_view: true, shortcuts }, entities: entities(), locale: en },

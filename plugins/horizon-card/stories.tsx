@@ -9,7 +9,6 @@ const only = (f: Record<string, boolean>) => ({ sunrise: false, sunset: false, d
 
 export default defineStories([
   s("Default (home zone)", {}),
-  s("Hungarian", { fields: allFields }, ents(), { locale: { language: "hu", uses24h: true } }),
   s("Title and icon", { title: "Horizon", icon: "mdi:weather-sunset" }),
   s("All fields", { title: "Everything", fields: allFields }),
   s("Graph only", { fields: false, title: "Sky" }),

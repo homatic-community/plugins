@@ -7,7 +7,6 @@ const by = (label: string) => (n: { props: Record<string, unknown> }) => n.props
 
 export default defineStories([
   { name: "Flat", config: plan, entities: entities(), locale: en },
-  { name: "Flat, Hungarian", config: plan, entities: entities(), locale: { language: "hu", uses24h: true } },
   { name: "Doors closed, lamp off", config: plan, entities: entities({ door: false, lamp: false, fridge: false }), locale: en },
   { name: "Hot: state colour rule", config: plan, entities: entities({ temp: 27 }), locale: en },
   { name: "Fixed overlay scale", config: { ...plan, overlayScale: "fixed" }, entities: entities(), locale: en },

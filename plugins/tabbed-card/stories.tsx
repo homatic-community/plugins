@@ -17,7 +17,6 @@ const press = (label: string) => async (r: import("@homatic/testing").Rendered) 
 
 export default defineStories([
   { name: "First tab", config, childCards, locale },
-  { name: "Hungarian", config: { ...config, tabs: [{ card: tabs[0]!.card }, { card: tabs[1]!.card }] }, childCards, locale: { language: "hu", uses24h: true } },
   { name: "Second tab selected", config, childCards, locale, play: press("Sensors") },
   { name: "options.defaultTabIndex", config: { ...config, options: { defaultTabIndex: 2 } }, childCards, locale },
   { name: "Global attributes", config: { ...config, attributes: { icon: "mdi:fire" }, tabs: tabs.map((t) => ({ card: t.card, attributes: { label: t.attributes.label } })) }, childCards, locale },

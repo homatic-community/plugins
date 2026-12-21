@@ -15,7 +15,6 @@ const devices = [{ entity: "sensor.heat_pump", energy: "sensor.heat_pump_energy"
 
 export default defineStories([
   s("Daytime, partly cloudy", c({ "weather-entity": "weather.home", "solar-irradiance-entity": "sensor.irradiance" })),
-  s("Hungarian", c({ "weather-entity": "weather.home" }), { locale: { language: "hu", uses24h: true } }),
   s("Dark mode", c({ "weather-entity": "weather.home" }), { theme: { colorScheme: "dark" } }),
   s("Night with the moon", c({ "moon-display": "night" }), { entities: ents({ sun: "below_horizon", el: -30, az: 10 }) as never, now: Date.UTC(2026, 5, 15, 23, 30) }),
   s("Moon always", c({ "moon-display": "always" })),

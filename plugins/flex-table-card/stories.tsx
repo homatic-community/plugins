@@ -8,7 +8,6 @@ const s = (name: string, config: Record<string, unknown>, extra: Record<string, 
 
 export default defineStories([
   s("Basic table", {}),
-  s("Hungarian", {}, { locale: { language: "hu", uses24h: true } }),
   s("Sorted, headers with icons", { sort_by: "Power-", columns: [{ name: "Name", data: "name", icon: "mdi:flash" }, { name: "Power", data: "power_consumption", suffix: " W", align: "right" }, { name: "Energy", data: "state", align: "right" }] }),
   s("Footer with totals", { display_footer: true, columns: [{ name: "Name", data: "name", footer_type: "text", footer_text: "Total" }, { name: "Power", data: "power_consumption", suffix: " W", footer_type: "sum", align: "right" }, { name: "Energy", data: "state", footer_type: "average", align: "right" }] }),
   s("Auto format and search", { auto_format: true, enable_search: true, columns: [{ name: "Name", data: "name" }, { name: "Energy", data: "state", align: "right" }] }),

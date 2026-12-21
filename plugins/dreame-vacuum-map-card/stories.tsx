@@ -10,7 +10,6 @@ const at = (x: number, y: number) => { const m = calibrate(calibrationPoints)!.t
 
 export default defineStories([
   { name: "Docked", config, entities: entities(), integrations: fake(), locale: en },
-  { name: "Docked, Hungarian", config, entities: entities(), integrations: fake(), locale: { language: "hu", uses24h: true } },
   { name: "All overlays", config: { ...config, map_overlays: ["room_labels", "vacuum", "charger"] }, entities: entities(), integrations: fake(), locale: en },
   { name: "Room labels scaled", config: { ...config, map_overlays: ["room_labels"], room_label_scale: 0.7 }, entities: entities(), integrations: fake(), locale: en },
   { name: "Rooms selected on the map", config: { ...config, default_mode: "room" }, entities: entities(), integrations: fake(), locale: en,

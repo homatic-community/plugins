@@ -7,7 +7,6 @@ const s = (name: string, config: Record<string, unknown>, extra: Record<string, 
 
 export default defineStories([
   s("Discovered room", {}),
-  s("Hungarian", {}, { locale: { language: "hu", uses24h: true } }),
   s("Custom entities with labels", { features: ["show_entity_labels"], entities: [{ entity_id: "light.living_room_light", icon: "mdi:ceiling-light", on_color: "yellow", features: ["show_state"], attribute: "brightness" }, "switch.living_room_fan", { entity_id: "media_player.tv", features: ["use_entity_icon"] }, { entity_id: "binary_sensor.living_door", states: [{ state: "on", icon: "mdi:door-open", icon_color: "orange", label: "Open" }] }] }),
   s("Sensors and thresholds", { sensors: [{ entity_id: "sensor.living_temp", thresholds: [{ threshold: 20, icon_color: "red", icon: "mdi:thermometer-alert" }] }, "sensor.living_hum"], sensor_classes: ["temperature", "power"] }),
   s("Stacked sensors", { sensor_layout: "stacked" }),

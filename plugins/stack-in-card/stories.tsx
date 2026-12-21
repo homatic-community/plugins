@@ -14,7 +14,6 @@ const locale = { language: "en", uses24h: true };
 
 export default defineStories([
   { name: "Vertical (default)", config, childCards, locale },
-  { name: "Hungarian", config: { ...config, title: "Asztal" }, childCards, locale: { language: "hu", uses24h: true } },
   { name: "Title", config: { ...config, title: "My Stack In Card" }, childCards, locale },
   { name: "Horizontal", config: { ...config, mode: "horizontal" }, childCards, locale },
   { name: "keep.margin", config: { ...config, keep: { margin: true } }, childCards, locale },

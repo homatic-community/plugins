@@ -33,7 +33,6 @@ export default defineStories([
   { name: "Texts hidden", config: card({ entities: [e({ show_name: false, show_opening: false })] }), ...base },
   { name: "Deprecated settings", config: card({ entities: [e({ name_disabled: true, disable_standard_buttons: true, opening_disabled: true })] }), ...base },
   { name: "Narrow card", config: card({ entities: [e({ base_width_px: 300 })] }), ...base, layout: { width: 220 } },
-  { name: "Hungarian", config: card({ entities: [e({ entity: "cover.curtain" })] }), ...base, locale: { language: "hu", uses24h: true } },
   { name: "Moving", config: card({ entities: [e({ entity: "cover.moving" })] }), ...base },
   { name: "Unavailable", config: card({ entities: [e({ entity: "cover.gone" })] }), ...base },
   { name: "Service error", config: card({ entities: [e({})] }), ...base, serviceError: "EFAILED", play: async (r) => { await r.press(r.find("Pressable", (n) => n.props.accessibilityLabel === "Close")); } },

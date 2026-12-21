@@ -9,7 +9,6 @@ const s = (name: string, config: Record<string, unknown>, e: Record<string, unkn
 export default defineStories([
   s("Meteoalarm: yellow thunderstorms", {}),
   s("Meteoalarm: red wind", { entities: "binary_sensor.meteoalarm_red" }),
-  s("Hungarian", { override_headline: true }, ents(), { locale: { language: "hu", uses24h: true } }),
   s("Override headline", { override_headline: true }),
   s("Two warnings with the slider", { entities: [{ entity: "binary_sensor.meteoalarm" }, { entity: "binary_sensor.meteoalarm_red" }] }),
   s("Slider on the second page", { entities: ["binary_sensor.meteoalarm", "binary_sensor.meteoalarm_red"] }, ents(), { play: async (r: { swipe(n: unknown, d: string): Promise<void>; find(t: string): unknown }) => { await r.swipe(r.find("Swipe"), "left"); } }),

@@ -233,7 +233,7 @@ export default function SunsynkPowerFlowCard() {
   }
 
   // ---- geometry ----
-  const W = Math.round(width - 8);
+  const W = Math.round(width);
   const wScale = boolOf(cfg.center_no_grid, false) && !showGrid ? 0.78 : 1;
   const colX = [0.18, 0.5, 0.82].map((x) => Math.round(W * (0.5 + (x - 0.5) * wScale)));
   const nodeW = Math.round(W * 0.31);

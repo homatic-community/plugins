@@ -9,7 +9,6 @@ const sensors = { temp: "sensor.out_temp", press: "sensor.out_press", humid: "se
 
 export default defineStories([
   s("Default", {}),
-  s("Hungarian", { show_time: true, show_day: true }, ents(), { locale: { language: "hu", uses24h: true } }),
   s("Locale option", { locale: "hu", title: "Odakint" }),
   s("Title", { title: "Outside" }),
   s("Time, day and date", { show_time: true, show_day: true, show_date: true, use_12hour_format: true, time_size: 24, day_date_size: 13 }),

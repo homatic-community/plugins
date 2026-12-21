@@ -101,7 +101,7 @@ export default function Helios() {
   };
   const live = scrubIdx === null && sunE && numOf(sunE.attributes.elevation) !== undefined ? { az: numOf(sunE.attributes.azimuth) ?? 180, el: numOf(sunE.attributes.elevation)! } : posAt(sceneT);
   const sunP = live;
-  const SW = Math.round(width - 8), SH = Math.round(SW * 0.8);
+  const SW = Math.round(width), SH = Math.round(SW * 0.8);
   const horizonY = Math.round(SH * 0.62), topY = Math.round(SH * 0.12);
   const xOfAz = (az: number) => Math.round(SW * (0.5 + clamp((az - 180) / 180, -1.1, 1.1) * 0.43));
   const yOfEl = (el: number) => Math.round(horizonY - (clamp(el, -20, 90) / 90) * (horizonY - topY));

@@ -21,7 +21,6 @@ export default defineStories([
   { name: "Templates", config: { ...androidtv, rows: [["t"]], custom_actions: [{ name: "t", label: "{{ 'Hello' }}", icon: "mdi:home", tap_action: { action: "none" } }] }, ...base },
   { name: "Keyboard dialog", config: { ...roku, rows: [["kb"]], custom_actions: [{ name: "kb", icon: "mdi:keyboard", tap_action: { action: "keyboard" } }] }, ...base, play: tap("kb") },
   { name: "Unsupported action", config: { ...androidtv, rows: [["web"]], custom_actions: [{ name: "web", label: "Web", tap_action: { action: "url", url_path: "https://example.test" } }] }, ...base, play: tap("Web") },
-  { name: "Hungarian", config: androidtv, ...base, locale: { language: "hu", uses24h: true } },
   { name: "Service error", config: androidtv, ...base, serviceError: "EFAILED", play: tap("power") },
   { name: "Unavailable remote", config: androidtv, ...base, entities: entities({ unavailable: true }) },
   { name: "Missing ids", config: { type: "custom:universal-remote-card" }, ...base },

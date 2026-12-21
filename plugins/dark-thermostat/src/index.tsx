@@ -153,12 +153,16 @@ export default function DarkThermostat() {
   const middleIsSetpoint = edit || !primaryCurrent || !hasCurrent;
   const middleText = middleIsSetpoint && hasSetpoint ? setpointText : currentText;
   const showWarning = !hasCurrent && !(edit && hasSetpoint) && !unavailable;
-  const bigSize = Math.round(clamp(size * (dual && middleIsSetpoint ? 0.15 : 0.22), 24, 72));
+  // A notch smaller while editing, so the chevrons clear the current temperature on the rim; and never wider than
+  // the inside of the ticks ("19.0 – 24.0").
+  const inner = 2 * (rTick - tickWidth) * unit * 0.85;
+  const bigSize = Math.round(clamp(Math.min(size * (dual && middleIsSetpoint ? 0.15 : edit ? 0.19 : 0.22), inner / (0.6 * Math.max(4, middleText.length))), 24, 72));
   const rimSize = Math.round(clamp(size * 0.075, 11, 22));
   // The other temperature rides the rim at its pointer.
   const rimValue = middleIsSetpoint ? (hasCurrent ? current : NaN) : dual ? NaN : (shown.single as number);
   const rimAngle = finite(rimValue) ? ((angleOf(rimValue) * Math.PI) / 180) : 0;
-  const rimR = rTick * unit - rimSize * 2.2;
+  // Just inside the ticks, clear of the centre column (status, chevrons and the big number while editing).
+  const rimR = (rTick - tickWidth / 2) * unit - rimSize * 0.8;
   const rimText = finite(rimValue) ? fmt(rimValue) : "";
 
   const presetKey = typeof a.preset_mode === "string" ? a.preset_mode : undefined;
@@ -183,7 +187,8 @@ export default function DarkThermostat() {
       </Pressable>
       <VStack spacing={2} align="center">
         {name && !edit ? <Text style="caption" color={pal.sub} lineLimit={1}>{name}</Text> : null}
-        <Text style="caption" color={pal.sub} lineLimit={1}>{status}</Text>
+        {/* While editing the chevrons take the status line's room, below the current temperature on the rim. */}
+        {edit && hasSetpoint && !readonly ? null : <Text style="caption" color={pal.sub} lineLimit={1}>{status}</Text>}
         {edit && hasSetpoint && !readonly ? (
           <Pressable accessibilityLabel={s.up} padding={touchPad} onPress={() => bump(1)}><Icon name="mdi:chevron-up" size={chevron} color={pal.text} /></Pressable>
         ) : null}

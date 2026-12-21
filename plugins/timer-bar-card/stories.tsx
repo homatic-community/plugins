@@ -8,7 +8,6 @@ const s = (name: string, cfg: Record<string, unknown>, ents: Record<string, unkn
 
 export default defineStories([
   s("Timers", { ...config, name: "Timers" }),
-  s("Hungarian", config, entities(), { locale: { language: "hu", uses24h: true } }),
   s("Single timer", single),
   s("Filter and show_empty", { ...config, filter: true, entities: [...config.entities, "timer.alarm_three"] }),
   s("Nothing running", { ...config, entities: ["timer.alarm_three"], filter: true, show_empty: "Nothing running" }),

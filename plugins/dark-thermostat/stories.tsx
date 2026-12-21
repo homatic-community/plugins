@@ -16,7 +16,6 @@ export default defineStories([
   { name: "Editing", config: cfg(), entities: entities(), locale: en, play: edit },
   { name: "Dual setpoints", config: cfg(), entities: dual(), locale: en },
   { name: "Dual setpoints, editing", config: cfg(), entities: dual(), locale: en, play: edit },
-  { name: "Hungarian", config: cfg(), entities: entities(), locale: { language: "hu", uses24h: true } },
   { name: "Setpoint in the middle", config: cfg({ show_current_as_primary: false }), entities: entities(), locale: en },
   { name: "Step 1 and a range", config: cfg({ step: 1, range_min: 15, range_max: 28 }), entities: entities({ temperature: 21 }), locale: en },
   { name: "External sensor and status", config: cfg({ ambient_temperature: "sensor.ext_temp", status_entity: "sensor.status" }), entities: entities(), locale: en },

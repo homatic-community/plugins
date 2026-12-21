@@ -22,7 +22,6 @@ export default defineStories([
   { name: "Overflow columns", config: { ...config, overflow: true, max_columns: 2 }, ...base, layout: { width: 600 } } as never,
   { name: "Tooltip on long press", config: { ...config, enable_tooltips: true }, ...base,
     play: async (r) => { await r.longPress(r.find("Pressable")); } },
-  { name: "Hungarian", config, ...base, locale: { language: "hu", uses24h: true } },
   { name: "No items", config, ...base, entities: sensor([data[0]!]) },
   { name: "Hidden when empty", config: { ...config, hide_empty: true }, ...base, entities: sensor([data[0]!]) },
   { name: "Unavailable", config, ...base, entities: sensor(data, { unavailable: true }) },

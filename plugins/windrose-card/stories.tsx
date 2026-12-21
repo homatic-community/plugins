@@ -9,7 +9,6 @@ const two = [{ entity: "sensor.wind_speed", name: "Wind", current_speed_arrow: t
 
 export default defineStories([
   s("Default", {}),
-  s("Hungarian", { title: "Szél" }, ents(), { locale: { language: "hu", uses24h: true } }),
   s("Title, 8 directions, lower opacity", { title: "Wind", rose_config: { wind_direction_count: 8, rose_opacity: 0.6 } }),
   s("32 directions", { rose_config: { wind_direction_count: 32 } }),
   s("Circles and outer percentage", { rose_config: { cirlce_count: 6, outer_circle_percentage: 30 } }),

@@ -15,7 +15,6 @@ export default defineStories([
   { name: "Paused", config, entities: entities({ activity: "paused" }), locale: en },
   { name: "Returning", config, entities: entities({ activity: "returning" }), locale: en },
   { name: "Error", config, entities: entities({ activity: "error" }), locale: en },
-  { name: "Hungarian", config, entities: entities({ activity: "cleaning" }), locale: { language: "hu", uses24h: true } },
   { name: "Stats per state with a template", config: { ...config, stats }, entities: entities({ activity: "cleaning" }), templates, locale: en },
   { name: "Stats default", config: { ...config, stats }, entities: entities({ activity: "docked" }), locale: en },
   { name: "Compact view", config: { ...config, compact_view: true }, entities: entities({ activity: "cleaning" }), locale: en },

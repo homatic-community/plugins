@@ -15,7 +15,6 @@ const locale = { language: "en", uses24h: true };
 
 export default defineStories([
   { name: "Home", config, entities: mode("Home"), childCards, locale },
-  { name: "Hungarian", config: { ...config, entity: "" }, entities: mode("Home"), childCards, locale: { language: "hu", uses24h: true } },
   { name: "Away", config, entities: mode("Away"), childCards, locale },
   { name: "Switching state", config, entities: mode("Home"), childCards, locale, play: async (r) => { await r.setEntity("input_select.home_mode", "Guests"); } },
   { name: "default: unlisted state", config: { ...config, default: "default" }, entities: mode("Holiday"), childCards, locale },

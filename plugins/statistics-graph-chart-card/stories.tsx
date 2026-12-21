@@ -14,7 +14,6 @@ const energy = [{ entity: "sensor.power", name: "House", color: "#3498db" }, { e
 
 export default defineStories([
   s("Default timeline", base),
-  s("Hungarian", base, { locale: { language: "hu", uses24h: true } }),
   s("Dark", base, { theme: { colorScheme: "dark" } }),
   s("Header: icon right, centered, battery", { ...base, card_icon_position: "right", align_header: "center", battery_entity: "sensor.battery_level", card_header_size: "20px" }),
   s("Graph types: line, step, bar", { ...base, entities: [{ ...T, graph_type: "step" }, { ...O, graph_type: "bar", fill_opacity: 0.5 }] }),

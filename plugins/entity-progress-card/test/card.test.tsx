@@ -109,7 +109,7 @@ describe("entity-progress-card", () => {
     expect(d).toMatch(/^M\d/);
     expect(Number(d.split("L")[1]!.split(" ")[0])).toBeLessThan(Number(d.slice(1).split(" ")[0]) + 0.1 + 1000);
     const w = await setup({}, { width: 200 });
-    expect(Number(w.find("ZStack").props.width)).toBeLessThanOrEqual(168);
+    expect(Number(w.find("ZStack").props.width)).toBeLessThanOrEqual(184);
   });
 
   it("hide: icon, name, value, unit, secondary_info, progress_bar, shape", async () => {

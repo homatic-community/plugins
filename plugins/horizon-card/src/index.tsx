@@ -83,7 +83,7 @@ export default function HorizonCard() {
   const showSun = cfg.sun !== false, showMoon = cfg.moon !== false, showGraph = cfg.graph !== false, showLines = cfg.sunrise_sunset_lines !== false;
 
   // --- graph ---
-  const W = Math.max(120, Math.round(layout.width - 16)), H = 116;
+  const W = Math.max(120, Math.round(layout.width)), H = 116;
   const fx = (x: number) => (flip ? W - x : x);
   const xOf = (t: number) => fx(((t - start) / DAY) * W);
   const N = 96;
@@ -138,10 +138,14 @@ export default function HorizonCard() {
   ];
   const phaseName = s.phases[phaseIndex(elong)]!;
   const rows: Cell[][] = [];
-  for (let i = 0; i < extra.length; i += 2) rows.push(extra.slice(i, i + 2));
+  // Two fields a row only when both fit with their values (about 150 pt each); a narrow card stacks them.
+  const perRow = W >= 300 ? 2 : 1;
+  for (let i = 0; i < extra.length; i += perRow) rows.push(extra.slice(i, i + perRow));
 
   const cellW = Math.floor((W - 4 * Math.max(0, times.length - 1)) / Math.max(1, times.length));
-  const valSize = clamp(Math.floor(cellW / (5 * 0.62)), 9, 14), labSize = clamp(Math.floor(cellW / (7 * 0.55)), 8, 11);
+  // Sized for the longest value ("10:44 AM" with a 12-hour clock) and label.
+  const longest = (k: "value" | "label", min: number) => Math.max(min, ...times.map((t) => t[k].length));
+  const valSize = clamp(Math.floor(cellW / (longest("value", 5) * 0.6)), 8, 14), labSize = clamp(Math.floor(cellW / (longest("label", 7) * 0.55)), 8, 11);
   return (
     <VStack spacing={8} align="leading" fillWidth>
       {str(cfg.title) || str(cfg.icon) ? (
@@ -171,7 +175,7 @@ export default function HorizonCard() {
               <Text size={13} weight="semibold" lineLimit={1}>{c.value}</Text>
             </HStack>
           ))}
-          {r.length === 1 ? <Spacer /> : null}
+          {r.length < perRow ? <Spacer /> : null}
         </HStack>
       ))}
       {fields.moon_phase ? (

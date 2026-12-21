@@ -33,7 +33,6 @@ export default defineStories([
   { name: "area, floor and label (not supported)", config: card({ area: "living_room", floor: "ground", label: "kitchen" }), ...base },
   { name: "isVisible: false", config: card({ entity: "light.color1", isVisible: false }), ...base },
   { name: "Narrow card", config: card({ title: "A very long group title that wraps", entities: ["light.color1", "light.color2"] }), ...base, layout: { width: 200 } },
-  { name: "Hungarian", config: card({ entities: ["light.color1", "light.off"] }), ...base, locale: { language: "hu", uses24h: true } },
   { name: "Unavailable", config: card({ entity: "light.gone" }), ...base },
   { name: "Service error", config: card({ entity: "light.color1" }), ...base, serviceError: "EFAILED", play: async (r) => { await r.toggle(r.find("Toggle"), false); } },
   { name: "No entity", config: card({}), ...base },

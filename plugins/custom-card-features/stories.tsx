@@ -50,7 +50,6 @@ export default defineStories([
     { type: "custom:service-call", entries: [{ type: "button", icon: "mdi:lightbulb", label: "On", entity_id: "light.ceiling", tap_action: turnOn() }, { type: "button", icon: "mdi:lightbulb-off", label: "Off", tap_action: { action: "toggle", target: { entity_id: "light.ceiling" } } }] },
     { type: "custom:service-call", entries: [{ ...slider }] },
   ] }, ...base },
-  { name: "Hungarian", config: row([{ type: "selector" }]), ...base, locale: { language: "hu", uses24h: true } },
   { name: "Narrow", config: row([{ label: "Alpha" }, { label: "Beta" }, { label: "Gamma" }]), ...base, layout: { width: 200 } },
   { name: "Unavailable entity", config: row([slider]), ...base, entities: { ...entities, "light.ceiling": { state: "unavailable", attributes: { friendly_name: "Ceiling" } } } },
   { name: "Service error", config: row([{ ...slider, entity_id: "light.ceiling" }]), ...base, serviceError: "EFAILED", play: async (r) => { await r.slide(r.find("Slider"), 20); } },

@@ -10,7 +10,6 @@ const dev = [{ entity: "sensor.wallbox_power", name: "Car", icon: "mdi:car-elect
 
 export default defineStories([
   s("Grid, solar, battery and home", c(full, { title: "Power flow" })),
-  s("Hungarian", c(full), { locale: { language: "hu", uses24h: true } }),
   s("Dark", c(full), { theme: { colorScheme: "dark" } }),
   s("Only grid", c({ grid: { entity: "sensor.grid_power" } })),
   s("Grid and solar", c({ grid: { entity: "sensor.grid_power" }, solar: { entity: "sensor.solar_power" } })),

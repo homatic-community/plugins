@@ -135,7 +135,7 @@ export default function LunarPhaseCard() {
   };
   if (config.type === "custom:lunar-phase-badge") return badge();
 
-  const W = Math.max(160, Math.round(width - 8));
+  const W = Math.max(160, Math.round(width));
   const hide = new Set((Array.isArray(config.hide_items) ? config.hide_items : []).map(fieldOf).filter(Boolean));
   const items = FIELDS.filter((f) => !hide.has(f));
   const perPage = clamp(Math.round(numOf(config.max_data_per_page) ?? 4), 1, 12);
@@ -306,7 +306,9 @@ export default function LunarPhaseCard() {
   }
 
   // ---- menu ----
-  const menuCompact = config.compact_menu_button === true;
+  // Icons only when asked, or when the labelled tabs wouldn't fit (a narrow card).
+  const labelled = SECTIONS.reduce((a, k) => a + 16 + 4 + 12 + s.sections[k]!.length * 11 * 0.6, 0) + 6 * (SECTIONS.length - 1);
+  const menuCompact = config.compact_menu_button === true || labelled > W - 24;
   const menu = config.hide_buttons === true || (compact && minimal) ? null : (
     <HStack spacing={6} align="center" width={W - 24}>
       {SECTIONS.map((k) => (

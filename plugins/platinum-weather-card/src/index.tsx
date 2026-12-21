@@ -168,7 +168,7 @@ export default function PlatinumWeatherCard() {
   const hasAnyEntity = Object.keys(cfg).some((k) => (k === "entity" || k.startsWith("entity_") || k.endsWith("_value")) && str(cfg[k]));
   if (!hasAnyEntity) return <Text color="error">{s.empty}</Text>;
 
-  const width = Math.max(140, layout.width - 16);
+  const width = Math.max(140, layout.width);
   const act = (a: unknown) => () => {
     setFailed(null);
     const x = isObj(a) ? a : undefined;
@@ -313,9 +313,10 @@ function Daily({ c, width }: { c: Cx; width: number }) {
       <HStack spacing={4} align="top" fillWidth>
         {list.map((d) => (
           <VStack key={d.n} spacing={3} align="center" width={colW}>
-            <Text size={13} weight="semibold" lineLimit={1}>{d.label}</Text>
+            <Text size={Math.max(9, Math.min(13, Math.floor(colW / (0.62 * Math.max(3, d.label.length)))))} weight="semibold" lineLimit={1}>{d.label}</Text>
             <Icon name={d.cond ? conditionIcon(d.cond) : "mdi:help-circle-outline"} size={32} color="accent" />
-            {d.sum ? <Text size={10} color="secondary" lineLimit={2} alignment="center" width={colW}>{d.sum}</Text> : null}
+            {/* Always two lines tall, so the temperatures below line up across the days. */}
+            {d.sum ? <Text size={10} color="secondary" lineLimit={2} alignment="center" width={colW} height={26}>{d.sum}</Text> : null}
             <Text size={14} weight="semibold" lineLimit={1}>{d.max ?? " "}</Text>
             <Text size={12} color="secondary" lineLimit={1}>{d.min ?? " "}</Text>
             {d.pop ? <Text size={11} color="accent" lineLimit={1}>{d.pop}</Text> : null}

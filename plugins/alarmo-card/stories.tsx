@@ -8,7 +8,6 @@ const open = { open_sensors: { "binary_sensor.front_door": "open", "binary_senso
 
 export default defineStories([
   { name: "Disarmed", config, entities: entities(), integrations: { alarmo: alarmo() }, locale: en },
-  { name: "Disarmed, Hungarian", config, entities: entities(), integrations: { alarmo: alarmo() }, locale: { language: "hu", uses24h: true } },
   { name: "Disarmed, not ready", config, entities: entities(), integrations: { alarmo: alarmo({ ready: ["away"] }) }, locale: en },
   { name: "Arming options", config, entities: entities(), integrations: { alarmo: alarmo() }, locale: en, play: async (r: Rendered) => { await r.press(r.find("Pressable", label("Arming options"))); } },
   { name: "Armed away", config, entities: entities("armed_away"), integrations: { alarmo: alarmo() }, locale: en },

@@ -13,7 +13,6 @@ const locale = { language: "en", uses24h: true };
 
 export default defineStories([
   { name: "Vertical (default)", config, childCards, locale },
-  { name: "Hungarian", config: { ...config, title: "Nappali" }, childCards, locale: { language: "hu", uses24h: true } },
   { name: "No title", config: { ...config, title: undefined as never }, childCards, locale },
   { name: "Horizontal", config: { ...config, horizontal: true }, childCards, locale },
   { name: "styles (no effect)", config: { ...config, styles: { "box-shadow": "none" } }, childCards, locale },

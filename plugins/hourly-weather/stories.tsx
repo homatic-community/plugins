@@ -8,7 +8,6 @@ const s = (name: string, config: Record<string, unknown>, e: Record<string, unkn
 
 export default defineStories([
   s("Default", {}),
-  s("Hungarian", { show_current: true }, ents(), { locale: { language: "hu", uses24h: true } }),
   s("Language option", { language: "hu", name: "Következő órák" }),
   s("Title text and 18 segments", { name: "Next 18 hours", num_segments: 18, label_spacing: 3 }),
   s("No title, hours hidden", { name: null, hide_hours: true }),

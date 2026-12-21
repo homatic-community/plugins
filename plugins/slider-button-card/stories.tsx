@@ -10,7 +10,6 @@ const slide = (v: number) => async (r: Rendered) => { await r.slide(r.find("Slid
 
 export default defineStories([
   { name: "Light", config: card({ entity: "light.couch" }), ...base },
-  { name: "Hungarian", config: card({ entity: "climate.airco", name: "Légkondi" }), ...base, locale: { language: "hu", uses24h: true } },
   { name: "Dragged to 80", config: card({ entity: "light.dimmer" }), ...base, play: slide(80) },
   { name: "Light off", config: card({ entity: "light.off" }), ...base },
   { name: "Light: color_temp", config: card({ entity: "light.couch", slider: { attribute: "color_temp" } }), ...base },

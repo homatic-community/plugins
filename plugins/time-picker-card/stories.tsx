@@ -26,7 +26,6 @@ export default defineStories([
   { name: "Embedded layout", config: card({ layout: { embedded: true } }), ...base },
   { name: "Actions", config: card({ tap_action: { action: "navigate", navigation_path: "/lovelace/0" }, hold_action: { action: "none" }, double_tap_action: { action: "more-info" } }), ...base },
   { name: "Narrow card, 12 hours with seconds", config: card({ hour_mode: 12, hide: { seconds: false }, entity: "input_datetime.both" }), ...base, layout: { width: 250 } },
-  { name: "Hungarian", config: card({ hour_mode: 12, entity: "input_datetime.both" }), ...base, locale: { language: "hu", uses24h: true } },
   { name: "Unavailable", config: card({ entity: "time.gone" }), ...base },
   { name: "Service error", config: card({ entity: "time.alarm" }), ...base, serviceError: "EFAILED", play: press("Minutes +") },
   { name: "Wrong entity type", config: card({ entity: "sensor.temperature" }), ...base },

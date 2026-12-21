@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import {
-  HStack, Icon, Modal, Pressable, Progress, Spacer, Text, TextField, Toggle, VStack,
+  HStack, Icon, Modal, Pressable, Progress, Spacer, Text, TextField, Toggle, VStack, ZStack,
   useConfig, useEntity, useLocale, useNow, useRequest, useService,
 } from "@homatic/sdk";
 import type { HomaticError, JSONValue } from "@homatic/sdk";
@@ -165,10 +165,11 @@ export default function AlarmoCard() {
   const btn = (key: string, label: string, icon: string, c: string, onPress: () => void, dot?: boolean | undefined) => (
     <Pressable key={key} accessibilityLabel={label} disabled={unavailable} fillWidth onPress={onPress}>
       <VStack spacing={2} fillWidth height={buttonHeight} cornerRadius={14} background={c} backgroundOpacity={0.15} align="center">
-        <HStack spacing={4} align="center">
-          {dot !== undefined ? <Icon name="mdi:circle" size={8} color={dot ? "success" : "error"} /> : null}
+        {/* The ready dot is a badge on the icon's corner, so the icon stays centred over the label. */}
+        <ZStack>
           <Icon name={icon} size={iconSize} color={unavailable ? "off" : c} />
-        </HStack>
+          {dot !== undefined ? <Icon name="mdi:circle" size={8} color={dot ? "success" : "error"} offsetX={iconSize / 2 + 2} offsetY={-iconSize / 2 + 2} /> : null}
+        </ZStack>
         <Text style="caption" weight="medium" lineLimit={1}>{label}</Text>
       </VStack>
     </Pressable>

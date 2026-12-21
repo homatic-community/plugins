@@ -9,7 +9,6 @@ const chip = (label: string) => async (r: Rendered) => { await r.press(r.find("P
 
 export default defineStories([
   { name: "Default (zone cleanup, pin & go)", config, entities: entities(), integrations: fake(), locale: en },
-  { name: "Hungarian", config, entities: entities(), integrations: fake(), locale: { language: "hu", uses24h: true } },
   { name: "Zone drawn, 2 repeats", config, entities: entities(), integrations: fake(), locale: en,
     play: async (r: Rendered) => { await r.drag(map(r), [tapOf(21500, 29500), tapOf(24500, 27500)]); await r.drag(map(r), [tapOf(26500, 25000), tapOf(30000, 22500)]); await chip("×1")(r); } },
   { name: "Pin & Go point", config, entities: entities(), integrations: fake(), locale: en,

@@ -51,7 +51,7 @@ export default function EntityProgressCard() {
   if (multi && !rows.length) return <Text color="error">{s.noEntities}</Text>;
   if (!multi && !str(config.entity) && !(kindInfo.template && config.percent !== undefined)) return <Text color="error">{s.noEntity}</Text>;
 
-  const W = Math.round(clamp(width - 32, 80, 600));
+  const W = Math.round(clamp(width, 80, 600));
   const go = (action: unknown, entity: string | undefined, def: boolean) => () => {
     setFailed(null);
     if (isObj(action) ? action.action === "none" : !def) return;
@@ -142,7 +142,7 @@ export default function EntityProgressCard() {
     const alertColor = colourOf(alert?.color) ?? "error";
     // The bar.
     const thick = SIZES[str(r.bar_size) ?? (kind === "feature" && !multi ? "xlarge" : "small")] ?? 6;
-    const bw = kind === "badge" ? 44 : W;
+    const bw = kind === "badge" ? 44 : kind === "card" ? W - 16 : W; // a card row has 8 pt padding
     const bar = hide.has("progress_bar") ? null : (() => {
       const t = Math.max(3, thick);
       const vb = `0 0 ${bw} ${t}`;
@@ -223,7 +223,9 @@ export default function EntityProgressCard() {
         {secondary && !hide.has("secondary_info") ? <Text style="caption" color="secondary" lineLimit={1}>{secondary}</Text> : null}
       </VStack>
     );
-    const valueNode = hide.has("value") || !valueFull ? null : <Text key="val" size={kind === "badge" ? 13 : 16} weight="semibold" monospacedDigit color={unavailable || unknown ? "secondary" : "primary"} lineLimit={1}>{valueFull}</Text>;
+    // The value keeps its full width (a narrow card truncates the name, never "64 %").
+    const valueSize = kind === "badge" ? 13 : 16;
+    const valueNode = hide.has("value") || !valueFull ? null : <Text key="val" size={valueSize} weight="semibold" monospacedDigit color={unavailable || unknown ? "secondary" : "primary"} lineLimit={1} alignment="trailing" width={Math.min(Math.ceil(valueFull.length * valueSize * 0.68) + 4, Math.round(W / 2))}>{valueFull}</Text>;
     const trendNode = trend ? <Icon key="trend" name={trend} size={14} color="secondary" /> : null;
 
     let inner: ReactNode;

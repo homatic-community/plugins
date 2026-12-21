@@ -20,7 +20,6 @@ export default defineStories([
   { name: "No daemon info", config, ...base, entities: entities({ attributes: { reporter: "", reporter_releases: "NOT-LOADED", ux_updates: 0 } }) },
   { name: "Memory computed from size", config, ...base, entities: entities({ attributes: { mem_used_prcnt: "", memory: { size_mb: "1849", free_mb: "1508" } as never } }) },
   { name: "Hold and double tap actions", config: { ...config, hold_action: { action: "more-info" }, double_tap_action: { action: "navigate", navigation_path: "/lovelace/pi" } }, ...base },
-  { name: "Hungarian", config, ...base, locale: { language: "hu", uses24h: true } },
   { name: "Unavailable", config, ...base, entities: unavailable() },
   { name: "Unknown state", config, ...base, entities: entities({ state: "unknown" }) },
   { name: "Missing entity option", config: { type: "custom:rpi-monitor-card" }, ...base },

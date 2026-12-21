@@ -9,7 +9,6 @@ const warnings = { batteries: JSON.stringify({ "sensor.trv_battery": { battery: 
 
 export default defineStories([
   { name: "Normal", config: n(), entities: entities(), locale: en },
-  { name: "Normal, Hungarian", config: n(), entities: entities(), locale: { language: "hu", uses24h: true } },
   { name: "Normal, cooling", config: n(), entities: entities({ hvac_mode: "cool", hvac_action: "cooling", current_temperature: 26, temperature: 23 }), locale: en },
   { name: "Normal, off", config: n(), entities: entities({ hvac_mode: "off", hvac_action: "off" }), locale: en },
   { name: "Normal, current as primary", config: n({ show_current_as_primary: true }), entities: entities(), locale: en },
@@ -27,7 +26,6 @@ export default defineStories([
   { name: "Normal, unavailable", config: n(), entities: entities({ unavailable: true }), locale: en },
   { name: "Normal, service error", config: n({ disable_buttons: false }), entities: entities(), serviceError: "EFAILED", locale: en, play: async (r) => { await r.press(r.find("Pressable", (b) => b.props.accessibilityLabel === "Raise the target temperature")); } },
   { name: "Mini", config: m(), entities: entities(), locale: en },
-  { name: "Mini, Hungarian", config: m(), entities: entities(), locale: { language: "hu", uses24h: true } },
   { name: "Mini, temperature control", config: m({ show_temperature_control: true }), entities: entities(), locale: en },
   { name: "Mini, collapsed while off", config: m({ collapsible_controls: true }), entities: entities({ hvac_mode: "off", hvac_action: "off" }), locale: en },
   { name: "Mini, appearance", config: m({ name: "Lounge", icon: "mdi:radiator", primary_info: "state", secondary_info: "name" }), entities: entities(), locale: en },

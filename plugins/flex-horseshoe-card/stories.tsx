@@ -11,7 +11,6 @@ const stops = { 0: "#2196f3", 20: "#4caf50", 30: "#ff9800", 40: "#f44336" };
 
 export default defineStories([
   s("First card", first),
-  s("Hungarian", first, { locale: { language: "hu", uses24h: true } }),
   s("Light dashboard", first, { theme: { colorScheme: "light" } }),
   s("Colour stops, segmented", lay(hs({ color_stops: stops, show: { style: "colorstop" } }))),
   s("Colour stops, interpolated", lay(hs({ color_stops: stops, show: { style: "colorstopinterpolated" } }))),

@@ -8,7 +8,6 @@ const by = (label: string) => (n: { props: Record<string, unknown> }) => n.props
 
 export default defineStories([
   { name: "Home (PNG and positions)", config, entities: entities(), locale: en },
-  { name: "Home, Hungarian", config, entities: entities(), locale: { language: "hu", uses24h: true } },
   { name: "Garage light off", config, entities: entities({ garage: false }), locale: en },
   { name: "Bigger markers, custom icon, text_set", config: withFp({ homatic: { ...floorplan.homatic, size: 44, icons: { "light.garage": "mdi:garage" } }, rules: [...floorplan.rules.slice(0, 3), { entity: "light.garage", element: "garage.label", state_action: { service: "floorplan.text_set", service_data: "GARAGE" } }] }), entities: entities(), locale: en },
   { name: "Floorplan service tapped", config, entities: entities(), locale: en, play: async (r: Rendered) => { await r.doubleTap(r.find("Pressable", by("TV"))); } },

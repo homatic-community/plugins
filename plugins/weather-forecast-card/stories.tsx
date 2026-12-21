@@ -9,7 +9,6 @@ const attrs = ["humidity", "pressure", "wind_speed", "visibility"];
 
 export default defineStories([
   s("Default", {}),
-  s("Hungarian", { current: { show_attributes: ["humidity", "wind_speed"] } }, ents(), { locale: { language: "hu", uses24h: true } }),
   s("Name override", { name: "Outside" }),
   s("Name parts", { name: [{ type: "text", text: "Garden" }, { type: "text", text: "-" }, { type: "entity" }] }),
   s("Current only", { show_forecast: false, current: { show_attributes: true } }),

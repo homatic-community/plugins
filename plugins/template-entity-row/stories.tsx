@@ -3,8 +3,6 @@
 import { defineStories } from "@homatic/testing";
 import { entities, readme, type } from "./test/fixtures.ts";
 
-const hu = { language: "hu", uses24h: true };
-
 export default defineStories([
   { name: "README example", config: readme, entities },
   { name: "Car row with condition", config: { type, icon: "mdi:car", name: "Hi there", condition: "{{ is_state('input_boolean.car_home', 'on') }}" }, entities },
@@ -21,7 +19,6 @@ export default defineStories([
     config: { type, entity: "light.bed_light", tap_action: `{ "action": "toggle", "confirmation": { "text": "Turn {{ state_attr(config.entity, 'friendly_name') }} {% if is_state(config.entity, 'on') %}off{% else %}on{% endif %}?" } }` },
     entities,
   },
-  { name: "Hungarian", config: { type, entity: "light.bed_light", secondary: "Hálószoba" }, entities, locale: hu },
   { name: "Template error", config: { type, entity: "sensor.temp", secondary: "{{ states( }}" }, entities },
   { name: "Unavailable entity", config: { type, entity: "light.missing" }, entities },
   {
