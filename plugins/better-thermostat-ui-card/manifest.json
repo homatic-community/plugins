@@ -1,0 +1,19 @@
+{
+  "id": "better-thermostat-ui-card",
+  "name": "Better Thermostat UI Card",
+  "version": "0.1.0",
+  "description": "better-thermostat-ui-card: the large climate dial and the mini card for Better Thermostat (or any climate entity), with window, summer, battery and connection status, presets, humidity and an eco toggle.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "AGPL-3.0-only",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/better-thermostat-ui-card",
+  "cardTypes": ["custom:better-thermostat-normal-climate-card", "custom:better-thermostat-mini-climate-card", "custom:better-thermostat-ui-card"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": ["entity", "window_sensor", "humidity_sensor", "tap_action.entity", "tap_action.service_data.entity_id", "hold_action.entity", "double_tap_action.entity"]
+    },
+    "services": ["climate.set_temperature", "climate.set_hvac_mode", "climate.set_preset_mode", "climate.toggle", "better_thermostat.set_eco_mode"],
+    "servicesFromConfig": { "keys": ["tap_action.service", "tap_action.perform_action", "hold_action.service", "hold_action.perform_action", "double_tap_action.service", "double_tap_action.perform_action"] }
+  }
+}

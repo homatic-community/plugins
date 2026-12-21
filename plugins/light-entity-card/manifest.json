@@ -1,0 +1,15 @@
+{
+  "id": "light-entity-card",
+  "name": "Light Entity Card",
+  "version": "0.1.0",
+  "description": "light-entity-card: control a light or switch with a toggle, brightness, colour temperature, white, speed and intensity sliders, colour and an effect list.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/light-entity-card",
+  "cardTypes": ["custom:light-entity-card"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["entity", "effects_list"] },
+    "services": ["light.turn_on", "light.turn_off", "switch.turn_on", "switch.turn_off"]
+  }
+}

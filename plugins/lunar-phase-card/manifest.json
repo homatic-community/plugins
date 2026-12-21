@@ -1,0 +1,16 @@
+{
+  "id": "lunar-phase-card",
+  "name": "Lunar Phase Card",
+  "version": "0.1.0",
+  "description": "lunar-phase-card: the moon's phase, illumination, rise and set, position, next phases, a horizon graph and a phase calendar, computed on the device.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/lunar-phase-card",
+  "cardTypes": ["custom:lunar-phase-card", "custom:lunar-phase-badge"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["entity", "tap_action.entity", "hold_action.entity", "double_tap_action.entity"], "extra": ["zone.home"] },
+    "services": ["homeassistant.toggle"],
+    "servicesFromConfig": { "keys": ["tap_action.perform_action", "tap_action.service", "hold_action.perform_action", "hold_action.service", "double_tap_action.perform_action", "double_tap_action.service"] }
+  }
+}

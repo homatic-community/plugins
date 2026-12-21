@@ -1,0 +1,19 @@
+{
+  "id": "expander-card",
+  "name": "Expander Card",
+  "version": "0.1.0",
+  "description": "expander-card: a collapsible card that shows other cards when expanded, with an optional title card, auto-close and a remembered state.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/expander-card",
+  "cardTypes": [
+    "custom:expander-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "storage": 2048
+  }
+}

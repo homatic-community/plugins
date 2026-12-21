@@ -1,0 +1,24 @@
+{
+  "id": "vacuum-card",
+  "name": "Vacuum Card",
+  "version": "0.1.0",
+  "description": "vacuum-card: a robot vacuum with its status, battery, per-state stats, start / pause / stop / locate / dock buttons, fan speed and custom shortcuts.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/vacuum-card",
+  "cardTypes": ["custom:vacuum-card"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity", "battery_entity", "stats.*[].entity_id",
+        "actions.*.service_data.entity_id", "actions.*.target.entity_id",
+        "shortcuts[].service_data.entity_id", "shortcuts[].target.entity_id"
+      ]
+    },
+    "services": ["vacuum.start", "vacuum.pause", "vacuum.stop", "vacuum.locate", "vacuum.return_to_base", "vacuum.set_fan_speed"],
+    "servicesFromConfig": { "keys": ["actions.*.service", "shortcuts[].service"] },
+    "templates": true
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "flex-horseshoe-card",
+  "name": "Flex Horseshoe Card",
+  "version": "0.1.0",
+  "description": "flex-horseshoe-card: a free layout of horseshoe gauges, values, texts, shapes, sparkline history charts and controls on a 100-unit card, with color stops, groups, same_as, constants and card templates.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/flex-horseshoe-card",
+  "cardTypes": [
+    "custom:flex-horseshoe-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entities[]",
+        "entities[].entity",
+        "tap_action.entity",
+        "entities[].tap_action.entity",
+        "layout.*[].tap_action.entity",
+        "layout.*[].hold_action.entity",
+        "layout.*[].double_tap_action.entity",
+        "fhs_user_templates.templates.*.card.entities[].entity",
+        "template.variables[].entity"
+      ]
+    },
+    "services": [
+      "homeassistant.toggle",
+      "input_number.set_value",
+      "number.set_value",
+      "input_select.select_option",
+      "select.select_option"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.perform_action",
+        "tap_action.service",
+        "hold_action.perform_action",
+        "hold_action.service",
+        "double_tap_action.perform_action",
+        "double_tap_action.service",
+        "entities[].tap_action.perform_action",
+        "entities[].tap_action.service",
+        "layout.*[].tap_action.perform_action",
+        "layout.*[].tap_action.service",
+        "layout.*[].hold_action.perform_action",
+        "layout.*[].hold_action.service",
+        "layout.*[].double_tap_action.perform_action",
+        "layout.*[].double_tap_action.service",
+        "layout.controls[].set_value_action.perform_action",
+        "layout.controls[].set_value_action.service"
+      ]
+    },
+    "history": true
+  }
+}

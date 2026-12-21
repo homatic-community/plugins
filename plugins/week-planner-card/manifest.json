@@ -1,0 +1,38 @@
+{
+  "id": "week-planner-card",
+  "name": "Week Planner Card",
+  "version": "0.1.0",
+  "description": "week-planner-card: your calendars as day cards for a week, a fortnight or a month, with weather, a legend you can toggle, navigation and an event details sheet.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/week-planner-card",
+  "cardTypes": [
+    "custom:week-planner-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "calendars[].entity",
+        "weather.entity",
+        "actions.tap_action.entity"
+      ],
+      "sensitiveDomains": [
+        "calendar"
+      ]
+    },
+    "services": [
+      "homeassistant.toggle"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "actions.tap_action.perform_action",
+        "actions.tap_action.service"
+      ]
+    }
+  }
+}

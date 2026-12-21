@@ -1,0 +1,7 @@
+{
+  "name": "@homatic-plugins/lg-webos-remote-control",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "vitest run" }
+}

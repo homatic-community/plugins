@@ -1,0 +1,67 @@
+{
+  "id": "yet-another-media-player",
+  "name": "Yet Another Media Player",
+  "version": "0.1.0",
+  "description": "yet-another-media-player: a media card for several players with chips, artwork, controls, volume, source and group menus, a remote, a tiny bar and custom actions with gestures.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/yet-another-media-player",
+  "cardTypes": [
+    "custom:yet-another-media-player"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entities",
+        "entities[]",
+        "entities[].entity_id",
+        "entities[].volume_entity",
+        "entities[].remote_entity",
+        "volume_entity",
+        "remote_entity",
+        "actions[].sync_entity_helper",
+        "entities[].actions[].sync_entity_helper",
+        "actions[].service_data.entity_id",
+        "actions[].data.entity_id",
+        "actions[].target.entity_id",
+        "entities[].actions[].service_data.entity_id",
+        "entities[].actions[].target.entity_id",
+        "entities[].music_assistant_entity",
+        "music_assistant_entity"
+      ]
+    },
+    "services": [
+      "media_player.media_play",
+      "media_player.media_pause",
+      "media_player.media_stop",
+      "media_player.media_next_track",
+      "media_player.media_previous_track",
+      "media_player.media_seek",
+      "media_player.volume_set",
+      "media_player.volume_mute",
+      "media_player.shuffle_set",
+      "media_player.repeat_set",
+      "media_player.select_source",
+      "media_player.join",
+      "media_player.unjoin",
+      "media_player.turn_on",
+      "media_player.turn_off",
+      "remote.send_command",
+      "input_text.set_value",
+      "media_player.search_media",
+      "media_player.play_media"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "actions[].service",
+        "entities[].actions[].service"
+      ]
+    },
+    "storage": 512
+  }
+}

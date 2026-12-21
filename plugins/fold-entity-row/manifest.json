@@ -1,0 +1,55 @@
+{
+  "id": "fold-entity-row",
+  "name": "Fold Entity Row",
+  "version": "0.1.0",
+  "description": "fold-entity-row: an entities-card row that folds away other rows under a head row; folds can be nested.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/fold-entity-row",
+  "cardTypes": [
+    "custom:fold-entity-row"
+  ],
+  "rowTypes": [
+    "custom:fold-entity-row"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "head",
+        "head.entity",
+        "entity",
+        "entities[]",
+        "entities[].entity",
+        "items[]",
+        "items[].entity",
+        "entities[].head",
+        "entities[].head.entity",
+        "entities[].entities[]",
+        "entities[].entities[].entity",
+        "entities[].entities[].head",
+        "entities[].entities[].head.entity",
+        "entities[].entities[].entities[]",
+        "entities[].entities[].entities[].entity"
+      ]
+    },
+    "services": [
+      "light.toggle",
+      "switch.toggle",
+      "input_boolean.toggle",
+      "fan.toggle"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "head.tap_action.perform_action",
+        "head.tap_action.service",
+        "entities[].tap_action.perform_action",
+        "entities[].tap_action.service"
+      ]
+    }
+  }
+}

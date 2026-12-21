@@ -1,0 +1,25 @@
+{
+  "id": "charger-card",
+  "name": "Charger Card",
+  "version": "0.1.0",
+  "description": "charger-card: an EV charger with status, limit pickers, info groups, a data table by charger state and a service toolbar, fully configurable through details, for Easee and any other charger.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/charger-card",
+  "cardTypes": ["custom:charger-card"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "details.*.entity_id", "details.*[].entity_id", "details.*.*[].entity_id",
+        "details.*.conditional_entity", "details.*[].conditional_entity", "details.*.*[].conditional_entity",
+        "details.*[].service_data.entity_id", "details.*.*[].service_data.entity_id",
+        "details.*[].service_data.target.entity_id", "details.*.*[].service_data.target.entity_id",
+        "details.*[].calc_entities[].entity_id", "details.*.*[].calc_entities[].entity_id"
+      ]
+    },
+    "servicesFromConfig": { "keys": ["details.*[].service", "details.*.*[].service"] }
+  }
+}

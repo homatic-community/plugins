@@ -1,0 +1,35 @@
+{
+  "id": "mini-climate-card",
+  "name": "Mini Climate Card",
+  "version": "0.1.0",
+  "description": "mini-climate: a compact climate or fan card with current and target temperature, HVAC and fan mode dropdowns, indicators, custom buttons and a secondary info line.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/mini-climate-card",
+  "cardTypes": ["custom:mini-climate"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity", "temperature.source.entity", "target_temperature.source.entity", "hvac_mode.state.entity", "fan_mode.state.entity",
+        "indicators.*.source.entity", "buttons.*.state.entity",
+        "tap_action.entity", "tap_action.service_data.entity_id", "tap_action.target.entity_id",
+        "temperature.tap_action.entity", "target_temperature.tap_action.entity",
+        "indicators.*.tap_action.entity", "indicators.*.tap_action.service_data.entity_id"
+      ]
+    },
+    "services": [
+      "climate.set_temperature", "climate.set_hvac_mode", "climate.set_fan_mode", "climate.set_swing_mode",
+      "climate.set_swing_horizontal_mode", "climate.set_preset_mode",
+      "input_number.set_value", "number.set_value",
+      "switch.toggle", "input_boolean.toggle", "light.toggle", "fan.toggle"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.service", "tap_action.perform_action", "temperature.tap_action.service", "target_temperature.tap_action.service",
+        "indicators.*.tap_action.service", "indicators.*.tap_action.perform_action"
+      ]
+    }
+  }
+}

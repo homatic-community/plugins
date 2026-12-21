@@ -1,0 +1,15 @@
+{
+  "id": "trash-card",
+  "name": "Trash Card",
+  "version": "0.1.0",
+  "description": "trash-card: which bin goes out next, taken from your waste-collection calendars, as cards, chips or icons with colours, patterns and a day counter.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/trash-card",
+  "cardTypes": ["custom:trash-card"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["entities[]", "entity"], "sensitiveDomains": ["calendar"] },
+    "services": []
+  }
+}

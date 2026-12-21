@@ -1,0 +1,23 @@
+{
+  "id": "lg-webos-remote-control",
+  "name": "LG WebOS Remote Control",
+  "version": "0.1.0",
+  "description": "lg-remote-control: a remote for LG webOS TVs with a direction pad, keypad, sources, sound output, app shortcuts, volume, channel pad and per-button overrides.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/lg-webos-remote-control",
+  "cardTypes": ["custom:lg-remote-control"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": ["entity", "ampli_entity", "keys.*.data.entity_id", "keys.*.data.target.entity_id"]
+    },
+    "services": [
+      "webostv.button", "webostv.command", "webostv.select_sound_output",
+      "media_player.turn_on", "media_player.turn_off", "media_player.volume_up", "media_player.volume_down",
+      "media_player.select_source", "media_player.play_media"
+    ],
+    "servicesFromConfig": { "keys": ["keys.*.service"] }
+  }
+}

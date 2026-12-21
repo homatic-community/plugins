@@ -1,0 +1,69 @@
+{
+  "id": "sunsynk-power-flow-card",
+  "name": "Sunsynk Power Flow Card",
+  "version": "0.1.0",
+  "description": "sunsynk-power-flow-card: an animated power flow of an inverter system: solar strings, one or two batteries, grid, essential and non-essential loads, aux, daily totals, autarky and runtime, in compact, lite or full style.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/sunsynk-power-flow-card",
+  "cardTypes": [
+    "custom:sunsynk-power-flow-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entities.*",
+        "inverter.*",
+        "solar.*",
+        "battery.*",
+        "battery.battery_one.*",
+        "battery.battery_two.*",
+        "load.*",
+        "grid.*",
+        "card_height",
+        "card_width"
+      ],
+      "extra": [
+        "sensor.sunsynk_day_pv_energy",
+        "sensor.sunsynk_pv1_power",
+        "sensor.sunsynk_pv2_power",
+        "sensor.sunsynk_pv3_power",
+        "sensor.sunsynk_pv4_power",
+        "sensor.sunsynk_pv5_power",
+        "sensor.sunsynk_pv6_power",
+        "sensor.sunsynk_day_battery_discharge",
+        "sensor.sunsynk_day_battery_charge",
+        "sensor.sunsynk_battery_power",
+        "sensor.sunsynk_battery_soc",
+        "sensor.sunsynk_battery_voltage",
+        "sensor.sunsynk_battery_current",
+        "sensor.sunsynk_battery_temperature",
+        "sensor.sunsynk_overall_state",
+        "sensor.sunsynk_inverter_power",
+        "sensor.sunsynk_grid_power",
+        "sensor.sunsynk_load_frequency",
+        "sensor.sunsynk_inverter_voltage",
+        "sensor.sunsynk_inverter_current",
+        "sensor.sunsynk_radiator_temperature",
+        "sensor.sunsynk_dc_transformer_temperature",
+        "switch.sunsynk_toggle_system_timer",
+        "switch.sunsynk_toggle_priority_load",
+        "switch.sunsynk_toggle_solar_sell",
+        "sensor.sunsynk_day_load_energy",
+        "sensor.sunsynk_aux_power",
+        "sensor.sunsynk_day_grid_import",
+        "sensor.sunsynk_day_grid_export",
+        "sensor.sunsynk_grid_ct_power",
+        "binary_sensor.sunsynk_grid_connected_status"
+      ]
+    },
+    "services": [
+      "homeassistant.toggle"
+    ]
+  }
+}

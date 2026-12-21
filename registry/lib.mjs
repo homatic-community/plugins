@@ -113,7 +113,7 @@ export function isRevoked(index, id, version) {
 export function entryFromManifest(m, { channel, sha256: sha, size, kid, sig, published, catalogBase }) {
   return {
     id: m.id, version: m.version, name: m.name, description: m.description, author: m.author, license: m.license,
-    source: m.source, cardTypes: m.cardTypes, sdk: m.sdk, permissions: m.permissions,
+    source: m.source, cardTypes: m.cardTypes, rowTypes: m.rowTypes, featureTypes: m.featureTypes, sdk: m.sdk, permissions: m.permissions,
     catalog: `${catalogBase}/${m.id}/`,
     path: `plugins/${m.id}/${m.version}/plugin.tgz`,
     channel, sha256: sha, size, kid, sig, published,

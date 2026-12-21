@@ -1,0 +1,15 @@
+{
+  "id": "dark-thermostat",
+  "name": "Dark Thermostat",
+  "version": "0.1.0",
+  "description": "thermostat-dark-card: a round, Nest-style thermostat dial with tick ring, setpoint chevrons, dual heat/cool setpoints, power button and preset icon.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/dark-thermostat",
+  "cardTypes": ["custom:thermostat-dark-card"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["entity", "ambient_temperature", "status_entity"] },
+    "services": ["climate.set_temperature", "climate.turn_on", "climate.turn_off"]
+  }
+}

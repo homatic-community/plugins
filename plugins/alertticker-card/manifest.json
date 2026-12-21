@@ -1,0 +1,92 @@
+{
+  "id": "alertticker-card",
+  "name": "AlertTicker Card",
+  "version": "0.1.0",
+  "description": "alert-ticker-card: alerts that appear when an entity matches your condition, cycling with themes, snooze, dismiss, history and an all-clear clock or weather widget.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/alertticker-card",
+  "cardTypes": [
+    "custom:alert-ticker-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "alerts[].entity",
+        "alerts[].secondary_entity",
+        "alerts[].conditions[].entity",
+        "clear_weather_entity",
+        "clear_weather_temperature_entity",
+        "clear_weather_humidity_entity",
+        "clear_weather_temp_high_entity",
+        "clear_weather_temp_low_entity",
+        "clear_weather_aqi_entity",
+        "alerts[].tap_action.entity_id",
+        "alerts[].hold_action.entity_id",
+        "alerts[].double_tap_action.entity_id",
+        "alerts[].snooze_action.entity_id",
+        "alerts[].tap_action.target.entity_id",
+        "alerts[].hold_action.target.entity_id",
+        "alerts[].double_tap_action.target.entity_id",
+        "alerts[].snooze_action.target.entity_id",
+        "clear_tap_action.entity_id",
+        "clear_tap_action.target.entity_id",
+        "clear_hold_action.target.entity_id",
+        "clear_double_tap_action.target.entity_id"
+      ],
+      "domains": [
+        {
+          "domain": "binary_sensor"
+        },
+        {
+          "domain": "sensor"
+        },
+        {
+          "domain": "switch"
+        },
+        {
+          "domain": "light"
+        },
+        {
+          "domain": "input_boolean"
+        },
+        {
+          "domain": "timer"
+        }
+      ],
+      "sensitiveDomains": [
+        "lock",
+        "alarm_control_panel",
+        "cover"
+      ]
+    },
+    "services": [
+      "homeassistant.toggle"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "alerts[].tap_action.service",
+        "alerts[].tap_action.perform_action",
+        "alerts[].hold_action.service",
+        "alerts[].hold_action.perform_action",
+        "alerts[].double_tap_action.service",
+        "alerts[].double_tap_action.perform_action",
+        "alerts[].snooze_action.service",
+        "alerts[].snooze_action.perform_action",
+        "clear_tap_action.service",
+        "clear_tap_action.perform_action",
+        "clear_hold_action.service",
+        "clear_hold_action.perform_action",
+        "clear_double_tap_action.service",
+        "clear_double_tap_action.perform_action"
+      ]
+    },
+    "storage": 16384,
+    "templates": true
+  }
+}

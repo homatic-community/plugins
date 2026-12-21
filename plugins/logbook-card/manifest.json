@@ -1,0 +1,44 @@
+{
+  "id": "logbook-card",
+  "name": "Logbook Card",
+  "version": "0.1.0",
+  "description": "logbook-card and multiple-logbook-card: the history of one or several entities as a list of states with start, end, duration, icons, attributes and custom labels.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "GPL-3.0-only",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/logbook-card",
+  "cardTypes": [
+    "custom:logbook-card",
+    "custom:multiple-logbook-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "entities[]",
+        "entities[].entity",
+        "tap_action.entity",
+        "hold_action.entity",
+        "double_tap_action.entity"
+      ]
+    },
+    "services": [
+      "homeassistant.toggle"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.service",
+        "tap_action.perform_action",
+        "hold_action.service",
+        "hold_action.perform_action",
+        "double_tap_action.service",
+        "double_tap_action.perform_action"
+      ]
+    },
+    "history": true
+  }
+}
