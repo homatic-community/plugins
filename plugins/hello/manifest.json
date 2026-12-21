@@ -1,7 +1,7 @@
 {
   "id": "hello",
   "name": "Homatic Hello",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A hello-world card: a sensor reading, a light switch, a tap counter and a greeting from a test integration.",
   "author": { "name": "Homatic", "url": "https://homatic.app" },
   "license": "MIT",
