@@ -12,6 +12,8 @@
 // not here; this Worker only keeps writes narrow.
 
 const MAX_BYTES = 2 * 1024 * 1024;
+// The storybook bundle carries every plugin of the catalog (2.3 MB minified at 79 plugins) and keeps growing.
+const MAX_CATALOG_BYTES = 16 * 1024 * 1024;
 const ARTIFACT = /^registry\/(staging|prod)\/plugins\/[a-z][a-z0-9-]{1,39}\/\d{1,4}\.\d{1,4}\.\d{1,4}\/plugin\.tgz(\.sig)?$/;
 const INDEX = /^registry\/(staging|prod)\/index\.json(\.sig)?$/;
 const CATALOG = /^(index\.html|style\.css|search\.js|[a-z][a-z0-9-]{1,39}\/index\.html|storybook\/(index\.html|storybook\.js|storybook\.css))$/;
@@ -82,10 +84,11 @@ async function put(request, env, key) {
     : false;
   if (!allowed) return respond(channel || CATALOG.test(key) ? 403 : 404, channel || CATALOG.test(key) ? "Forbidden" : "Not found");
 
+  const max = CATALOG.test(key) ? MAX_CATALOG_BYTES : MAX_BYTES;
   const length = Number(request.headers.get("content-length") ?? "NaN");
-  if (!Number.isFinite(length) || length > MAX_BYTES) return respond(413, "Too large");
+  if (!Number.isFinite(length) || length > max) return respond(413, "Too large");
   const body = await request.arrayBuffer();
-  if (body.byteLength > MAX_BYTES) return respond(413, "Too large");
+  if (body.byteLength > max) return respond(413, "Too large");
   const httpMetadata = { contentType: contentType(key), cacheControl: cacheControl(key) };
 
   if (ARTIFACT.test(key)) {
