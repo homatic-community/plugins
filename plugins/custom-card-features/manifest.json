@@ -1,0 +1,83 @@
+{
+  "id": "custom-card-features",
+  "name": "Custom Card Features",
+  "version": "0.1.0",
+  "description": "custom-card-features: configurable buttons, dropdowns, inputs, selectors, sliders, spinboxes and toggles as tile features, or in a features card.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/custom-card-features",
+  "cardTypes": [
+    "custom:custom-features-card"
+  ],
+  "featureTypes": [
+    "custom:service-call"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "entries[].entity_id",
+        "entries[].option_entity",
+        "entries[].options[].entity_id",
+        "entries[].option_template.entity_id",
+        "entries[].*.target.entity_id",
+        "entries[].*.data.entity_id",
+        "entries[].*.*.target.entity_id",
+        "entries[].*.*.data.entity_id",
+        "entries[].options[].*.target.entity_id",
+        "entries[].options[].*.data.entity_id",
+        "features[].entries[].entity_id",
+        "features[].entries[].option_entity",
+        "features[].entries[].options[].entity_id",
+        "features[].entries[].option_template.entity_id",
+        "features[].entries[].*.target.entity_id",
+        "features[].entries[].*.data.entity_id",
+        "features[].entries[].*.*.target.entity_id",
+        "features[].entries[].*.*.data.entity_id",
+        "features[].entries[].options[].*.target.entity_id",
+        "features[].entries[].options[].*.data.entity_id"
+      ]
+    },
+    "services": [
+      "light.toggle",
+      "switch.toggle",
+      "fan.toggle",
+      "input_boolean.toggle",
+      "cover.toggle",
+      "media_player.toggle",
+      "humidifier.toggle",
+      "scene.turn_on",
+      "button.press",
+      "input_button.press",
+      "select.select_option",
+      "input_select.select_option",
+      "climate.set_hvac_mode",
+      "climate.set_preset_mode",
+      "climate.set_fan_mode",
+      "media_player.select_source",
+      "fan.set_preset_mode"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "entries[].*.perform_action",
+        "entries[].*.*.perform_action",
+        "entries[].options[].*.perform_action",
+        "entries[].*.service",
+        "entries[].*.*.service",
+        "entries[].options[].*.service",
+        "features[].entries[].*.perform_action",
+        "features[].entries[].*.*.perform_action",
+        "features[].entries[].options[].*.perform_action",
+        "features[].entries[].*.service",
+        "features[].entries[].*.*.service",
+        "features[].entries[].options[].*.service"
+      ]
+    },
+    "templates": true
+  }
+}

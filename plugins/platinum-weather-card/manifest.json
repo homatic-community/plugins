@@ -1,0 +1,15 @@
+{
+  "id": "platinum-weather-card",
+  "name": "Platinum Weather Card",
+  "version": "0.1.0",
+  "description": "platinum-weather-card: an overview, extended forecast text, a two-column slot grid and a daily forecast, each section fed by weather entities or by individual sensors.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/platinum-weather-card",
+  "cardTypes": ["custom:platinum-weather-card"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["*", "tap_action.entity", "tap_action.target.entity_id", "hold_action.entity", "hold_action.target.entity_id"] },
+    "servicesFromConfig": { "keys": ["tap_action.perform_action", "tap_action.service", "hold_action.perform_action", "hold_action.service"] }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "canvas-gauge-card",
+  "name": "Canvas Gauge Card",
+  "version": "0.1.0",
+  "description": "canvas-gauge-card: radial and linear gauges configured with the options of the canvas-gauges library (ticks, highlights, needle, bar, value box, colours).",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/canvas-gauge-card",
+  "cardTypes": ["custom:canvas-gauge-card"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["entity"] }
+  }
+}

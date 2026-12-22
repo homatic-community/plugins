@@ -1,0 +1,54 @@
+{
+  "id": "hue-like-light-card",
+  "name": "Hue Like Light Card",
+  "version": "0.1.0",
+  "description": "hue-like-light-card: a light group tile in the style of the Philips Hue app, with a brightness slider and a screen for colours, temperature and scenes.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/hue-like-light-card",
+  "cardTypes": [
+    "custom:hue-like-light-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "entities[]",
+        "entities[].entity",
+        "groupEntity",
+        "switchOnScene",
+        "scenes[]",
+        "scenes[].entity",
+        "onClickData",
+        "onClickData.entity",
+        "onClickData.scene",
+        "offClickData",
+        "offClickData.entity",
+        "offClickData.scene",
+        "onHoldData",
+        "onHoldData.entity",
+        "onHoldData.scene",
+        "offHoldData",
+        "offHoldData.entity",
+        "offHoldData.scene"
+      ]
+    },
+    "services": [
+      "light.turn_on",
+      "light.turn_off",
+      "switch.turn_on",
+      "switch.turn_off",
+      "scene.turn_on"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "scenes[].activation"
+      ]
+    }
+  }
+}

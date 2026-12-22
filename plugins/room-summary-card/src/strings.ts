@@ -1,0 +1,5 @@
+// UI strings: English (the fallback) and Hungarian.
+export interface Strings { noArea: string; noAreaHint: string; notFound(a: string): string; devices(n: number): string; entities(n: number): string; problems(n: number): string; denied: string; failed(code: string): string }
+const en: Strings = { noArea: "No area configured", noAreaHint: "Set `area` to the id of an area.", notFound: (a) => `Area "${a}" has no readable entities`, devices: (n) => `${n} device${n === 1 ? "" : "s"}`, entities: (n) => `${n} entit${n === 1 ? "y" : "ies"}`, problems: (n) => `${n} problem${n === 1 ? "" : "s"}`, denied: "Not readable", failed: (c) => `The action failed (${c}).` };
+const hu: Strings = { noArea: "Nincs terület megadva", noAreaHint: "Add meg az `area` értékét (a terület azonosítója).", notFound: (a) => `A(z) "${a}" területnek nincs olvasható entitása`, devices: (n) => `${n} eszköz`, entities: (n) => `${n} entitás`, problems: (n) => `${n} probléma`, denied: "Nem olvasható", failed: (c) => `A művelet nem sikerült (${c}).` };
+export const strings = (language: string): Strings => (language.toLowerCase().startsWith("hu") ? hu : en);

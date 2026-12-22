@@ -1,0 +1,31 @@
+{
+  "id": "power-flow-card-plus",
+  "name": "Power Flow Card Plus",
+  "version": "0.1.0",
+  "description": "power-flow-card-plus: live power flow between grid, solar, battery, home, a low-carbon share and individual devices, with animated flow dots, secondary info and buttons.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/power-flow-card-plus",
+  "cardTypes": ["custom:power-flow-card-plus"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entities.*.entity", "entities.grid.entity.consumption", "entities.grid.entity.production", "entities.battery.entity.consumption", "entities.battery.entity.production",
+        "entities.battery.state_of_charge", "entities.grid.power_outage.entity", "entities.grid.power_outage.entity_generator", "entities.*.secondary_info.entity",
+        "entities.individual[].entity", "entities.individual[].secondary_info.entity", "entities.individual[].visibility[].entity", "entities.individual[].visibility[].conditions[].entity",
+        "buttons[].entity", "buttons[].tap_action.entity", "entities.*.tap_action.entity", "entities.individual[].tap_action.entity", "entities.individual[].hold_action.entity"
+      ]
+    },
+    "services": ["homeassistant.toggle"],
+    "servicesFromConfig": {
+      "keys": [
+        "buttons[].tap_action.perform_action", "buttons[].tap_action.service", "buttons[].hold_action.perform_action", "buttons[].double_tap_action.perform_action",
+        "entities.*.tap_action.perform_action", "entities.*.tap_action.service", "entities.*.hold_action.perform_action", "entities.*.double_tap_action.perform_action",
+        "entities.individual[].tap_action.perform_action", "entities.individual[].tap_action.service", "entities.individual[].hold_action.perform_action", "entities.individual[].double_tap_action.perform_action"
+      ]
+    },
+    "templates": true
+  }
+}

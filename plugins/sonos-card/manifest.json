@@ -1,0 +1,58 @@
+{
+  "id": "sonos-card",
+  "name": "Sonos Card",
+  "version": "0.1.0",
+  "description": "sonos-card: multi-room media players with now playing, groups, grouping with join and unjoin, per-speaker volumes and favorites from the player's sources and the Sonos play queue.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/sonos-card",
+  "cardTypes": [
+    "custom:sonos-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entities[]",
+        "entityId",
+        "predefinedGroups[].entities[]",
+        "predefinedGroups[].entities[].player",
+        "player.volumeEntityId",
+        "entitiesToIgnoreVolumeLevelFor[]"
+      ],
+      "domains": [
+        {
+          "domain": "media_player"
+        }
+      ]
+    },
+    "services": [
+      "media_player.media_play",
+      "media_player.media_pause",
+      "media_player.media_stop",
+      "media_player.media_next_track",
+      "media_player.media_previous_track",
+      "media_player.media_seek",
+      "media_player.volume_set",
+      "media_player.volume_mute",
+      "media_player.volume_up",
+      "media_player.volume_down",
+      "media_player.shuffle_set",
+      "media_player.repeat_set",
+      "media_player.select_source",
+      "media_player.play_media",
+      "media_player.join",
+      "media_player.unjoin",
+      "media_player.turn_on",
+      "media_player.turn_off",
+      "sonos.get_queue",
+      "sonos.play_queue",
+      "sonos.remove_from_queue"
+    ],
+    "storage": 512
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "weather-forecast-card",
+  "name": "Weather Forecast Card",
+  "version": "0.1.0",
+  "description": "weather-forecast-card: current weather with attributes and a scrollable daily/hourly forecast or forecast chart, with tap to toggle, sun times, custom icons and attribute entities.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/weather-forecast-card",
+  "cardTypes": ["custom:weather-forecast-card"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity", "temperature_entity", "current.temperature_entity", "current.show_attributes[].entity", "current.secondary_info_attribute.entity",
+        "tap_action.entity", "tap_action.target.entity_id", "tap_action.data.entity_id", "hold_action.entity", "hold_action.target.entity_id", "double_tap_action.entity", "double_tap_action.target.entity_id",
+        "forecast_action.tap_action.entity", "forecast_action.hold_action.entity", "forecast_action.double_tap_action.entity"
+      ],
+      "extra": ["sun.sun"]
+    },
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.perform_action", "tap_action.service", "hold_action.perform_action", "hold_action.service", "double_tap_action.perform_action", "double_tap_action.service",
+        "forecast_action.tap_action.perform_action", "forecast_action.tap_action.service", "forecast_action.hold_action.perform_action", "forecast_action.hold_action.service",
+        "forecast_action.double_tap_action.perform_action", "forecast_action.double_tap_action.service"
+      ]
+    }
+  }
+}

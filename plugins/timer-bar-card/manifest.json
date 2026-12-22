@@ -1,0 +1,31 @@
+{
+  "id": "timer-bar-card",
+  "name": "Timer Bar Card",
+  "version": "0.1.0",
+  "description": "timer-bar-card: progress bars with a live countdown for timers, switches, sprinklers, washing machines, the sun and anything with a start, end or duration.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/timer-bar-card",
+  "cardTypes": ["custom:timer-bar-card"],
+  "rowTypes": ["custom:timer-bar-card", "custom:timer-bar-entity-row"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity", "entities[]", "entities[].entity", "header_entity", "*.entity", "entities[].*.entity", "*.script", "entities[].*.script",
+        "*.service_data.entity_id", "*.target.entity_id", "entities[].*.service_data.entity_id", "entities[].*.target.entity_id",
+        "extend_paper_buttons_row.buttons[].entity"
+      ]
+    },
+    "services": ["switch.toggle", "input_boolean.toggle", "light.toggle"],
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.service", "tap_action.perform_action", "hold_action.service", "hold_action.perform_action", "double_tap_action.service", "double_tap_action.perform_action",
+        "entities[].tap_action.service", "entities[].tap_action.perform_action", "entities[].hold_action.service", "entities[].hold_action.perform_action",
+        "entities[].double_tap_action.service", "entities[].double_tap_action.perform_action",
+        "extend_paper_buttons_row.buttons[].tap_action.service", "extend_paper_buttons_row.buttons[].tap_action.perform_action"
+      ]
+    }
+  }
+}

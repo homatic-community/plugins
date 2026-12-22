@@ -1,0 +1,21 @@
+{
+  "id": "time-picker-card",
+  "name": "Time Picker Card",
+  "version": "0.1.0",
+  "description": "time-picker-card: set a time or input_datetime entity with hour, minute and second spinners and an AM/PM picker.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/time-picker-card",
+  "cardTypes": ["custom:time-picker-card"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": ["entity", "tap_action.target.entity_id", "double_tap_action.target.entity_id", "hold_action.target.entity_id"]
+    },
+    "services": ["input_datetime.set_datetime", "time.set_value"],
+    "servicesFromConfig": {
+      "keys": ["tap_action.perform_action", "tap_action.service", "double_tap_action.perform_action", "double_tap_action.service", "hold_action.perform_action", "hold_action.service"]
+    }
+  }
+}

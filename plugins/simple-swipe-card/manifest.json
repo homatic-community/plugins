@@ -1,0 +1,31 @@
+{
+  "id": "simple-swipe-card",
+  "name": "Simple Swipe Card",
+  "version": "0.1.0",
+  "description": "simple-swipe-card: swipe between several cards with pagination dots or icons, loop modes, auto-swipe, reset-after and input_select / input_number sync.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/simple-swipe-card",
+  "cardTypes": [
+    "custom:simple-swipe-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "state_entity",
+        "cards[].visibility[].entity",
+        "cards[].visibility[].conditions[].entity"
+      ]
+    },
+    "services": [
+      "input_select.select_option",
+      "input_number.set_value"
+    ],
+    "templates": true
+  }
+}

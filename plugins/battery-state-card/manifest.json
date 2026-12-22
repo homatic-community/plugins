@@ -1,0 +1,28 @@
+{
+  "id": "battery-state-card",
+  "name": "Battery State Card",
+  "version": "0.1.0",
+  "description": "battery-state-card and battery-state-entity: every battery of your home in one sorted list with colours, charging state, filters, groups and custom names.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/battery-state-card",
+  "cardTypes": ["custom:battery-state-card"],
+  "rowTypes": ["custom:battery-state-entity"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity", "entities[]", "entities[].entity", "charging_state.entity_id", "entities[].charging_state.entity_id",
+        "group[].entities[]", "tap_action.service_data.entity_id", "tap_action.target.entity_id",
+        "entities[].tap_action.service_data.entity_id", "entities[].tap_action.target.entity_id"
+      ],
+      "domains": [
+        { "domain": "sensor", "deviceClass": "battery" },
+        { "domain": "binary_sensor", "deviceClass": "battery" }
+      ]
+    },
+    "services": [],
+    "servicesFromConfig": { "keys": ["tap_action.service", "tap_action.perform_action", "entities[].tap_action.service", "entities[].tap_action.perform_action"] }
+  }
+}

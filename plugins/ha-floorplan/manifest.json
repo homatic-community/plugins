@@ -1,0 +1,54 @@
+{
+  "id": "ha-floorplan",
+  "name": "Floorplan",
+  "version": "0.1.0",
+  "description": "ha-floorplan (floorplan-card): a floor plan picture with live entity markers placed on it, running each rule's tap, hold and double-tap actions.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/ha-floorplan",
+  "cardTypes": [
+    "custom:floorplan-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "config.rules[].entity",
+        "config.rules[].entity[]",
+        "config.rules[].entities[]",
+        "config.rules[].entities[].entity",
+        "config.rules[].groups[]",
+        "config.rules[].elements[].entity",
+        "config.rules[].*.entity_id",
+        "config.rules[].*.entity",
+        "config.rules[].*.*.entity_id",
+        "config.rules[].*[].entity_id",
+        "config.rules[].*[].*.entity_id"
+      ]
+    },
+    "services": [
+      "homeassistant.toggle"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "config.rules[].tap_action",
+        "config.rules[].hold_action",
+        "config.rules[].double_tap_action",
+        "config.rules[].*.service",
+        "config.rules[].*.perform_action",
+        "config.rules[].*[].service",
+        "config.rules[].*[].perform_action",
+        "config.rules[].*[]",
+        "config.defaults.tap_action",
+        "config.defaults.hold_action",
+        "config.defaults.double_tap_action",
+        "config.defaults.*.service",
+        "config.defaults.*.perform_action"
+      ]
+    }
+  }
+}

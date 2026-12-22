@@ -1,0 +1,56 @@
+{
+  "id": "easy-floorplan",
+  "name": "Easy Floorplan",
+  "version": "0.1.0",
+  "description": "easy-floorplan: a 2D floor plan drawn natively from the card's config, with rooms, walls, doors and windows that open with their sensors, device badges with actions, texts, trackers and floors.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/easy-floorplan",
+  "cardTypes": [
+    "custom:easy-floorplan-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "*[].entity",
+        "*[].secondaryEntity",
+        "*[].shutterEntity",
+        "*[].shutterSecondaryEntity",
+        "*[].tiltEntity",
+        "*[].readings[].entity",
+        "*[].*.entity",
+        "*[].*.presence.entity",
+        "*[].*.*.entity_id",
+        "floors[].*[].entity",
+        "floors[].*[].secondaryEntity",
+        "floors[].*[].shutterEntity",
+        "floors[].*[].shutterSecondaryEntity",
+        "floors[].*[].tiltEntity",
+        "floors[].*[].readings[].entity",
+        "floors[].*[].*.entity",
+        "floors[].*[].*.presence.entity",
+        "floors[].*[].*.*.entity_id"
+      ]
+    },
+    "services": [
+      "light.toggle",
+      "switch.toggle",
+      "fan.toggle",
+      "input_boolean.toggle",
+      "cover.toggle"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "*[].*.service",
+        "*[].*.perform_action",
+        "floors[].*[].*.service",
+        "floors[].*[].*.perform_action"
+      ]
+    }
+  }
+}

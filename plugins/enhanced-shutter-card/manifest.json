@@ -1,0 +1,21 @@
+{
+  "id": "enhanced-shutter-card",
+  "name": "Enhanced Shutter Card",
+  "version": "0.1.0",
+  "description": "enhanced-shutter-card: shutters, blinds, awnings and curtains drawn as a window with open, stop, close, partial and tilt controls and sliders.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "GPL-3.0-only",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/enhanced-shutter-card",
+  "cardTypes": ["custom:enhanced-shutter-card"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": ["entity", "entities[]", "entities[].entity", "battery_entity", "signal_entity", "entities[].battery_entity", "entities[].signal_entity"]
+    },
+    "services": [
+      "cover.open_cover", "cover.close_cover", "cover.stop_cover", "cover.set_cover_position",
+      "cover.open_cover_tilt", "cover.close_cover_tilt", "cover.stop_cover_tilt", "cover.set_cover_tilt_position"
+    ]
+  }
+}

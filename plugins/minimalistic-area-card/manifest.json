@@ -1,0 +1,73 @@
+{
+  "id": "minimalistic-area-card",
+  "name": "Minimalistic Area Card",
+  "version": "0.1.0",
+  "description": "minimalistic-area-card: a compact control panel for an area or a list of entities: icons you tap to toggle, sensor values and a picture or colour background.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/minimalistic-area-card",
+  "cardTypes": [
+    "custom:minimalistic-area-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entities[]",
+        "entities[].entity",
+        "tap_action.entity",
+        "hold_action.entity",
+        "entities[].tap_action.entity"
+      ],
+      "domains": [
+        {
+          "domain": "light"
+        },
+        {
+          "domain": "switch"
+        },
+        {
+          "domain": "fan"
+        },
+        {
+          "domain": "sensor"
+        },
+        {
+          "domain": "binary_sensor"
+        },
+        {
+          "domain": "input_boolean"
+        },
+        {
+          "domain": "humidifier"
+        },
+        {
+          "domain": "media_player"
+        }
+      ]
+    },
+    "services": [
+      "homeassistant.toggle"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.perform_action",
+        "tap_action.service",
+        "hold_action.perform_action",
+        "hold_action.service",
+        "double_tap_action.perform_action",
+        "double_tap_action.service",
+        "entities[].tap_action.perform_action",
+        "entities[].tap_action.service",
+        "entities[].hold_action.perform_action",
+        "entities[].hold_action.service",
+        "entities[].double_tap_action.perform_action",
+        "entities[].double_tap_action.service"
+      ]
+    }
+  }
+}

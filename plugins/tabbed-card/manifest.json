@@ -1,0 +1,12 @@
+{
+  "id": "tabbed-card",
+  "name": "Tabbed Card",
+  "version": "0.1.0",
+  "description": "tabbed-card: shows one card at a time under a tab bar with labels and icons; the first tab can be chosen in the config.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/tabbed-card",
+  "cardTypes": ["custom:tabbed-card"],
+  "sdk": "^0.2.1",
+  "permissions": {}
+}

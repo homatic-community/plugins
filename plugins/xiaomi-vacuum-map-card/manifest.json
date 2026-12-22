@@ -1,0 +1,91 @@
+{
+  "id": "xiaomi-vacuum-map-card",
+  "name": "Xiaomi Vacuum Map Card",
+  "version": "0.1.0",
+  "description": "lovelace-xiaomi-vacuum-map-card: a robot vacuum's map with zone, point, room and predefined selections, map modes, presets, icons and tiles, for Xiaomi Miio, Roborock and Dreame vacuums.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/xiaomi-vacuum-map-card",
+  "cardTypes": [
+    "custom:xiaomi-vacuum-map-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "map_source.camera",
+        "calibration_source.entity",
+        "conditions[].entity",
+        "icons[].entity",
+        "icons[].conditions[].entity",
+        "icons[].*.entity",
+        "icons[].*.*.entity_id",
+        "tiles[].entity",
+        "tiles[].conditions[].entity",
+        "tiles[].*.entity",
+        "tiles[].*.*.entity_id",
+        "map_modes[].predefined_selections[].state_entity",
+        "map_modes[].service_call_schema.target.entity_id",
+        "activate.*.entity_id",
+        "additional_presets[].entity",
+        "additional_presets[].map_source.camera",
+        "additional_presets[].calibration_source.entity",
+        "additional_presets[].conditions[].entity",
+        "additional_presets[].icons[].entity",
+        "additional_presets[].icons[].conditions[].entity",
+        "additional_presets[].icons[].*.entity",
+        "additional_presets[].icons[].*.*.entity_id",
+        "additional_presets[].tiles[].entity",
+        "additional_presets[].tiles[].conditions[].entity",
+        "additional_presets[].tiles[].*.entity",
+        "additional_presets[].tiles[].*.*.entity_id",
+        "additional_presets[].map_modes[].predefined_selections[].state_entity",
+        "additional_presets[].map_modes[].service_call_schema.target.entity_id",
+        "additional_presets[].activate.*.entity_id"
+      ],
+      "sensitiveDomains": [
+        "camera"
+      ]
+    },
+    "services": [
+      "vacuum.start",
+      "vacuum.pause",
+      "vacuum.stop",
+      "vacuum.return_to_base",
+      "vacuum.clean_spot",
+      "vacuum.locate",
+      "vacuum.set_fan_speed",
+      "xiaomi_miio.vacuum_clean_segment",
+      "xiaomi_miio.vacuum_clean_zone",
+      "xiaomi_miio.vacuum_goto",
+      "roborock.vacuum_clean_segment",
+      "dreame_vacuum.vacuum_clean_segment",
+      "dreame_vacuum.vacuum_clean_zone",
+      "dreame_vacuum.vacuum_goto"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "map_modes[].service_call_schema.service",
+        "icons[].*.service",
+        "icons[].*.perform_action",
+        "tiles[].*.service",
+        "tiles[].*.perform_action",
+        "activate.service",
+        "additional_presets[].map_modes[].service_call_schema.service",
+        "additional_presets[].icons[].*.service",
+        "additional_presets[].icons[].*.perform_action",
+        "additional_presets[].tiles[].*.service",
+        "additional_presets[].tiles[].*.perform_action",
+        "additional_presets[].activate.service"
+      ]
+    },
+    "integrations": [
+      "xiaomi_map"
+    ]
+  }
+}

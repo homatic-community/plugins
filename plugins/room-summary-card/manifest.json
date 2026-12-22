@@ -1,0 +1,83 @@
+{
+  "id": "room-summary-card",
+  "name": "Room Summary Card",
+  "version": "0.1.0",
+  "description": "room-summary-card: a room at a glance from a Home Assistant area: main light, climate readings, entity icons, problems, alarms and a light-driven background.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/room-summary-card",
+  "cardTypes": [
+    "custom:room-summary-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "entity.entity_id",
+        "entities[]",
+        "entities[].entity_id",
+        "sensors[]",
+        "sensors[].entity_id",
+        "lights[]",
+        "alarms[].entities[]",
+        "alarms[].conditions[].entity",
+        "thresholds.*.entity_id",
+        "thresholds.*[].entity_id",
+        "background.image_entity",
+        "background.opacity",
+        "thresholds.*.value",
+        "thresholds.*[].value",
+        "actions.tap_action.entity",
+        "entities[].tap_action.entity",
+        "entities[].badges[].entity_id"
+      ],
+      "domains": [
+        {
+          "domain": "light"
+        },
+        {
+          "domain": "fan"
+        },
+        {
+          "domain": "switch"
+        },
+        {
+          "domain": "sensor"
+        },
+        {
+          "domain": "binary_sensor"
+        }
+      ]
+    },
+    "services": [
+      "homeassistant.toggle",
+      "light.turn_on",
+      "light.turn_off"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "entities[].tap_action.perform_action",
+        "entities[].tap_action.service",
+        "entities[].hold_action.perform_action",
+        "entities[].hold_action.service",
+        "entities[].double_tap_action.perform_action",
+        "entities[].double_tap_action.service",
+        "entity.tap_action.perform_action",
+        "entity.tap_action.service",
+        "entity.hold_action.perform_action",
+        "entity.hold_action.service",
+        "actions.tap_action.perform_action",
+        "actions.tap_action.service",
+        "actions.hold_action.perform_action",
+        "actions.hold_action.service",
+        "actions.double_tap_action.perform_action",
+        "alarms[].tap_action.perform_action"
+      ]
+    }
+  }
+}

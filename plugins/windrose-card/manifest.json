@@ -1,0 +1,28 @@
+{
+  "id": "windrose-card",
+  "name": "Windrose Card",
+  "version": "0.1.0",
+  "description": "windrose-card: a wind rose from the recorded history or statistics of a wind direction and wind speed sensor, with speed ranges, speed bars, period buttons, corner values and the current wind direction.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/windrose-card",
+  "cardTypes": ["custom:windrose-card"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "wind_direction_entity.entity", "windspeed_entities[].entity", "compass_direction.entity", "corner_info.*.entity",
+        "actions.*.tap_action.entity", "actions.*.hold_action.entity", "actions.*.double_tap_action.entity",
+        "actions.*.tap_action.target.entity_id", "actions.*.hold_action.target.entity_id", "actions.*.double_tap_action.target.entity_id"
+      ]
+    },
+    "servicesFromConfig": {
+      "keys": [
+        "actions.*.tap_action.perform_action", "actions.*.tap_action.service", "actions.*.hold_action.perform_action", "actions.*.hold_action.service",
+        "actions.*.double_tap_action.perform_action", "actions.*.double_tap_action.service"
+      ]
+    },
+    "history": true
+  }
+}

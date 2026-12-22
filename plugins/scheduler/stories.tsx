@@ -10,7 +10,6 @@ const edit = (name: string) => async (r: Rendered) => {
 
 export default defineStories([
   { name: "List", config, entities, locale: en, integrations: { scheduler: scheduler() } },
-  { name: "Hungarian", config, entities, locale: { language: "hu", uses24h: true }, integrations: { scheduler: scheduler() } },
   {
     name: "Title, tags and header toggle",
     config: { ...config, title: "Fűtés", tags: "heating", show_header_toggle: true },

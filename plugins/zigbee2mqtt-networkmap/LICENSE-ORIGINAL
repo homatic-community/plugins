@@ -1,0 +1,4 @@
+This plugin is an independent reimplementation of zigbee2mqtt-networkmap (https://github.com/azuwis/zigbee2mqtt-networkmap).
+No code was copied. The original repository contains no licence file (checked on GitHub, 2026-12), so no licence
+text or copyright holder is reproduced here; the original author is the GitHub user azuwis. This plugin was written
+only from the card's public documentation and configuration format.

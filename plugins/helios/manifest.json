@@ -1,0 +1,39 @@
+{
+  "id": "helios",
+  "name": "Helios",
+  "version": "0.1.0",
+  "description": "helios-card: a 2D scene of your home under the real sun, moon and weather, with live production, grid, battery and home chips, animated flows, a scrubbable energy timeline and monitoring groups.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "GPL-3.0-only",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/helios",
+  "cardTypes": [
+    "custom:helios-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "weather-entity",
+        "temperature-entity",
+        "humidity-entity",
+        "cloud-cover-entity",
+        "precipitation-entity",
+        "snowfall-entity",
+        "solar-irradiance-entity",
+        "energy.*.*",
+        "devices[]",
+        "devices[].entity",
+        "devices[].energy"
+      ],
+      "extra": [
+        "sun.sun"
+      ]
+    },
+    "storage": 2048,
+    "history": true
+  }
+}

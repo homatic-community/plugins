@@ -1,0 +1,20 @@
+{
+  "id": "sankey-chart",
+  "name": "Sankey Chart",
+  "version": "0.1.0",
+  "description": "sankey-chart: a Sankey diagram of entities and the flows between them (energy, power, water), with sections, filters, remaining-state nodes, colour ranges and an optional time period from statistics.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/sankey-chart",
+  "cardTypes": ["custom:sankey-chart"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": ["nodes[].id", "nodes[].entity_id", "nodes[].add_entities[]", "nodes[].subtract_entities[]", "links[].value", "co2_intensity_entity", "nodes[].tap_action.entity", "nodes[].hold_action.entity", "nodes[].double_tap_action.entity", "nodes[].tap_action.target.entity_id"]
+    },
+    "services": ["homeassistant.toggle"],
+    "servicesFromConfig": { "keys": ["nodes[].tap_action.perform_action", "nodes[].tap_action.service", "nodes[].hold_action.perform_action", "nodes[].hold_action.service", "nodes[].double_tap_action.perform_action", "nodes[].double_tap_action.service"] },
+    "history": true
+  }
+}

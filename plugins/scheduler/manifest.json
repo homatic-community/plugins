@@ -1,13 +1,13 @@
 {
   "id": "scheduler",
   "name": "Scheduler",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "scheduler-card for the Scheduler integration: your schedules with their days and next change, on/off switches, and editing of slot values, times and days.",
   "author": { "name": "Homatic", "url": "https://homatic.app" },
   "license": "MIT",
   "source": "https://github.com/homatic-community/plugins/tree/main/plugins/scheduler",
   "cardTypes": ["custom:scheduler-card"],
-  "sdk": "^0.1.2",
+  "sdk": "^0.2.0",
   "permissions": {
     "entities": { "fromConfig": true, "configKeys": ["include[]"] },
     "services": ["switch.turn_on", "switch.turn_off"],

@@ -1,0 +1,72 @@
+{
+  "id": "status-card",
+  "name": "Status Card",
+  "version": "0.1.0",
+  "description": "status-card: chips that count what is on in your home by domain, device class or group, with a popup listing the active entities.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/status-card",
+  "cardTypes": [
+    "custom:status-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "extra_entities[]",
+        "content[]",
+        "tap_action.entity",
+        "customization[].tap_action.entity"
+      ],
+      "domains": [
+        {
+          "domain": "light"
+        },
+        {
+          "domain": "switch"
+        },
+        {
+          "domain": "binary_sensor"
+        },
+        {
+          "domain": "fan"
+        },
+        {
+          "domain": "climate"
+        },
+        {
+          "domain": "media_player"
+        },
+        {
+          "domain": "vacuum"
+        },
+        {
+          "domain": "humidifier"
+        }
+      ]
+    },
+    "services": [
+      "homeassistant.toggle"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.perform_action",
+        "tap_action.service",
+        "hold_action.perform_action",
+        "hold_action.service",
+        "double_tap_action.perform_action",
+        "double_tap_action.service",
+        "customization[].tap_action.perform_action",
+        "customization[].tap_action.service",
+        "customization[].hold_action.perform_action",
+        "customization[].hold_action.service",
+        "customization[].double_tap_action.perform_action",
+        "customization[].double_tap_action.service"
+      ]
+    }
+  }
+}
