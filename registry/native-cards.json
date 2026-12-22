@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Mushroom",
+    "description": "Mushroom cards and chips, drawn natively by the app.",
+    "source": "https://github.com/piitaya/lovelace-mushroom",
+    "cardTypes": [
+      "custom:mushroom-alarm-control-panel-card", "custom:mushroom-chips-card", "custom:mushroom-climate-card",
+      "custom:mushroom-cover-card", "custom:mushroom-entity-card", "custom:mushroom-fan-card",
+      "custom:mushroom-legacy-template-card", "custom:mushroom-light-card", "custom:mushroom-lock-card",
+      "custom:mushroom-media-player-card", "custom:mushroom-number-card", "custom:mushroom-person-card",
+      "custom:mushroom-select-card", "custom:mushroom-template-card", "custom:mushroom-title-card",
+      "custom:mushroom-update-card"
+    ]
+  },
+  {
+    "name": "ApexCharts Card",
+    "description": "History and statistics charts in the ApexCharts card format.",
+    "source": "https://github.com/RomRider/apexcharts-card",
+    "cardTypes": ["custom:apexcharts-card"]
+  },
+  {
+    "name": "auto-entities",
+    "description": "Fills a card with entities matched by filters.",
+    "source": "https://github.com/thomasloven/lovelace-auto-entities",
+    "cardTypes": ["custom:auto-entities"]
+  },
+  {
+    "name": "Mini Media Player",
+    "description": "Compact media player controls.",
+    "source": "https://github.com/kalkih/mini-media-player",
+    "cardTypes": ["custom:mini-media-player"]
+  },
+  {
+    "name": "Bubble Card",
+    "description": "Bubble Card buttons, sliders and pop-ups.",
+    "source": "https://github.com/Clooos/Bubble-Card",
+    "cardTypes": ["custom:bubble-card"]
+  },
+  {
+    "name": "button-card",
+    "description": "Configurable buttons with states, icons and templates.",
+    "source": "https://github.com/custom-cards/button-card",
+    "cardTypes": ["custom:button-card"]
+  },
+  {
+    "name": "mini-graph-card",
+    "description": "Minimal sensor graphs.",
+    "source": "https://github.com/kalkih/mini-graph-card",
+    "cardTypes": ["custom:mini-graph-card"]
+  },
+  {
+    "name": "layout-card",
+    "description": "Grid, masonry and column layouts for cards.",
+    "source": "https://github.com/thomasloven/lovelace-layout-card",
+    "cardTypes": ["custom:layout-card"]
+  }
+]
