@@ -110,6 +110,21 @@ test("catalog list page escapes plugin fields and lists every plugin", () => {
   assert.match(html, /2 plugins/);
 });
 
+test("catalog list page lists native cards among the plugins, marked and without permissions", () => {
+  const index = { channel: "prod", issued: "2026-12-01T00:00:00Z", revoked: [], plugins: {
+    alpha: { versions: [{ id: "alpha", name: "Alpha", version: "1.0.0", published: "2026-12-01", description: "a", author: { name: "A" },
+      license: "MIT", cardTypes: ["custom:alpha-card"], permissions: {} }] } } };
+  const native = [{ name: "Beta <i>", description: "b", source: "https://github.com/x/beta", cardTypes: ["custom:beta-card"] }];
+  const html = listPage(index, native);
+  const item = html.slice(html.indexOf('class="plugin native"'));
+  assert.ok(html.indexOf('href="alpha/"') < html.indexOf('class="plugin native"'), "sorted by name with the plugins");
+  assert.match(item, /Beta &lt;i&gt; <span class="badge">Native support<\/span>/);
+  assert.match(item, /data-search="beta &lt;i&gt; b native support custom:beta-card"/);
+  assert.doesNotMatch(item.slice(0, item.indexOf("</li>")), /Permissions|class="version"/);
+  assert.match(html, /2 plugins/);
+  assert.throws(() => listPage(index, [{ ...native[0], cardTypes: ["custom:alpha-card"] }]), /custom:alpha-card/);
+});
+
 test("plugin page links the storybook preview only when the plugin has stories", () => {
   const e = { id: "hello", name: "Hello", version: "1.0.0", published: "2026-12-01", description: "d", author: { name: "A" },
     license: "MIT", source: "https://github.com/homatic-community/plugins", cardTypes: ["custom:hello-card"], sha256: "00", permissions: {} };
