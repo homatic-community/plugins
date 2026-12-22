@@ -102,16 +102,37 @@ ${preview ? `<dt>Preview</dt><dd><a href="../storybook/#${esc(preview)}">See the
 `;
 }
 
-/// The list page: every plugin with its latest version's details; search.js filters it by `data-search`.
-export function listPage(index) {
+/// A card the app draws itself (registry/native-cards.json): no install, no permissions, no own page.
+function nativeItem(c) {
+  const haystack = [c.name, c.description, "native support", ...c.cardTypes].join(" ").toLowerCase();
+  return `<li class="plugin native" data-search="${esc(haystack)}">
+<h2>${esc(c.name)} <span class="badge">Native support</span></h2>
+<p>${esc(c.description)}</p>
+<dl>
+<dt>Card types</dt><dd>${c.cardTypes.map((t) => `<code>${esc(t)}</code>`).join(" ")}</dd>
+</dl>
+<p class="more"><a href="${esc(c.source)}" rel="nofollow noopener noreferrer">${esc(new URL(c.source).host)}${esc(new URL(c.source).pathname)}</a></p>
+</li>`;
+}
+
+/// The list page: every plugin with its latest version's details, plus the natively supported cards (`native`),
+/// sorted by name together; search.js filters it by `data-search`.
+export function listPage(index, native = []) {
   const entries = Object.entries(index.plugins)
-    .map(([id, p]) => [id, p.versions.at(-1)])
-    .sort(([, a], [, b]) => a.name.localeCompare(b.name, "en"));
-  const items = entries.map(([id, e]) => {
-    const revoked = revokedFor(index, id, e.version);
-    const perms = permissionLines(e);
-    const haystack = [id, e.name, e.description, e.author?.name, ...e.cardTypes, ...(e.permissions?.services ?? []), ...(e.permissions?.integrations ?? [])].join(" ").toLowerCase();
-    return `<li class="plugin" data-search="${esc(haystack)}">
+    .map(([id, p]) => [id, p.versions.at(-1)]);
+  const clash = native.flatMap((c) => c.cardTypes).filter((t) => entries.some(([, e]) => e.cardTypes.includes(t)));
+  if (clash.length) throw new Error(`card types both native and in a plugin (the app ignores the plugin): ${clash.join(", ")}`);
+  const rows = [...entries.map(([id, e]) => ({ name: e.name, html: pluginItem(index, id, e) })),
+    ...native.map((c) => ({ name: c.name, html: nativeItem(c) }))]
+    .sort((a, b) => a.name.localeCompare(b.name, "en"));
+  return listHtml(index, rows.map((r) => r.html), rows.length);
+}
+
+function pluginItem(index, id, e) {
+  const revoked = revokedFor(index, id, e.version);
+  const perms = permissionLines(e);
+  const haystack = [id, e.name, e.description, e.author?.name, ...e.cardTypes, ...(e.permissions?.services ?? []), ...(e.permissions?.integrations ?? [])].join(" ").toLowerCase();
+  return `<li class="plugin" data-search="${esc(haystack)}">
 <h2><a href="${esc(id)}/">${esc(e.name)}</a> <span class="version">${esc(e.version)}</span></h2>
 ${revoked ? `<p class="revoked">Removed by Homatic: ${esc(revoked.reason)}</p>` : ""}
 <p>${esc(e.description)}</p>
@@ -123,8 +144,9 @@ ${revoked ? `<p class="revoked">Removed by Homatic: ${esc(revoked.reason)}</p>` 
 </dl>
 <p class="more"><a href="${esc(id)}/">Details, source and checksum</a></p>
 </li>`;
-  });
-  const n = entries.length;
+}
+
+function listHtml(index, items, n) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
@@ -135,7 +157,7 @@ ${revoked ? `<p class="revoked">Removed by Homatic: ${esc(revoked.reason)}</p>` 
 <script src="search.js" defer></script>
 </head><body><main>
 <h1>Homatic plugins</h1>
-<p class="lead">Cards the Homatic app can install when they appear on your Home Assistant dashboard. The app only offers a plugin for card types already on your dashboards, shows its permissions and asks before installing it. Every plugin is reviewed and signed by Homatic.</p>
+<p class="lead">Cards the Homatic app can install when they appear on your Home Assistant dashboard. The app only offers a plugin for card types already on your dashboards, shows its permissions and asks before installing it. Every plugin is reviewed and signed by Homatic. Cards marked <span class="badge">Native support</span> are built into the app and need no plugin.</p>
 <div class="search" hidden>
 <label for="q">Search plugins</label>
 <input id="q" type="search" placeholder="Name, description, author or card type" autocomplete="off" spellcheck="false">
@@ -163,6 +185,8 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     const preview = fs.existsSync(path.join(root, "plugins", id, "stories.tsx")) ? id : null;
     fs.writeFileSync(path.join(out, id, "index.html"), page(latest, readme, revokedFor(index, id, latest.version), preview));
   }
-  fs.writeFileSync(path.join(out, "index.html"), listPage(index));
+  // keep in sync with the custom: entries of CardSupport.nativeTypes (ios-app/HANative/Cards/CardView.swift)
+  const native = JSON.parse(fs.readFileSync(path.join(root, "registry/native-cards.json"), "utf8"));
+  fs.writeFileSync(path.join(out, "index.html"), listPage(index, native));
   console.log(`catalog: ${Object.keys(index.plugins).length} plugin page(s) in ${out}`);
 }
