@@ -1,7 +1,7 @@
 // node registry/catalog.mjs --index publish/index.json --out site
 // Static catalog pages (plugins.homatic.app/ and /<id>/): the public index of what the prod app can install.
 // The only script is the static search.js (same origin, no inline code, Trusted Types enforced); without it every
-// plugin is still listed. README markdown goes through `safeMarkdown`: everything is HTML-escaped first, then only
+// plugin is still listed, just without search and download counts (it fills `data-downloads` from /stats.json). README markdown goes through `safeMarkdown`: everything is HTML-escaped first, then only
 // a fixed set of tags is produced (allow-list by construction). Strict CSP in a meta tag; the Worker sends the same.
 import fs from "node:fs";
 import path from "node:path";
@@ -9,7 +9,7 @@ import path from "node:path";
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const root = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
-const CSP = "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; require-trusted-types-for 'script'; base-uri 'none'; form-action 'none'";
+const CSP = "default-src 'none'; img-src 'self'; connect-src 'self'; style-src 'self'; script-src 'self'; require-trusted-types-for 'script'; base-uri 'none'; form-action 'none'";
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])
   // bidi overrides and control characters never reach the page
@@ -67,6 +67,9 @@ export function permissionLines(e) {
   return perms;
 }
 
+/// Filled in by search.js from /stats.json; stays hidden without it.
+const downloads = (id) => `<div class="downloads" data-downloads="${esc(id)}" hidden><dt>Downloads</dt><dd></dd></div>`;
+
 const revokedFor = (index, id, version) => index.revoked.find((r) => r.id === id && (r.version === version || r.version === "*"));
 
 /// `preview`: the plugin's id when it has stories in the storybook (/storybook/#<id>).
@@ -79,6 +82,7 @@ export function page(e, readme, revoked, preview = null) {
 <meta name="referrer" content="no-referrer">
 <title>${esc(e.name)} · Homatic plugins</title>
 <link rel="stylesheet" href="../style.css">
+<script src="../search.js" defer></script>
 </head><body><main>
 <p class="crumb"><a href="../">Homatic plugins</a></p>
 <h1>${esc(e.name)}</h1>
@@ -87,6 +91,7 @@ ${revoked ? `<p class="revoked">Removed by Homatic: ${esc(revoked.reason)}</p>` 
 <dl>
 <dt>Version</dt><dd>${esc(e.version)} (${esc(e.published)})</dd>
 <dt>Author</dt><dd>${esc(e.author?.name ?? "")}</dd>
+${downloads(e.id)}
 <dt>License</dt><dd>${esc(e.license)}</dd>
 <dt>Source</dt><dd><a href="${esc(e.source)}" rel="nofollow noopener noreferrer">${esc(new URL(e.source).host)}${esc(new URL(e.source).pathname)}</a></dd>
 <dt>Card types</dt><dd>${e.cardTypes.map((t) => `<code>${esc(t)}</code>`).join(" ")}</dd>
@@ -139,6 +144,7 @@ ${revoked ? `<p class="revoked">Removed by Homatic: ${esc(revoked.reason)}</p>` 
 <dl>
 <dt>Author</dt><dd>${esc(e.author?.name ?? "")}</dd>
 <dt>Published</dt><dd>${esc(e.published)}</dd>
+${downloads(id)}
 <dt>Card types</dt><dd>${e.cardTypes.map((t) => `<code>${esc(t)}</code>`).join(" ")}</dd>
 <dt>Permissions</dt><dd><ul>${perms.map((x) => `<li>${x}</li>`).join("") || "<li>None</li>"}</ul></dd>
 </dl>
