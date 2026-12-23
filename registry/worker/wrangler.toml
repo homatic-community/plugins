@@ -14,3 +14,9 @@ routes = [
 [[r2_buckets]]
 binding = "BUCKET"
 bucket_name = "homatic-plugins"
+
+# Prod download counts per plugin (schema.sql), read by GET /stats.json.
+[[d1_databases]]
+binding = "DB"
+database_name = "homatic-plugins-stats"
+database_id = "9ca2cdee-61ea-4692-80e2-9d8a7aa030aa"
