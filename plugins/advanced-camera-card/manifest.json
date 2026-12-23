@@ -1,0 +1,70 @@
+{
+  "id": "advanced-camera-card",
+  "name": "Advanced Camera Card",
+  "version": "0.1.0",
+  "description": "advanced-camera-card (formerly frigate-card): live camera views with a menu, camera switching, grid mode, PTZ controls, picture elements, and Frigate clips and snapshots with a gallery and favourites.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/advanced-camera-card",
+  "cardTypes": [
+    "custom:advanced-camera-card",
+    "custom:frigate-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "cameras[].camera_entity",
+        "cameras[].webrtc_card.entity",
+        "cameras[].triggers.entities[]",
+        "cameras[].ptz.*.target.entity_id",
+        "cameras[].ptz.*.data.entity_id",
+        "cameras[].ptz.presets.*.target.entity_id",
+        "cameras[].ptz.presets.*.data.entity_id",
+        "image.entity",
+        "elements[].entity",
+        "elements[].tap_action.entity",
+        "elements[].tap_action.target.entity_id",
+        "elements[].tap_action.data.entity_id",
+        "elements[].hold_action.target.entity_id",
+        "elements[].service_data.entity_id",
+        "elements[].conditions[].entity",
+        "elements[].conditions.state[].entity",
+        "elements[].elements[].entity",
+        "elements[].elements[].tap_action.target.entity_id",
+        "elements[].elements[].tap_action.data.entity_id"
+      ],
+      "sensitiveDomains": [
+        "camera"
+      ]
+    },
+    "services": [
+      "frigate.ptz",
+      "homeassistant.toggle"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "cameras[].ptz.*.perform_action",
+        "cameras[].ptz.*.service",
+        "cameras[].ptz.presets.*.perform_action",
+        "cameras[].ptz.presets.*.service",
+        "elements[].tap_action.perform_action",
+        "elements[].tap_action.service",
+        "elements[].hold_action.perform_action",
+        "elements[].hold_action.service",
+        "elements[].double_tap_action.perform_action",
+        "elements[].service",
+        "elements[].elements[].tap_action.perform_action",
+        "elements[].elements[].tap_action.service",
+        "elements[].elements[].service"
+      ]
+    },
+    "integrations": [
+      "frigate"
+    ]
+  }
+}
