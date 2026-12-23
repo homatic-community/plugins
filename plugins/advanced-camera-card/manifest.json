@@ -13,7 +13,7 @@
     "custom:advanced-camera-card",
     "custom:frigate-card"
   ],
-  "sdk": "^0.2.1",
+  "sdk": "^0.2.2",
   "permissions": {
     "entities": {
       "fromConfig": true,

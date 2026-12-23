@@ -31,13 +31,13 @@ animated natively), so the plugin never downloads anything and never learns wher
 | --- | --- | --- | --- |
 | `type` | required | yes | `custom:weather-radar-card` |
 | `card_title` | | yes | |
-| `data_source` | `RainViewer` | partly | RainViewer, also the 2.x `RainViewer-<scheme>` names (the app asks RainViewer for that colour scheme). `NOAA` and `DWD` show RainViewer with a note |
+| `data_source` | `RainViewer` | partly | RainViewer, also the 2.x `RainViewer-<scheme>` names (RainViewer now serves Universal Blue for every scheme). `NOAA` and `DWD` show RainViewer with a note |
 | `past_minutes` (`frame_count`) | 60 | yes | RainViewer frames are 10 minutes apart, at most 2 hours |
 | `forecast_minutes`, `frame_stride_minutes`, `dwd_*` | | no | RainViewer has no forecast frames |
 | `frame_delay`, `restart_delay`, `start_paused` | 500, 1000, `false` | yes | |
 | `playback_speed`, `animated_transitions`, `transition_time`, `smooth_animation`, `motion_compensation`, `low_power_mode` | | no | Frames change without crossfade |
 | `radar_opacity` | 1 | yes | |
-| `zoom_level` | 7 | yes | 3–10 |
+| `zoom_level` | 7 | yes | 3–10; RainViewer has radar up to zoom 7, deeper the app enlarges those tiles |
 | `center_latitude`, `center_longitude` | HA home | yes | Numbers or an entity with a position (zone, tracker, person) |
 | `map_style`, `theme_mode` | `Auto` | partly | Apple Maps: `Light`/`Grey` light, `Dark`/`GreyDark` dark, `Satellite` satellite with labels; `Voyager`, `OSM`, `MapTiles`, `MapTilesVector`, `Custom` follow `theme_mode` |
 | `carto_api_key`, `custom_tile_*`, `vector_*`, `extra_labels` | | no | The app draws Apple Maps |
