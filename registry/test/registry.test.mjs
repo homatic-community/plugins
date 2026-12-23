@@ -108,6 +108,8 @@ test("catalog list page escapes plugin fields and lists every plugin", () => {
   assert.match(html, /<li>None<\/li>/);
   assert.equal((html.match(/<script/g) ?? []).length, 1, "only search.js");
   assert.match(html, /2 plugins/);
+  assert.match(html, /<div class="downloads" data-downloads="alpha" hidden><dt>Downloads<\/dt><dd><\/dd><\/div>/);
+  assert.match(html, /connect-src 'self'/);
 });
 
 test("catalog list page lists native cards among the plugins, marked and without permissions", () => {
@@ -130,6 +132,36 @@ test("plugin page links the storybook preview only when the plugin has stories",
     license: "MIT", source: "https://github.com/homatic-community/plugins", cardTypes: ["custom:hello-card"], sha256: "00", permissions: {} };
   assert.match(page(e, "", undefined, "hello"), /<a href="\.\.\/storybook\/#hello">/);
   assert.doesNotMatch(page(e, "", undefined), /storybook/);
+  assert.match(page(e, "", undefined), /<script src="\.\.\/search\.js" defer><\/script>[\s\S]*data-downloads="hello" hidden/);
+});
+
+test("registry worker counts full prod artifact downloads and serves them as stats.json", async () => {
+  const { default: worker } = await import("../worker/src/index.js");
+  const rows = new Map();
+  const DB = { prepare: (sql) => ({
+    bind: (id) => ({ run: async () => { assert.match(sql, /ON CONFLICT/); rows.set(id, (rows.get(id) ?? 0) + 1); } }),
+    all: async () => ({ results: [...rows].map(([id, n]) => ({ id, n })) }),
+  }) };
+  const BUCKET = { get: async (key, o) => (o?.onlyIf?.get?.("if-none-match") ? {} : { body: "x", httpEtag: '"e"' }) };
+  const pending = [];
+  const ctx = { waitUntil: (p) => pending.push(p) };
+  const store = new Map();
+  globalThis.caches = { default: { match: async (r) => store.get(r.url)?.clone(), put: async (r, res) => { store.set(r.url, res); } } };
+  const env = { BUCKET, DB };
+  const req = (path, init) => worker.fetch(new Request(`https://plugins.homatic.app${path}`, init), env, ctx);
+  await req("/registry/prod/plugins/hello/1.0.2/plugin.tgz");
+  await req("/registry/prod/plugins/hello/1.0.2/plugin.tgz");
+  await req("/registry/prod/plugins/hello/1.0.2/plugin.tgz.sig");
+  await req("/registry/prod/plugins/hello/1.0.2/plugin.tgz", { method: "HEAD" });
+  await req("/registry/prod/plugins/hello/1.0.2/plugin.tgz", { headers: { range: "bytes=0-1" } });
+  await req("/registry/prod/plugins/hello/1.0.2/plugin.tgz", { headers: { "if-none-match": '"e"' } });
+  await req("/registry/staging/plugins/clock/1.0.0/plugin.tgz");
+  await Promise.all(pending);
+  const res = await req("/stats.json");
+  assert.equal(res.headers.get("content-type"), "application/json");
+  assert.deepEqual(await res.json(), { hello: 2 });
+  assert.equal((await req("/stats.json", { method: "PUT", body: "{}" })).status, 404);
+  delete globalThis.caches;
 });
 
 test("promote plan: staging versions on main that prod doesn't have", () => {

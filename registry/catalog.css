@@ -19,3 +19,5 @@ pre { overflow-x: auto; padding: .75rem; background: rgba(127,127,127,.12); bord
 .version { color: gray; font-size: .9rem; font-weight: normal; }
 .more { margin: .5rem 0 0; }
 .badge { display: inline-block; padding: 0 .5rem; border: 1px solid #30d158; border-radius: 999px; color: #30d158; font-size: .8rem; font-weight: 600; vertical-align: middle; }
+dl > div { display: contents; }
+dl > div[hidden] { display: none; }

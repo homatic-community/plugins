@@ -1,0 +1,31 @@
+{
+  "id": "weather-radar-card",
+  "name": "Weather Radar Card",
+  "version": "0.1.0",
+  "description": "weather-radar-card: an animated RainViewer rain radar on a map, with markers for home, people and trackers, view presets, playback, timeline, range rings and a colour bar.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/weather-radar-card",
+  "cardTypes": [
+    "custom:weather-radar-card"
+  ],
+  "sdk": "^0.2.2",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "markers[].entity",
+        "center_latitude",
+        "center_longitude"
+      ],
+      "sensitiveDomains": [
+        "person",
+        "device_tracker"
+      ]
+    },
+    "weatherRadar": true
+  }
+}
