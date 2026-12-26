@@ -1,0 +1,51 @@
+{
+  "id": "jk-bms-card",
+  "name": "JK BMS Card",
+  "version": "0.1.0",
+  "description": "jk-bms-card: a JK BMS style battery card with voltage, current, SoC, cell voltages with min/max and balancing, resistances and temperatures, in default, core-reactor and multi-pack bank-overview layouts (JK, Seplos V3).",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/jk-bms-card",
+  "cardTypes": [
+    "custom:jk-bms-card"
+  ],
+  "sdk": "^0.2.3",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entities.*",
+        "cells[]",
+        "cellResistances[]",
+        "cell_resistances[]",
+        "packs[].entities.*",
+        "packs[].cells[]",
+        "packs[].cellResistances[]"
+      ],
+      "prefixes": {
+        "keys": [
+          "prefix",
+          "packs[].prefix",
+          "entities.cell_prefix",
+          "entities.cell_resistance_prefix",
+          "cellPrefix",
+          "cellResistancePrefix",
+          "packs[].cellPrefix",
+          "packs[].cellResistancePrefix",
+          "packs[].entities.cell_prefix",
+          "packs[].entities.cell_resistance_prefix"
+        ],
+        "domains": [
+          "sensor",
+          "switch",
+          "binary_sensor",
+          "number"
+        ]
+      }
+    },
+    "history": true
+  }
+}

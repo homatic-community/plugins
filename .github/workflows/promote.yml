@@ -165,6 +165,9 @@ jobs:
           done < <(node -e 'for (const p of JSON.parse(process.env.PROMOTE)) console.log([p.id, p.version].join("\t"))')
           node registry/index.mjs --channel prod --current "$current" "${adds[@]}" --out publish
           node registry/verify.mjs publish --channel prod
+      # Its own step: the signing key is not in the environment of anything that reads plugin sources.
+      - name: Catalog and storybook
+        run: |
           node registry/catalog.mjs --index publish/index.json --out site
           # Previews of the plugins in the prod index (plugin pages link /storybook/#<id>)
           npx homatic storybook --plugins plugins --out site/storybook --only "$(node -p 'Object.keys(require("./publish/index.json").plugins).join(",")')"
