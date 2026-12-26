@@ -1,0 +1,19 @@
+{
+  "id": "cielo-weather-card",
+  "name": "Cielo Weather Card",
+  "version": "0.1.0",
+  "description": "cielo-weather-card: a living sky that follows the sun, moon and weather, with clock styles, metric chips, an hourly temperature and rain graph, a daily range strip and a kiosk wall-panel layout.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/cielo-weather-card",
+  "cardTypes": ["custom:cielo-weather-card"],
+  "sdk": "^0.2.2",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": ["entity", "sensors.*", "extra_entities[]", "extra_entities[].entity", "bulletin", "tap_action.entity", "tap_action.target.entity_id", "tap_action.data.entity_id"],
+      "extra": ["sun.sun"]
+    },
+    "servicesFromConfig": { "keys": ["tap_action.perform_action", "tap_action.service"] }
+  }
+}
