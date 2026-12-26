@@ -3,19 +3,44 @@
   "name": "Config Template Card",
   "version": "0.1.0",
   "description": "config-template-card: fills JavaScript ${…} templates in a child card's or row's config from entity states and variables, then the app draws that card natively.",
-  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
   "license": "MIT",
   "source": "https://github.com/homatic-community/plugins/tree/main/plugins/config-template-card",
-  "cardTypes": ["custom:config-template-card"],
+  "cardTypes": [
+    "custom:config-template-card"
+  ],
   "sdk": "^0.2.2",
   "permissions": {
     "entities": {
       "fromConfig": true,
       "configKeys": [
-        "entities[]", "*.entity", "card.entities[]", "card.entities[].entity", "card.cards[].entity", "card.cards[].entities[]", "card.cards[].entities[].entity",
-        "card.card.entity", "card.card.entities[]", "card.card.entities[].entity", "card.entities[].entities[]", "row.entities[]", "card.elements[].entity"
+        "entities[]",
+        "*.entity",
+        "card.entities[]",
+        "card.entities[].entity",
+        "card.cards[].entity",
+        "card.cards[].entities[]",
+        "card.cards[].entities[].entity",
+        "card.card.entity",
+        "card.card.entities[]",
+        "card.card.entities[].entity",
+        "card.entities[].entities[]",
+        "row.entities[]",
+        "card.elements[].entity"
       ],
-      "sensitiveDomains": ["alarm_control_panel", "cover", "person"]
+      "sensitiveDomains": [
+        "lock",
+        "alarm_control_panel",
+        "camera",
+        "person",
+        "device_tracker",
+        "cover",
+        "siren",
+        "calendar"
+      ]
     }
   }
 }

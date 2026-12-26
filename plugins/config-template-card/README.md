@@ -53,6 +53,8 @@ How it differs from the original, on purpose:
 ## Permissions
 
 - Entities listed in `entities` and the entity ids written in the child card (`entity`, `entities`, nested `cards`).
-  Garage doors, alarm panels and people (`cover`, `alarm_control_panel`, `person`) are readable when you list them,
-  because the original's examples template on them; they are shown by name before install.
+  Sensitive entities (locks, alarm panels, cameras, people, trackers, garage/gate/door covers, sirens, calendars)
+  are readable too, but only the ones you name, so templates can use any card's entities; the app lists them by
+  name before install. The child card itself is drawn by the app either way: this only decides what `states`
+  holds for the templates.
 - No services: the child card is the app's own card and acts with its usual rules.
