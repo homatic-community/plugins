@@ -189,14 +189,15 @@ function readFlows(x: Cx): Flows {
 }
 
 const ring = (cx: number, cy: number, r: number) => `M${(cx - r).toFixed(1)} ${cy.toFixed(1)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
-const speed = (w: number | undefined, mult: number) => (w === undefined || Math.abs(w) < 5 ? 0 : (14 + Math.min(60, Math.log10(Math.abs(w) + 1) * 14)) * mult);
+/** Points per second: about 14 at 10 W, 26 at 1 kW, at most 32, so a dot crosses a link in 3–6 s. */
+const speed = (w: number | undefined, mult: number) => (w === undefined || Math.abs(w) < 5 ? 0 : (8 + Math.min(24, Math.log10(Math.abs(w) + 1) * 6)) * mult);
 
 function dashFor(style: string, glow: boolean): { dash: number[]; width: number } {
   switch (style) {
-    case "wave": return { dash: [16, 8], width: glow ? 3.5 : 3 };
-    case "bubble": return { dash: [0.1, 14], width: glow ? 8 : 7 };
-    case "line": return { dash: [28, 6], width: 2.5 };
-    default: return { dash: [0.1, 9], width: glow ? 5 : 4 };
+    case "wave": return { dash: [16, 12], width: glow ? 3.5 : 3 };
+    case "bubble": return { dash: [0.1, 20], width: glow ? 8 : 7 };
+    case "line": return { dash: [28, 8], width: 2.5 };
+    default: return { dash: [0.1, 14], width: glow ? 5 : 4 };
   }
 }
 
