@@ -83,7 +83,8 @@ export default function EnergyHouseCard() {
   const fl = (key: string, d: string, w: number, c: string) => {
     if (w <= thr) return;
     P(`${key}g`, d, { stroke: c, strokeWidth: 3.2, opacity: 0.18 });
-    P(key, d, { stroke: c, strokeWidth: 2.2, dash: [5, 6], flowSpeed: animate ? 12 + 40 * Math.min(1, w / 5000) : 0, opacity: 0.95 });
+    // 14–32 pt/s on screen like the other flow cards, whatever the card's width.
+    P(key, d, { stroke: c, strokeWidth: 2.2, dash: [3, 9], flowSpeed: animate ? (14 + 18 * Math.min(1, w / 5000)) / k : 0, opacity: 0.95 });
   };
   const HOME: [number, number] = [96, 96];
   if (has.solar) {

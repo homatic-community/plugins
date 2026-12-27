@@ -43,11 +43,13 @@ export default function LuminaEnergyCard() {
   const hpC = color(cfg.heat_pump_flow_color, "#f97316");
   const { dash, width: lw } = dashFor(cfg.animation_style);
   const animate = cfg.animations !== false && cfg.performance_mode !== "low";
-  const speed = (w: number) => 10 + 50 * Math.min(1, Math.abs(w) / 5000);
+
 
   const W = Math.round(Math.min(width, 400));
   const H = Math.round((W * 150) / 200);
   const k = W / 200;
+  // 14–32 pt/s on screen like the other flow cards, whatever the card's width.
+  const speed = (w: number) => (14 + 18 * Math.min(1, Math.abs(w) / 5000)) / k;
   const at = (x: number, y: number) => ({ offsetX: (x - 100) * k, offsetY: (y - 75) * k });
   const layers: ReactNode[] = [];
   const P = (key: string, d: string, p: Record<string, unknown>) => layers.push(<Path key={key} d={d} viewBox={VB} width={W} height={H} lineCap="round" lineJoin="round" {...p} />);
