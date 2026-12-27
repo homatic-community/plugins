@@ -1,0 +1,56 @@
+{
+  "id": "ha-appliance-card",
+  "name": "HA Appliance Card",
+  "version": "0.1.0",
+  "description": "ha-appliance-card: home appliances from their real state (washer, dryer, oven, fridge, heat pump, robot and 80 more): state and cycle step, program, time left, door, temperatures, alerts and start / pause / stop controls, also read from a smart plug.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/ha-appliance-card",
+  "cardTypes": [
+    "custom:ha-appliance-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "*",
+        "*[]",
+        "*[].entity"
+      ]
+    },
+    "services": [
+      "button.press",
+      "input_button.press",
+      "script.turn_on",
+      "automation.trigger",
+      "scene.turn_on",
+      "select.select_option",
+      "input_select.select_option",
+      "number.set_value",
+      "input_number.set_value",
+      "switch.turn_on",
+      "switch.turn_off",
+      "switch.toggle",
+      "input_boolean.turn_on",
+      "input_boolean.turn_off",
+      "input_boolean.toggle",
+      "fan.toggle",
+      "light.toggle",
+      "climate.toggle",
+      "media_player.toggle",
+      "humidifier.toggle",
+      "water_heater.toggle",
+      "homeassistant.toggle",
+      "vacuum.start",
+      "vacuum.pause",
+      "vacuum.return_to_base",
+      "lawn_mower.start_mowing",
+      "lawn_mower.pause",
+      "lawn_mower.dock"
+    ]
+  }
+}

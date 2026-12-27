@@ -1,0 +1,31 @@
+{
+  "id": "csomagfigyelo-card",
+  "name": "Magyar csomagfigyelő",
+  "version": "0.1.0",
+  "description": "csomagfigyelo-card and csomagfigyelo-feladott-card: parcels from the Hungarian Csomagfigyelő integration, what arrives today and when, where a parcel waits and until when, what is on the way, and the parcels you sent.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/csomagfigyelo-card",
+  "cardTypes": [
+    "custom:csomagfigyelo-card",
+    "custom:csomagfigyelo-feladott-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity"
+      ],
+      "extra": [
+        "sensor.csomagfigyelo_csomagok",
+        "sensor.csomagfigyelo_feladott_csomagok",
+        "sensor.csomagfigyelo_parcels",
+        "sensor.csomagfigyelo_sent_parcels"
+      ]
+    }
+  }
+}

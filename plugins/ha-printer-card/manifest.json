@@ -1,0 +1,19 @@
+{
+  "id": "ha-printer-card",
+  "name": "HA Printer Card",
+  "version": "0.1.0",
+  "description": "ha-printer-card: paper printers (IPP, Brother, SNMP…): state in one word, ink or toner levels as cartridges or bars, wear parts, paper tray, page counters, the printer's message, and socket, test page and refresh buttons.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/ha-printer-card",
+  "cardTypes": ["custom:ha-printer-card"],
+  "sdk": "^0.2.3",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": ["entity", "plug_entity", "power_entity", "paper_entity", "print_entity", "refresh_entity", "low_threshold", "full_threshold", "cartridges[]", "cartridges[].entity", "counters[]", "extra_entities[]", "extra_entities[].entity"],
+      "prefixes": { "keys": ["entity"], "domains": ["sensor"] }
+    },
+    "services": ["switch.toggle", "input_boolean.toggle", "button.press", "input_button.press", "script.turn_on", "switch.turn_on", "input_boolean.turn_on"]
+  }
+}

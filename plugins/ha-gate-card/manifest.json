@@ -1,0 +1,23 @@
+{
+  "id": "ha-gate-card",
+  "name": "HA Gate Card",
+  "version": "0.1.0",
+  "description": "ha-gate-card: gates, garage doors and front doors drawn from their real state (sliding, swing, garage, door), with open / close / stop, pedestrian, vent and light buttons and a two-tap confirmation.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/ha-gate-card",
+  "cardTypes": ["custom:ha-gate-card"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": ["entity", "state_entity", "contact_entity", "battery_entity", "light_entity", "open_entity", "close_entity", "stop_entity", "pedestrian_entity", "vent_entity", "partial_entity"],
+      "sensitiveDomains": ["cover", "lock"]
+    },
+    "services": [
+      "cover.open_cover", "cover.close_cover", "cover.stop_cover", "lock.lock", "lock.unlock", "lock.open",
+      "button.press", "input_button.press", "script.turn_on", "switch.turn_on", "input_boolean.turn_on",
+      "light.toggle", "switch.toggle", "input_boolean.toggle"
+    ]
+  }
+}
