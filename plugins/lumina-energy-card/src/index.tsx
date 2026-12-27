@@ -66,8 +66,7 @@ export default function LuminaEnergyCard() {
   P("roof", "M64 78 L100 46 L136 78", { stroke: "secondary", strokeWidth: 2, opacity: 0.8 });
   P("panels", "M70 72 L95 50 L101 55 L76 77 Z", { fill: "#1e3a8a", opacity: (f.pv ?? 0) > thr ? 0.95 : 0.55 });
   P("panelg", "M78 65 L84 70 M86 58 L92 63 M73 69 L98 53", { stroke: "#93c5fd", strokeWidth: 0.6, opacity: 0.7 });
-  P("door", "M94 122 V104 H106 V122", { stroke: "secondary", strokeWidth: 1.2, opacity: 0.6 });
-  P("inverter", "M112 96 H122 V108 H112 Z", { fill: "secondary", opacity: 0.35 });
+  P("door", "M110 122 V106 H120 V122", { stroke: "secondary", strokeWidth: 1.2, opacity: 0.6 });
   const showBattery = f.battery !== undefined || f.soc !== undefined;
   if (showBattery) {
     P("bat", "M22 98 H42 V128 H22 Z", { stroke: "secondary", strokeWidth: 1.4, opacity: 0.8 });
@@ -79,13 +78,13 @@ export default function LuminaEnergyCard() {
   const showGrid = f.grid !== undefined;
   if (showGrid) P("pylon", "M170 128 L176 64 L182 128 M172 104 H180 M168 76 H184 M171 92 H181 M173 64 L176 58 L179 64", { stroke: "secondary", strokeWidth: 1.3, opacity: 0.75 });
 
-  // Flows to and from the inverter on the house wall.
-  if (f.pv !== undefined) flow("pv", "M88 62 Q104 78 114 98", f.pv, pvC, 1);
-  if (showBattery) flow("bat", "M42 110 Q78 116 112 104", f.battery, (f.battery ?? 0) > 0 ? chargeC : dischargeC, (f.battery ?? 0) > 0 ? -1 : 1);
-  if (showGrid) flow("grid", "M172 90 Q150 96 122 100", f.grid, (f.grid ?? 0) > 0 ? importC : exportC, (f.grid ?? 0) > 0 ? 1 : -1);
-  if (f.home !== undefined) flow("home", "M112 104 Q100 110 92 112", f.home, loadC, 1);
-  if (f.car !== undefined && cfg.show_car !== false) flow("car", "M122 106 Q144 122 154 128", f.car, carC, 1);
-  if (f.heatPump !== undefined) flow("hp", "M120 108 Q132 116 140 118", f.heatPump, hpC, 1);
+  // Each flow meets the house on its own side, so they never run into one point: the sun from the panels
+  // through the roof, the battery at the left wall, the grid at the right wall, the car and heat pump below it.
+  if (f.pv !== undefined) flow("pv", "M86 64 Q92 72 96 80", f.pv, pvC, 1);
+  if (showBattery) flow("bat", "M42 112 Q58 116 72 112", f.battery, (f.battery ?? 0) > 0 ? chargeC : dischargeC, (f.battery ?? 0) > 0 ? -1 : 1);
+  if (showGrid) flow("grid", "M172 86 Q150 90 128 92", f.grid, (f.grid ?? 0) > 0 ? importC : exportC, (f.grid ?? 0) > 0 ? 1 : -1);
+  if (f.car !== undefined && cfg.show_car !== false) flow("car", "M128 118 Q142 122 154 128", f.car, carC, 1);
+  if (f.heatPump !== undefined) flow("hp", "M128 106 Q134 108 140 112", f.heatPump, hpC, 1);
 
   const label = (key: string, x: number, y: number, top: string, bottom?: string, c?: string, icon?: string) => (
     <VStack key={key} spacing={0} align="center" {...at(x, y)}>
@@ -100,7 +99,7 @@ export default function LuminaEnergyCard() {
   if (f.pv !== undefined) labels.push(label("pv", 40, 24, fmtW(Math.max(0, f.pv), unit, language), daily !== undefined ? `${s.today} ${daily.toFixed(1)} ${dailyU}` : s.solar, (f.pv ?? 0) > thr ? pvC : undefined, "mdi:white-balance-sunny"));
   if (showBattery) labels.push(label("bat", 32, 142, [f.soc !== undefined ? `${Math.round(f.soc)}%` : undefined, f.battery !== undefined ? fmtW(Math.abs(f.battery), unit, language) : undefined].filter(Boolean).join(" · "), undefined, (f.battery ?? 0) > thr ? chargeC : (f.battery ?? 0) < -thr ? dischargeC : undefined));
   if (showGrid) labels.push(label("grid", 176, 44, fmtW(Math.abs(f.grid!), unit, language), Math.abs(f.grid!) <= thr ? s.grid : f.grid! > 0 ? s.importing : s.exporting, Math.abs(f.grid!) <= thr ? undefined : f.grid! > 0 ? importC : exportC));
-  if (f.home !== undefined) labels.push(label("home", 88, 92, fmtW(f.home, unit, language), s.home, loadC));
+  if (f.home !== undefined) labels.push(label("home", 100, 96, fmtW(f.home, unit, language), s.home, loadC));
   if (f.car !== undefined && cfg.show_car !== false) labels.push(<Icon key="caricon" name="mdi:car-electric" size={Math.round(20 * k)} color={(f.car ?? 0) > thr ? carC : "secondary"} {...at(164, 126)} />, label("car", 166, 143, `${fmtW(f.car, unit, language)}${f.carSoc !== undefined && cfg.show_car_soc !== false ? ` · ${Math.round(f.carSoc)}%` : ""}`, undefined, (f.car ?? 0) > thr ? carC : undefined));
   if (f.heatPump !== undefined) labels.push(<Icon key="hpicon" name="mdi:heat-pump" size={Math.round(13 * k)} color={(f.heatPump ?? 0) > thr ? hpC : "secondary"} {...at(146, 112)} />);
   const temp = get("sensor_house_temperature");

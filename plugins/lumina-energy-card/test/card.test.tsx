@@ -32,7 +32,7 @@ describe("lumina-energy-card", () => {
     expect(t).toContain("Export");
     expect(t).toContain("1.65 kW");
     const moving = r.findAll("Path").filter((p) => p.props.flowSpeed);
-    expect(moving.length).toBe(4);
+    expect(moving.length).toBe(3);
     expect(moving.find((p) => p.props.stroke === "#22c55e")!.props.flowSpeed).toBeLessThan(0);
   });
   it("import and discharge colours, display_unit W, animation style, Hungarian", async () => {
