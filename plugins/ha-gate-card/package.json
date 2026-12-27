@@ -1,0 +1,7 @@
+{
+  "name": "@homatic-plugins/ha-gate-card",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "vitest run" }
+}

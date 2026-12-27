@@ -1,0 +1,14 @@
+{
+  "id": "lumina-energy-card",
+  "name": "Lumina Energy Card",
+  "version": "0.1.0",
+  "description": "lumina-energy-card: a house with its solar panels, battery, grid, car and heat pump, and the energy flowing between them, animated by power: production, state of charge, import / export, home load and day totals.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/lumina-energy-card",
+  "cardTypes": ["custom:lumina-energy-card"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["*"] }
+  }
+}

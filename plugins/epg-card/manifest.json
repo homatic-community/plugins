@@ -1,0 +1,18 @@
+{
+  "id": "epg-card",
+  "name": "EPG Card",
+  "version": "0.1.0",
+  "description": "epg-card: the TV guide from the HomeAssistant-EPG integration (what's on now with its progress and what comes next per channel) or from XMLTV EPG (now / next / tonight tabs with channel logos and programme pictures).",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/epg-card",
+  "cardTypes": ["custom:epg-card"],
+  "sdk": "^0.2.3",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": ["entities[]", "entities[].entity"],
+      "prefixes": { "keys": ["channels[]", "channels[].channel"], "domains": ["sensor", "image"] }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "appliance-cards",
+  "name": "Appliance Électroménager Cards",
+  "version": "0.1.0",
+  "description": "Aquarium, Linky meter, solar panels, washer, dryer, dishwasher, fridge and water heater cards of Appliance Électroménager Cards: drawn from their state and power, with value tiles, progress and a power switch.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/appliance-cards",
+  "cardTypes": [
+    "custom:appliance-aquarium-card",
+    "custom:appliance-linky-card",
+    "custom:appliance-solar-card",
+    "custom:appliance-washer-card",
+    "custom:appliance-dryer-card",
+    "custom:appliance-dishwasher-card",
+    "custom:appliance-fridge-card",
+    "custom:appliance-water-heater-card"
+  ],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "*",
+        "indexes[]",
+        "indexes[].entity",
+        "extra_tiles[]",
+        "extra_tiles[].entity"
+      ]
+    },
+    "services": [
+      "switch.toggle",
+      "input_boolean.toggle"
+    ]
+  }
+}
