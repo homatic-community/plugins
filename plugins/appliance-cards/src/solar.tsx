@@ -57,7 +57,7 @@ export default function SolarCard() {
             {P("legs", "M40 78 V96 M78 78 V96 M106 78 V96 M144 78 V96 M20 96 H160", { stroke: "secondary", strokeWidth: 2, opacity: 0.6, lineCap: "round" })}
             {[30, 98].map((x) => P(`p${x}`, panel(x), { fill: "#1e3a8a", opacity: producing ? 0.95 : 0.55 }))}
             {[30, 98].map((x) => P(`g${x}`, grid(x), { stroke: "#93c5fd", strokeWidth: 0.7, opacity: 0.6 }))}
-            {animate ? P("sweep", "M30 78 L166 46", { stroke: "#ffffff", strokeWidth: 6, opacity: 0.35, dash: [14, 160], flowSpeed: 40 * speed, lineCap: "round" }) : null}
+            {animate ? P("sweep", "M30 78 L166 46", { stroke: "#ffffff", strokeWidth: 6, opacity: 0.35, dash: [14, 160], flowSpeed: 16 * speed, lineCap: "round" }) : null}
             {P("cable", "M150 80 V100 H172", { stroke: producing ? "#eab308" : "secondary", strokeWidth: 2, dash: producing ? [4, 4] : undefined, flowSpeed: animate ? 10 * speed : 0, opacity: 0.85 })}
             {P("post", "M184 104 V70", { stroke: "secondary", strokeWidth: 2.5, opacity: 0.6 })}
             {P("inverter", "M172 62 H196 V92 H172 Z", { fill: "secondary", opacity: 0.25 })}
