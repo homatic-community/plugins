@@ -1,0 +1,35 @@
+{
+  "id": "ha-bambulab-cards",
+  "name": "Bambu Lab Cards",
+  "version": "0.1.0",
+  "description": "ha-bambulab cards: Bambu Lab 3D printer status (progress, time left, temperatures, fans, light), AMS spools with colours and remaining filament, and print control (speed, pause, resume, stop, skip objects).",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/ha-bambulab-cards",
+  "cardTypes": [
+    "custom:ha-bambulab-print_status-card",
+    "custom:ha-bambulab-ams-card",
+    "custom:ha-bambulab-print_control-card",
+    "custom:ha-bambulab-skipobject-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "custom_temperature", "custom_humidity", "custom_light", "custom_light_2", "custom_power", "custom_power_usage",
+        "custom_remaining_1", "custom_remaining_2", "custom_remaining_3", "custom_remaining_4", "custom_remaining_5",
+        "custom_remaining_6", "custom_remaining_7", "custom_remaining_8", "custom_remaining_9"
+      ],
+      "devices": {
+        "keys": ["printer", "ams"],
+        "domains": ["sensor", "binary_sensor", "image", "button", "select", "light", "fan", "number"]
+      }
+    },
+    "services": [
+      "button.press", "select.select_option",
+      "light.turn_on", "light.turn_off", "switch.turn_on", "switch.turn_off",
+      "bambu_lab.skip_objects"
+    ]
+  }
+}

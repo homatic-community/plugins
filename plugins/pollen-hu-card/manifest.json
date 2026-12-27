@@ -1,0 +1,14 @@
+{
+  "id": "pollen-hu-card",
+  "name": "Pollen HU Card",
+  "version": "0.1.0",
+  "description": "pollen-hu-card: Hungarian pollen levels (ÁNTSZ/NNGYK) from the Pollen Information Hungary integration, the pollens above a chosen concentration level with colour-coded icons.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/pollen-hu-card",
+  "cardTypes": ["custom:pollen-hu-card"],
+  "sdk": "^0.2.0",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["entity", "sensor_name"], "extra": ["sensor.pollen_hu"] }
+  }
+}
