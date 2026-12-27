@@ -1,0 +1,14 @@
+{
+  "id": "energy-house-card",
+  "name": "Energy House Card",
+  "version": "0.1.0",
+  "description": "energy-house-card: an isometric house with solar panels, home battery, electric car and grid, the energy flowing between them, the sky from the weather, and today's totals.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/energy-house-card",
+  "cardTypes": ["custom:energy-house-card"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["entities.*", "places[].entity"], "extra": ["sun.sun"] }
+  }
+}

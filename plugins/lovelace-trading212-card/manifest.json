@@ -1,0 +1,52 @@
+{
+  "id": "lovelace-trading212-card",
+  "name": "Trading212 Card",
+  "version": "0.1.0",
+  "description": "investment-health-card, investment-overview-card, investment-positions-card, investment-pies-card, investment-portfolio-card and investment-allocation-card: your Trading212 account from the trading212 integration.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/lovelace-trading212-card",
+  "cardTypes": [
+    "custom:investment-health-card",
+    "custom:investment-overview-card",
+    "custom:investment-positions-card",
+    "custom:investment-pies-card",
+    "custom:investment-portfolio-card",
+    "custom:investment-allocation-card"
+  ],
+  "sdk": "^0.2.3",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "currency_sensor",
+        "positions[].*",
+        "pies[].*"
+      ],
+      "extra": [
+        "sensor.trading212_total_value",
+        "sensor.trading212_invested",
+        "sensor.trading212_unrealized_pnl",
+        "sensor.trading212_result_percent",
+        "sensor.trading212_daily_gain_loss",
+        "sensor.trading212_daily_gain_loss_percent",
+        "sensor.trading212_cash_available",
+        "sensor.trading212_total_dividends",
+        "sensor.trading212_top_daily_mover",
+        "sensor.trading212_bottom_daily_mover"
+      ],
+      "prefixes": {
+        "keys": [
+          "prefix"
+        ],
+        "domains": [
+          "sensor"
+        ]
+      }
+    },
+    "history": true
+  }
+}

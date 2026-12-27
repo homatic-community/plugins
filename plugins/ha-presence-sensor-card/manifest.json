@@ -1,0 +1,14 @@
+{
+  "id": "ha-presence-sensor-card",
+  "name": "Presence Sensor Card",
+  "version": "0.1.0",
+  "description": "ha-presence-sensor-card: presence sensors (mmWave radar, PIR): the detection fan with the target at its distance, moving or still, a plan view of targets and zones, how long the room has been occupied, light, temperature, heart rate and battery.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/ha-presence-sensor-card",
+  "cardTypes": ["custom:ha-presence-sensor-card"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["*", "entities[]", "entities[].entity", "targets[].*", "zones[].*"] }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "appliance-cards",
+  "name": "Appliance Électroménager Cards",
+  "version": "0.1.0",
+  "description": "appliance-aquarium-card, appliance-linky-card and appliance-solar-card: an aquarium coloured by its water temperature, a Linky meter with its scrolling LCD and load gauge, and solar panels with production, energy and savings.",
+  "author": { "name": "Homatic", "url": "https://homatic.app" },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/appliance-cards",
+  "cardTypes": ["custom:appliance-aquarium-card", "custom:appliance-linky-card", "custom:appliance-solar-card"],
+  "sdk": "^0.2.1",
+  "permissions": {
+    "entities": { "fromConfig": true, "configKeys": ["*", "indexes[]", "indexes[].entity", "extra_tiles[]", "extra_tiles[].entity"] }
+  }
+}
