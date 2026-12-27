@@ -82,3 +82,52 @@ describe("appliance-linky-card", () => {
     expect(inRanges("01:00-07:00", at(9))).toBe(false);
   });
 });
+
+import { laundry, washerCfg, fridgeCfg, boilerCfg } from "./fixtures.ts";
+import { phaseOf, statusOf } from "../src/standard.ts";
+
+describe("standard cards (washer, dryer, dishwasher, fridge, water heater)", () => {
+  const e = (entity_id: string, state: string) => ({ entity_id, state, attributes: {}, last_changed: "", last_updated: "" });
+  it("status rules and phases", () => {
+    expect(statusOf("washer", e("sensor.w", "Rinsing"), undefined, undefined, 10).status).toBe("running");
+    expect(statusOf("washer", e("input_boolean.w", "on"), undefined, 0, 10).status).toBe("running");
+    expect(statusOf("washer", undefined, e("switch.p", "on"), 2, 10).status).toBe("standby");
+    expect(statusOf("washer", undefined, e("switch.p", "off"), 0, 10).status).toBe("off");
+    expect(statusOf("water-heater", undefined, undefined, 2000, 50).status).toBe("heating");
+    expect(statusOf("washer", e("sensor.w", "Fertig"), undefined, undefined, 10).status).toBe("done");
+    expect(phaseOf("Essorage")).toBe("spin");
+  });
+  it("washer from a plug: spinning, power, energy, cost, toggle", async () => {
+    const r = await setup(washerCfg, laundry());
+    expect(r.text()).toContain("Spinning");
+    expect(r.text()).toContain("450 W");
+    expect(r.text()).toContain("0.21");
+    await r.press(r.findAll("Pressable").find((p) => p.props.accessibilityLabel === "Power")!);
+    expect(r.calls).toEqual([{ domain: "switch", service: "toggle", data: {}, target: { entity_id: "switch.washer_plug" } }]);
+    expect((await setup(washerCfg, laundry(3))).text()).toContain("Standby");
+  });
+  it("status entity, remaining, progress, program; dryer and dishwasher", async () => {
+    const r = await setup({ ...washerCfg, entity: "sensor.washer_status", remaining: "sensor.washer_remaining", progress: "sensor.washer_progress", program: "sensor.washer_program", door: "binary_sensor.washer_door" }, laundry(), "hu");
+    expect(r.text()).toContain("Működik");
+    expect(r.text()).toContain("48 perc");
+    expect(r.text()).toContain("Cotton 40");
+    expect(r.find("Progress").props.value).toBeCloseTo(0.62);
+    expect((await setup({ ...washerCfg, type: "custom:appliance-dryer-card" }, laundry(900))).text()).toContain("Drying");
+    expect((await setup({ ...washerCfg, type: "custom:appliance-dishwasher-card" }, laundry(1800))).text()).toContain("Heating");
+  });
+  it("fridge temperatures and too-warm alert", async () => {
+    const r = await setup(fridgeCfg, laundry());
+    expect(r.text()).toContain("4.1 °C");
+    expect(r.text()).toContain("-19.2 °C");
+    const warm = await setup(fridgeCfg, { ...laundry(), "sensor.fridge_temp": { state: "11", attributes: { unit_of_measurement: "°C" } } });
+    expect(warm.text()).toContain("Too warm");
+  });
+  it("water heater: heating, hot water level and volume, leak", async () => {
+    const r = await setup(boilerCfg, laundry());
+    expect(r.text()).toContain("Heating");
+    expect(r.text()).toContain("65%");
+    expect(r.text()).toContain("130 L");
+    const l = await setup(boilerCfg, { ...laundry(), "binary_sensor.boiler_leak": { state: "on", attributes: {} } });
+    expect(l.text()).toContain("Water leak!");
+  });
+});
