@@ -12,7 +12,7 @@
     "custom:ha-bambulab-print_control-card",
     "custom:ha-bambulab-skipobject-card"
   ],
-  "sdk": "^0.2.3",
+  "sdk": "^0.2.4",
   "permissions": {
     "entities": {
       "fromConfig": true,
