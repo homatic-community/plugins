@@ -170,7 +170,11 @@ function listHtml(index, items, n) {
 </div>
 <p class="note" id="count" aria-live="polite">${n} plugin${n === 1 ? "" : "s"}</p>
 <ul class="plugins">${items.join("\n")}</ul>
-<p class="note" id="empty" hidden>No plugin matches your search.</p>
+<div class="empty" id="empty" hidden>
+<h2>No plugin for “<span id="empty-q"></span>” yet</h2>
+<p>Missing a card? Build it: port the Lovelace custom card you use, or make a new one. A plugin is a small React component, and every one is reviewed and signed by Homatic before it reaches the app.</p>
+<p class="cta"><a class="button" href="https://homatic.app/develop/">How to develop a plugin</a> <a href="https://github.com/homatic-community/plugins/issues/new" rel="nofollow noopener noreferrer">or request the card</a></p>
+</div>
 <p class="note">Updated ${esc(index.issued.slice(0, 10))}. Report a problem: <a href="https://github.com/homatic-community/plugins/issues/new?template=report.yml" rel="nofollow noopener noreferrer">open an issue</a>.</p>
 </main></body></html>
 `;
