@@ -21,3 +21,8 @@ pre { overflow-x: auto; padding: .75rem; background: rgba(127,127,127,.12); bord
 .badge { display: inline-block; padding: 0 .5rem; border: 1px solid #30d158; border-radius: 999px; color: #30d158; font-size: .8rem; font-weight: 600; vertical-align: middle; }
 dl > div { display: contents; }
 dl > div[hidden] { display: none; }
+.empty { margin: 1rem 0; padding: 1.25rem 1.25rem 1rem; border: 1px dashed rgba(127,127,127,.4); border-radius: 12px; }
+.empty h2 { font-size: 1.15rem; margin: 0 0 .5rem; overflow-wrap: anywhere; }
+.empty p { margin: 0 0 .75rem; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.button { display: inline-block; padding: .5rem 1rem; border-radius: 999px; background: #0a84ff; color: #fff; font-weight: 600; text-decoration: none; }

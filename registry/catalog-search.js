@@ -18,8 +18,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const input = document.getElementById("q");
   const count = document.getElementById("count");
   const empty = document.getElementById("empty");
+  const emptyQuery = document.getElementById("empty-q");
   const items = [...document.querySelectorAll(".plugins > [data-search]")];
-  if (!box || !input || !count || !empty) return;
+  if (!box || !input || !count || !empty || !emptyQuery) return;
 
   const apply = () => {
     const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
@@ -32,6 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const total = `${items.length} plugin${items.length === 1 ? "" : "s"}`;
     count.textContent = terms.length ? `${shown} of ${total}` : total;
     empty.hidden = shown > 0;
+    emptyQuery.textContent = input.value.trim();
     const url = new URL(location.href);
     if (terms.length) url.searchParams.set("q", input.value.trim()); else url.searchParams.delete("q");
     history.replaceState(null, "", url);

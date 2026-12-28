@@ -110,6 +110,7 @@ test("catalog list page escapes plugin fields and lists every plugin", () => {
   assert.match(html, /2 plugins/);
   assert.match(html, /<div class="downloads" data-downloads="alpha" hidden><dt>Downloads<\/dt><dd><\/dd><\/div>/);
   assert.match(html, /connect-src 'self'/);
+  assert.match(html, /<div class="empty" id="empty" hidden>[\s\S]*<span id="empty-q"><\/span>[\s\S]*href="https:\/\/homatic\.app\/develop\/"/);
 });
 
 test("catalog list page lists native cards among the plugins, marked and without permissions", () => {
