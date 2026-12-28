@@ -1,0 +1,29 @@
+{
+  "id": "heatpump-hydraulic-card",
+  "name": "Heat Pump Hydraulic Card",
+  "version": "0.1.0",
+  "description": "heatpump-hydraulic-card: an animated hydraulic schematic of a heat pump with PV, battery and grid power flows, the diverter valve, the hot water tank and up to six heating circuits.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/heatpump-hydraulic-card",
+  "cardTypes": [
+    "custom:heatpump-hydraulic-card",
+    "custom:heatpump-flow-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entities.*",
+        "entities.*[]",
+        "rooms[].temperature",
+        "rooms[].humidity",
+        "rooms[]"
+      ]
+    }
+  }
+}

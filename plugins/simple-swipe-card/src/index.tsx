@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { ChildCard, Icon, Pressable, HStack, Spacer, Swipe, Text, VStack, useConfig, useEntities, useEntity, useLayout, useLocale, useService, useTemplate, useUserMatch, type JSONValue } from "@homatic/sdk";
 import {
   AUTO_RESUME_MS, MAX_CARDS, MAX_HIDE_MS, autoInterval, autoStep, indexFromEntity, isCard, isJinja, isJs, isObj, loopOf, num, perPage, resetTarget, resetTimeout, step,
-  userPaths, verticalOf, visible, windowOf, writeToEntity, type Config, type Obj,
+  fromSwipeCard, userPaths, verticalOf, visible, windowOf, writeToEntity, type Config, type Obj,
 } from "./model.ts";
 import { strings } from "./strings.ts";
 
 export default function SimpleSwipeCard() {
-  const config = useConfig<Config & Record<string, JSONValue>>();
+  const config = fromSwipeCard(useConfig<Config & Record<string, JSONValue>>());
   const s = strings(useLocale().language);
   const call = useService();
   const all = useEntities();

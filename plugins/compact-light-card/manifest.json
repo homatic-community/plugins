@@ -1,0 +1,39 @@
+{
+  "id": "compact-light-card",
+  "name": "Compact Light Card",
+  "version": "0.1.0",
+  "description": "compact-light-card: a slim light row with a brightness bar you drag, the light's own colour, icon toggle, chevron actions, glow-free borders and custom off colours.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "GPL-3.0-only",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/compact-light-card",
+  "cardTypes": [
+    "custom:compact-light-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity"
+      ]
+    },
+    "services": [
+      "light.turn_on",
+      "light.turn_off",
+      "light.toggle"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "chevron_action.perform_action",
+        "chevron_action.service",
+        "chevron_hold_action.perform_action",
+        "chevron_hold_action.service",
+        "chevron_double_tap_action.perform_action",
+        "chevron_double_tap_action.service"
+      ]
+    }
+  }
+}

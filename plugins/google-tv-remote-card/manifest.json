@@ -1,0 +1,41 @@
+{
+  "id": "google-tv-remote-card",
+  "name": "Google TV Remote Card",
+  "version": "0.1.0",
+  "description": "google-tv-remote-card (also custom:tcl-remote-card): a remote for Google TV / Android TV with buttons, clickpad or swipe pad, volume, media keys, app tiles, custom buttons, a keyboard and device tabs.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/google-tv-remote-card",
+  "cardTypes": [
+    "custom:google-tv-remote-card",
+    "custom:tcl-remote-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "remote_entity",
+        "entities[]",
+        "entities[].entity",
+        "entities[].remote_entity"
+      ]
+    },
+    "services": [
+      "remote.send_command",
+      "remote.turn_on",
+      "media_player.toggle",
+      "media_player.volume_set"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "rows[].buttons[].service",
+        "rows[].buttons[].hold_service"
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "andy-temperature-card",
+  "name": "Andy Temperature Card",
+  "version": "0.1.0",
+  "description": "andy-temperature-card: a modern thermometer for a numeric sensor, with interval colours and gradients, scale ticks, min/avg/max statistics, a history graph, extra entities and several columns.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/andy-temperature-card",
+  "cardTypes": [
+    "custom:andy-temperature-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "extra_entity_1",
+        "extra_entity_2",
+        "extra_entity_3",
+        "columns[].entity",
+        "columns[].extra_entity_1",
+        "columns[].extra_entity_2",
+        "columns[].extra_entity_3",
+        "tap_action.entity",
+        "columns[].tap_action.entity"
+      ]
+    },
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.perform_action",
+        "tap_action.service",
+        "columns[].tap_action.perform_action",
+        "columns[].tap_action.service"
+      ]
+    },
+    "history": true
+  }
+}

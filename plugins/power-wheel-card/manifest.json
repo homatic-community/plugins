@@ -1,0 +1,35 @@
+{
+  "id": "power-wheel-card",
+  "name": "Power Wheel Card",
+  "version": "0.1.0",
+  "description": "power-wheel-card: solar, grid and home (and a battery) in a wheel with animated arrows, in a power, an energy and a money view.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/power-wheel-card",
+  "cardTypes": [
+    "custom:power-wheel-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "solar_power_entity",
+        "grid_power_entity",
+        "grid_power_consumption_entity",
+        "grid_power_production_entity",
+        "home_power_entity",
+        "battery_power_entity",
+        "battery_soc_entity",
+        "solar_energy_entity",
+        "grid_energy_entity",
+        "grid_energy_consumption_entity",
+        "grid_energy_production_entity",
+        "home_energy_entity"
+      ]
+    }
+  }
+}
