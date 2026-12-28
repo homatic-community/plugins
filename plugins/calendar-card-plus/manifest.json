@@ -1,0 +1,27 @@
+{
+  "id": "calendar-card-plus",
+  "name": "Calendar Card Plus",
+  "version": "0.1.0",
+  "description": "calendar-card-plus: the next events of your calendars with a date icon, relative time or date and time, location, calendar name, grouping by day, empty days, progress of the running event and the full list on tap.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/calendar-card-plus",
+  "cardTypes": [
+    "custom:calendar-card-plus"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entities[]"
+      ],
+      "sensitiveDomains": [
+        "calendar"
+      ]
+    }
+  }
+}

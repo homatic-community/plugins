@@ -1,0 +1,34 @@
+{
+  "id": "shutter-card",
+  "name": "Shutter Card",
+  "version": "0.1.0",
+  "description": "shutter-card: shutters and blinds drawn as a window you drag, with open, stop, close, a partially closed shortcut, tilt buttons and the position as text.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/shutter-card",
+  "cardTypes": [
+    "custom:shutter-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entities[]",
+        "entities[].entity"
+      ]
+    },
+    "services": [
+      "cover.open_cover",
+      "cover.close_cover",
+      "cover.stop_cover",
+      "cover.set_cover_position",
+      "cover.open_cover_tilt",
+      "cover.close_cover_tilt",
+      "cover.stop_cover_tilt"
+    ]
+  }
+}

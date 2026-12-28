@@ -1,0 +1,37 @@
+{
+  "id": "uv-index-card",
+  "name": "UV Index Card",
+  "version": "0.1.0",
+  "description": "uv-index-card: the UV index as a coloured pyramid with its number and risk level.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/uv-index-card",
+  "cardTypes": [
+    "custom:uv-index-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "tap_action.entity",
+        "hold_action.entity",
+        "double_tap_action.entity"
+      ]
+    },
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.perform_action",
+        "tap_action.service",
+        "hold_action.perform_action",
+        "hold_action.service",
+        "double_tap_action.perform_action",
+        "double_tap_action.service"
+      ]
+    }
+  }
+}

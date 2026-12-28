@@ -193,3 +193,32 @@ export function writeToEntity(e: HassEntity, i: number): { domain: string; servi
   if (d === "input_number") return { domain: d, service: "set_value", data: { value: i + 1 } };
   return undefined;
 }
+
+/**
+ * `custom:swipe-card` (bramkragten) options mapped onto this card's: `parameters` are the options of the Swiper
+ * library it wraps; the common ones (`direction`, `loop`, `autoplay`, `pagination`, `slidesPerView`,
+ * `spaceBetween`) and `reset_after` / `start_card` are understood, the rest is ignored.
+ */
+export function fromSwipeCard<T extends Config & Obj>(c: T): T {
+  if (c.type !== "custom:swipe-card") return c;
+  const p = isObj(c.parameters) ? c.parameters : {};
+  const out: Config & Obj = { ...c, show_pagination: p.pagination !== undefined && p.pagination !== false };
+  if (p.direction === "vertical") out.swipe_direction = "vertical";
+  if (p.loop === true) out.loop_mode = "loopback";
+  if (p.autoplay === true || isObj(p.autoplay)) {
+    out.enable_auto_swipe = true;
+    out.auto_swipe_interval = isObj(p.autoplay) && typeof p.autoplay.delay === "number" ? p.autoplay.delay : 3000;
+  }
+  const slides = typeof p.slidesPerView === "number" ? Math.floor(p.slidesPerView) : 1;
+  if (slides > 1 && p.direction !== "vertical") {
+    out.view_mode = "carousel";
+    out.cards_visible = slides;
+    if (typeof p.spaceBetween === "number") out.card_spacing = p.spaceBetween;
+  }
+  if (typeof c.reset_after === "number" && c.reset_after > 0) {
+    out.enable_reset_after = true;
+    out.reset_after_timeout = c.reset_after * 1000;
+    out.reset_target_card = (typeof c.start_card === "number" ? Math.max(0, Math.floor(c.start_card)) : 0) + 1;
+  }
+  return out as T;
+}

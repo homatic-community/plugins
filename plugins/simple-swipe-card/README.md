@@ -23,6 +23,29 @@ auto_swipe_interval: 5000
 state_entity: input_select.dashboard_cards
 ```
 
+## `custom:swipe-card` (bramkragten)
+
+The plugin also answers the older [swipe-card](https://github.com/bramkragten/swipe-card) (bramkragten, no licence
+stated in the repository; nothing of it is used here, only its documented config). Its options map like this:
+
+```yaml
+type: custom:swipe-card
+cards: []
+start_card: 1          # only together with reset_after: the card shown first and after the reset
+reset_after: 60        # seconds
+parameters:            # the options of the Swiper library
+  direction: vertical  # horizontal (default) | vertical
+  loop: true           # loopback
+  autoplay:
+    delay: 4000        # or autoplay: true (3000 ms)
+  pagination: {}       # any value shows the dots (the original shows none by default)
+  slidesPerView: 2     # carousel with 2 cards side by side
+  spaceBetween: 10
+```
+
+Other Swiper parameters (effects, `speed`, `centeredSlides`, `freeMode`...) and `card_width` are ignored; `start_card`
+without `reset_after` is not supported (the first card is shown).
+
 ## Options
 
 | Option | Default | Supported | Notes |

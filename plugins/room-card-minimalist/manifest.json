@@ -1,0 +1,39 @@
+{
+  "id": "room-card-minimalist",
+  "name": "Room Card Minimalist",
+  "version": "0.1.0",
+  "description": "room-card-minimalist: a room card with a coloured icon, room name, templated secondary and tertiary lines, up to eight entity state indicators (on / off, multi-state, climate modes, value labels), colour presets, glow and tap / hold / double-tap actions.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/room-card-minimalist",
+  "cardTypes": [
+    "custom:room-card-minimalist"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entities[].entity",
+        "entities_inner[].entity",
+        "secondary_entity",
+        "tertiary_entity"
+      ]
+    },
+    "servicesFromConfig": {
+      "keys": [
+        "*.perform_action",
+        "*.service",
+        "entities[].*.perform_action",
+        "entities[].*.service",
+        "entities_inner[].*.perform_action",
+        "entities_inner[].*.service"
+      ]
+    },
+    "services": ["light.toggle", "switch.toggle", "fan.toggle", "input_boolean.toggle", "cover.toggle", "humidifier.toggle"],
+    "templates": true
+  }
+}

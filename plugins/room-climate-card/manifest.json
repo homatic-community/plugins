@@ -1,0 +1,43 @@
+{
+  "id": "room-climate-card",
+  "name": "Room Climate Card",
+  "version": "0.1.0",
+  "description": "room-climate-card: the climate of one room or the whole home (temperature, humidity, CO2, particulates, CO) on a scale with comfort bands, daily min/max, room chips and a swipeable carousel.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/room-climate-card",
+  "cardTypes": [
+    "custom:room-climate-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "range_entity",
+        "trend_entity",
+        "rooms[].entity",
+        "tap_action.entity",
+        "hold_action.entity",
+        "rooms[].tap_action.entity",
+        "rooms[].hold_action.entity"
+      ]
+    },
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.perform_action",
+        "tap_action.service",
+        "hold_action.perform_action",
+        "hold_action.service",
+        "rooms[].tap_action.perform_action",
+        "rooms[].tap_action.service",
+        "rooms[].hold_action.perform_action",
+        "rooms[].hold_action.service"
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "hc-dial-card",
+  "name": "HC Dial Card",
+  "version": "0.1.0",
+  "description": "hc-dial-card: a round wall-thermostat dial for any climate entity with a safe long-press SET mode, a target ring, presets, status icons, weather and outdoor line, and optional room following.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/hc-dial-card",
+  "cardTypes": [
+    "custom:hc-dial-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "weather",
+        "outdoor",
+        "humidity",
+        "heating",
+        "power",
+        "window",
+        "window[]",
+        "follow",
+        "follow.*",
+        "rooms.*",
+        "rooms.*[]",
+        "rooms.*[].entity",
+        "rooms.*.entity",
+        "rooms.*.heating",
+        "rooms.*.humidity",
+        "rooms.*.window",
+        "rooms.*.window[]",
+        "rooms[].entity"
+      ]
+    },
+    "services": [
+      "climate.set_temperature",
+      "climate.turn_on",
+      "climate.turn_off",
+      "climate.set_hvac_mode",
+      "climate.set_preset_mode"
+    ]
+  }
+}

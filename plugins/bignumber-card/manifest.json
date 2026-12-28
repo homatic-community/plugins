@@ -1,0 +1,24 @@
+{
+  "id": "bignumber-card",
+  "name": "Big Number Card",
+  "version": "0.1.0",
+  "description": "bignumber-card: a sensor value as a big number, with severity colours and an optional fill bar behind it.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/bignumber-card",
+  "cardTypes": [
+    "custom:bignumber-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity"
+      ]
+    }
+  }
+}
