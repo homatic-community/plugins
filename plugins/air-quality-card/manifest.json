@@ -1,0 +1,45 @@
+{
+  "id": "air-quality-card",
+  "name": "Air Quality Card",
+  "version": "0.1.0",
+  "description": "air-quality-card: indoor air quality from up to 19 sensor kinds with colour-graded history graphs, WHO and EPA based status, outdoor comparison and plain-language recommendations.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/air-quality-card",
+  "cardTypes": [
+    "custom:air-quality-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "*",
+        "tap_action.entity",
+        "hold_action.entity",
+        "double_tap_action.entity",
+        "recommendation_action.entity",
+        "recommendation_action.target.entity_id",
+        "tap_action.target.entity_id",
+        "hold_action.target.entity_id",
+        "double_tap_action.target.entity_id"
+      ]
+    },
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.perform_action",
+        "tap_action.service",
+        "hold_action.perform_action",
+        "hold_action.service",
+        "double_tap_action.perform_action",
+        "double_tap_action.service",
+        "recommendation_action.perform_action",
+        "recommendation_action.service"
+      ]
+    },
+    "history": true
+  }
+}

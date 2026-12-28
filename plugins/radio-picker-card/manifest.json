@@ -1,0 +1,32 @@
+{
+  "id": "radio-picker-card",
+  "name": "Radio Picker Card",
+  "version": "0.1.0",
+  "description": "radio-picker-card (also custom:jukebox-card): pick a speaker and tap a web radio station to play it there, with the playing station highlighted and volume, mute and stop.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/radio-picker-card",
+  "cardTypes": [
+    "custom:radio-picker-card",
+    "custom:jukebox-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entities[]",
+        "entities[].entity"
+      ]
+    },
+    "services": [
+      "media_player.play_media",
+      "media_player.volume_set",
+      "media_player.volume_mute",
+      "media_player.media_stop"
+    ]
+  }
+}

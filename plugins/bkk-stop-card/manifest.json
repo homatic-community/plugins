@@ -1,0 +1,27 @@
+{
+  "id": "bkk-stop-card",
+  "name": "BKK Stop Card",
+  "version": "0.1.0",
+  "description": "bkk-stop-card: the next departures of a Budapest (BKK) stop from the bkk_stop integration, with vehicle type, route, headsign, minutes, scheduled or estimated time, and the Budapest GO layout.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/bkk-stop-card",
+  "cardTypes": [
+    "custom:bkk-stop-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity"
+      ]
+    },
+    "services": [
+      "bkk_stop.refresh"
+    ]
+  }
+}

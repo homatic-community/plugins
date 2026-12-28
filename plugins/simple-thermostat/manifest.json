@@ -1,0 +1,42 @@
+{
+  "id": "simple-thermostat",
+  "name": "Simple Thermostat",
+  "version": "0.1.0",
+  "description": "simple-thermostat: a compact thermostat card with setpoint buttons, current temperature and state, extra sensors, HVAC, preset, fan and swing mode buttons, a header toggle and fault icons.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/simple-thermostat",
+  "cardTypes": [
+    "custom:simple-thermostat"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "header.toggle.entity",
+        "header.faults[].entity",
+        "sensors[].entity"
+      ]
+    },
+    "services": [
+      "climate.set_temperature",
+      "climate.set_hvac_mode",
+      "climate.set_preset_mode",
+      "climate.set_fan_mode",
+      "climate.set_swing_mode",
+      "switch.turn_on",
+      "switch.turn_off",
+      "input_boolean.turn_on",
+      "input_boolean.turn_off",
+      "light.turn_on",
+      "light.turn_off",
+      "fan.turn_on",
+      "fan.turn_off"
+    ]
+  }
+}

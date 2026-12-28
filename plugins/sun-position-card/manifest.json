@@ -1,0 +1,41 @@
+{
+  "id": "sun-position-card",
+  "name": "Sun Position Card",
+  "version": "0.1.0",
+  "description": "sun-position-card: the sun's position as an image, arc or dome, the part of the day, the moon phase, sunrise, sunset and other times, with weather and solar badges.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/sun-position-card",
+  "cardTypes": [
+    "custom:sun-position-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "moon_entity",
+        "weather_entity",
+        "temp_entity",
+        "solar_entity",
+        "tap_action.entity",
+        "hold_action.entity",
+        "double_tap_action.entity"
+      ]
+    },
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.perform_action",
+        "tap_action.service",
+        "hold_action.perform_action",
+        "hold_action.service",
+        "double_tap_action.perform_action",
+        "double_tap_action.service"
+      ]
+    }
+  }
+}

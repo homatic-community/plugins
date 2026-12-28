@@ -1,0 +1,63 @@
+{
+  "id": "frankys-stuff-climate-card",
+  "name": "Frankys_Stuff Climate Card",
+  "version": "0.1.0",
+  "description": "frankys-stuff-climate-card: a dial thermostat for climate entities with current and target temperature, OFF/AUTO/MANUAL modes, optional mode and target helpers, a heater switch, a measured heating state and a 24 hour trend.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/frankys-stuff-climate-card",
+  "cardTypes": [
+    "custom:frankys-stuff-climate-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "display_entity",
+        "control_entity",
+        "manual_entity",
+        "temperature_entity",
+        "target_entity",
+        "mode_entity",
+        "heater_entity",
+        "heating_status_entity",
+        "mode_off_action.target.entity_id",
+        "mode_auto_action.target.entity_id",
+        "mode_manual_action.target.entity_id"
+      ]
+    },
+    "services": [
+      "climate.set_temperature",
+      "climate.set_hvac_mode",
+      "climate.turn_off",
+      "number.set_value",
+      "input_number.set_value",
+      "input_select.select_option",
+      "select.select_option",
+      "switch.turn_off",
+      "switch.toggle",
+      "input_boolean.turn_on"
+    ],
+    "servicesFromConfig": {
+      "keys": [
+        "mode_off_action",
+        "mode_auto_action",
+        "mode_manual_action",
+        "mode_off_action.action",
+        "mode_off_action.service",
+        "mode_off_action.perform_action",
+        "mode_auto_action.action",
+        "mode_auto_action.service",
+        "mode_auto_action.perform_action",
+        "mode_manual_action.action",
+        "mode_manual_action.service",
+        "mode_manual_action.perform_action"
+      ]
+    },
+    "history": true
+  }
+}

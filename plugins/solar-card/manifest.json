@@ -1,0 +1,35 @@
+{
+  "id": "solar-card",
+  "name": "Solar Energy Card",
+  "version": "0.1.0",
+  "description": "solar-card: solar production and current consumption, yield and grid today, custom totals, the grid feed, a weather and solar forecast panel and trend graphs.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/solar-card",
+  "cardTypes": [
+    "custom:solar-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "production_entity",
+        "current_consumption_entity",
+        "grid_feed_entity",
+        "grid_feed_charging_entity",
+        "total_yield_entity",
+        "total_grid_consumption_entity",
+        "weather_entity",
+        "solar_forecast_today_entity",
+        "totals_metrics[].entity",
+        "trend_graph_entities",
+        "trend_graph_entities[]"
+      ]
+    },
+    "history": true
+  }
+}

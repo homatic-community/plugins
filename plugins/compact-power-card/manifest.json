@@ -1,0 +1,44 @@
+{
+  "id": "compact-power-card",
+  "name": "Compact Power Card",
+  "version": "0.1.0",
+  "description": "compact-power-card: PV, grid, battery and home power on one compact card with animated flow lines, labels, thresholds and additional power devices.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/compact-power-card",
+  "cardTypes": [
+    "custom:compact-power-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entities.pv.entity",
+        "entities.pv.labels[].entity",
+        "entities.grid.entity",
+        "entities.grid.import_entity",
+        "entities.grid.export_entity",
+        "entities.grid.labels[].entity",
+        "entities.home.entity",
+        "entities.battery[].entity",
+        "entities.battery[].charge_entity",
+        "entities.battery[].discharge_entity",
+        "entities.battery[].battery_soc",
+        "entities.battery_labels[].entity",
+        "devices[].entity",
+        "devices[].switch_entity",
+        "devices[].name"
+      ]
+    },
+    "services": [
+      "switch.toggle",
+      "input_boolean.toggle",
+      "light.toggle",
+      "fan.toggle"
+    ]
+  }
+}

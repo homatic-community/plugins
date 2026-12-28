@@ -1,0 +1,40 @@
+{
+  "id": "bar-card",
+  "name": "Bar Card",
+  "version": "0.1.0",
+  "description": "bar-card: customizable bars for sensor values, with severity colours, min/max from numbers or entities, a target marker, several bars in rows, columns or vertical.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/bar-card",
+  "cardTypes": [
+    "custom:bar-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity",
+        "entities[]",
+        "entities[].entity",
+        "min",
+        "max",
+        "entities[].min",
+        "entities[].max",
+        "tap_action.entity",
+        "entities[].tap_action.entity"
+      ]
+    },
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.perform_action",
+        "tap_action.service",
+        "entities[].tap_action.perform_action",
+        "entities[].tap_action.service"
+      ]
+    }
+  }
+}

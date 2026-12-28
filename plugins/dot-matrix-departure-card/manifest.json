@@ -1,0 +1,24 @@
+{
+  "id": "dot-matrix-departure-card",
+  "name": "Dotmatrix Departure Card",
+  "version": "0.1.0",
+  "description": "dot-matrix-departure-card: a departure board in LED colours (Budapest FUTÁR style) from a sensor with a departures attribute, with route, destination and minutes, optional route colours and the traffic alert.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/dot-matrix-departure-card",
+  "cardTypes": [
+    "custom:dot-matrix-departure-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity"
+      ]
+    }
+  }
+}

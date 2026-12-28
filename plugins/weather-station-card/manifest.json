@@ -1,0 +1,45 @@
+{
+  "id": "weather-station-card",
+  "name": "Weather Station Card",
+  "version": "0.1.0",
+  "description": "weather-station-card: what your own weather station measured next to what the forecast says, with a live panel, attributes, daily, today and hourly charts of temperature and rain.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/weather-station-card",
+  "cardTypes": [
+    "custom:weather-station-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "weather_entity",
+        "sensors.*",
+        "tap_action.entity",
+        "hold_action.entity",
+        "double_tap_action.entity",
+        "tap_action.target.entity_id",
+        "hold_action.target.entity_id",
+        "double_tap_action.target.entity_id"
+      ],
+      "extra": [
+        "sun.sun"
+      ]
+    },
+    "servicesFromConfig": {
+      "keys": [
+        "tap_action.perform_action",
+        "tap_action.service",
+        "hold_action.perform_action",
+        "hold_action.service",
+        "double_tap_action.perform_action",
+        "double_tap_action.service"
+      ]
+    },
+    "history": true
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "weather-card",
+  "name": "Weather Card",
+  "version": "0.1.0",
+  "description": "weather-card: current weather with a condition icon, details (humidity, wind, pressure, visibility, sunrise, sunset) and a daily or hourly forecast.",
+  "author": {
+    "name": "Homatic",
+    "url": "https://homatic.app"
+  },
+  "license": "MIT",
+  "source": "https://github.com/homatic-community/plugins/tree/main/plugins/weather-card",
+  "cardTypes": [
+    "custom:weather-card"
+  ],
+  "sdk": "^0.2.4",
+  "permissions": {
+    "entities": {
+      "fromConfig": true,
+      "configKeys": [
+        "entity"
+      ],
+      "extra": [
+        "sun.sun"
+      ]
+    }
+  }
+}
