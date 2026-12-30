@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, renderStory } from "@homatic/testing";
 import Card from "../src/index.tsx";
-import { autoStep, conditionMet, indexFromEntity, perPage, step, windowOf, writeToEntity } from "../src/model.ts";
+import { autoStep, conditionMet, indexFromEntity, perPage, step, writeToEntity } from "../src/model.ts";
 import stories from "../stories.tsx";
 import manifest from "../manifest.json" with { type: "json" };
 
@@ -14,9 +14,21 @@ const base = { type: "custom:simple-swipe-card", cards };
 type R = Awaited<ReturnType<typeof render>>;
 const setup = (config: Record<string, unknown>, entities: Record<string, unknown> = {}, language = "en") =>
   render(Card, { manifest, config: config as never, entities: entities as never, locale: { language, uses24h: true } });
-const shown = (r: R) => r.findAll("ChildCard").map((n) => n.props.configPath);
+const pager = (r: R) => r.find("Pager");
+const per = (r: R) => (pager(r).props.pagesVisible as number | undefined) ?? 1;
+/** The cards on screen: the pager's pages from `index`. */
+const shown = (r: R) => { const p = pager(r), i = (p.props.index as number | undefined) ?? 0; return p.children.slice(i, i + per(r)).map((n) => n.props.configPath); };
 const dots = (r: R) => r.findAll("Pressable").filter((n) => String(n.props.accessibilityLabel).startsWith("Card "));
-const swipe = (r: R, d: "left" | "right" | "up" | "down") => r.swipe(r.find("Swipe"), d);
+/** A finger swipe as the app's pager does it: one page along its axis, wrapping with `loop`, stopping at the ends. */
+async function swipe(r: R, d: "left" | "right" | "up" | "down") {
+  const p = pager(r);
+  const dir = (p.props.axis === "vertical" ? { up: 1, down: -1 } : { left: 1, right: -1 })[d as "up"];
+  if (dir === undefined) return;
+  const pages = p.children.length - per(r) + 1;
+  let k = ((p.props.index as number | undefined) ?? 0) + dir;
+  if (k < 0 || k >= pages) { if (p.props.loop !== true) return; k = (k + pages) % pages; }
+  await r.page(p, k);
+}
 const select = (state: string) => ({ "input_select.cards": { state, attributes: { options: ["One", "Two", "Three"] } } });
 
 afterEach(() => { vi.useRealTimers(); });
@@ -29,6 +41,15 @@ describe("simple-swipe-card", () => {
     const filled = r.findAll("VStack").filter((n) => n.props.width === 8).map((n) => n.props.background);
     expect(filled).toEqual(["accent", "secondary"]); // the middle card has an icon instead
     expect(r.childCard(r.find("ChildCard")).card).toEqual(cards[0]);
+  });
+
+  it("every card is a page of a native pager, so it slides under the finger", async () => {
+    const r = await setup(base);
+    expect(pager(r).children.map((n) => n.props.configPath)).toEqual(["cards[0]", "cards[1]", "cards[2]"]);
+    expect(pager(r).props).toMatchObject({ index: 0, axis: "horizontal", pagesVisible: 1, loop: false });
+    await r.page(pager(r), 2);
+    expect(pager(r).props.index).toBe(2);
+    expect(r.findAll("VStack").filter((n) => n.props.width === 8).map((n) => n.props.background)).toEqual(["secondary", "accent"]);
   });
 
   it("swipes left for the next card and right for the previous one", async () => {
@@ -69,7 +90,8 @@ describe("simple-swipe-card", () => {
     expect(shown(r)).toEqual(["cards[1]"]);
     await swipe(r, "down");
     expect(shown(r)).toEqual(["cards[0]"]);
-    expect(r.findAll("HStack").some((h) => h.children.some((c) => c.type === "Swipe"))).toBe(true);
+    expect(r.findAll("HStack").some((h) => h.children.some((c) => c.type === "Pager"))).toBe(true);
+    expect(pager(r).props.axis).toBe("vertical");
   });
 
   it("show_pagination: false hides the dots", async () => {
@@ -223,7 +245,7 @@ describe("simple-swipe-card", () => {
     expect(shown(await at(500))).toEqual(["cards[0]", "cards[1]", "cards[2]"]);
     expect(shown(await at(200))).toEqual(["cards[0]"]);
     const r = await at(358);
-    expect(r.findAll("HStack").some((h) => h.props.spacing === 10 && h.children.every((c) => c.type === "ChildCard"))).toBe(true);
+    expect(pager(r).props).toMatchObject({ pagesVisible: 2, spacing: 10, loop: false });
     // two per page over three cards: two positions, so two dots; a swipe moves by one card
     expect(dots(r)).toHaveLength(2);
     await swipe(r, "left");
@@ -234,14 +256,11 @@ describe("simple-swipe-card", () => {
     expect(shown(r)).toEqual(["cards[0]", "cards[1]", "cards[2]"]);
   });
 
-  it("carousel_alignment center keeps the active card in the middle; cards_visible is the legacy count", async () => {
-    const four = [...cards, { type: "markdown", content: "four" }];
-    const config = { ...base, cards: four, view_mode: "carousel", card_min_width: 100, carousel_alignment: "center" };
-    const r = await render(Card, { manifest, config: config as never, layout: { width: 300 } });
-    expect(shown(r)).toEqual(["cards[0]", "cards[1]", "cards[2]"]);
-    expect(windowOf(2, 3, 5, "center")).toEqual([1, 2, 3]);
-    expect(windowOf(2, 3, 5, "start")).toEqual([2, 3, 4]);
-    expect(windowOf(4, 3, 5, "start")).toEqual([2, 3, 4]);
+  it("a carousel takes at most six cards side by side; cards_visible is the legacy count", async () => {
+    const many = Array.from({ length: 10 }, (_, k) => ({ type: "markdown", content: String(k) }));
+    const wide = await render(Card, { manifest, config: { ...base, cards: many, view_mode: "carousel", card_min_width: 50 } as never, layout: { width: 1000 } });
+    expect(pager(wide).props.pagesVisible).toBe(6);
+    expect(dots(wide)).toHaveLength(5);
     const legacy = await render(Card, { manifest, config: { ...base, view_mode: "carousel", cards_visible: 2 } as never });
     expect(shown(legacy)).toEqual(["cards[0]", "cards[1]"]);
     expect(perPage({ card_min_width: 20 }, 1000, 10)).toBe(10);

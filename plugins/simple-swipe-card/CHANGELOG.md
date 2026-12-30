@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+- The cards slide under the finger: every card is a page of the SDK's native `Pager` (0.2.5), so a drag moves the
+  card with it and snaps, and dots, auto-swipe, reset and `state_entity` changes slide there too instead of switching
+  instantly. `loop_mode` `loopback` and `infinite` wrap continuously past the last card (single mode).
+- `carousel_alignment: center` now behaves like `start` (the pager snaps to the first visible card); a carousel takes
+  at most six cards side by side.
+
 ## 0.2.0
 - Also answers `custom:swipe-card` (bramkragten): `cards`, `parameters` (`direction`, `loop`, `autoplay`, `pagination`, `slidesPerView`, `spaceBetween`), `reset_after` and `start_card` (with `reset_after`) are mapped onto the existing options. No new permissions.
 
