@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { ChildCard, Icon, Pressable, HStack, Spacer, Swipe, Text, VStack, useConfig, useEntities, useEntity, useLayout, useLocale, useService, useTemplate, useUserMatch, type JSONValue } from "@homatic/sdk";
+import { ChildCard, Icon, Pager, Pressable, HStack, Spacer, Text, VStack, useConfig, useEntities, useEntity, useLayout, useLocale, useService, useTemplate, useUserMatch, type JSONValue } from "@homatic/sdk";
 import {
-  AUTO_RESUME_MS, MAX_CARDS, MAX_HIDE_MS, autoInterval, autoStep, indexFromEntity, isCard, isJinja, isJs, isObj, loopOf, num, perPage, resetTarget, resetTimeout, step,
-  fromSwipeCard, userPaths, verticalOf, visible, windowOf, writeToEntity, type Config, type Obj,
+  AUTO_RESUME_MS, MAX_CARDS, MAX_HIDE_MS, autoInterval, autoStep, indexFromEntity, isCard, isJinja, isJs, isObj, loopOf, num, perPage, resetTarget, resetTimeout,
+  fromSwipeCard, userPaths, verticalOf, visible, writeToEntity, type Config, type Obj,
 } from "./model.ts";
 import { strings } from "./strings.ts";
+
+const MAX_PER_PAGE = 6;
 
 export default function SimpleSwipeCard() {
   const config = fromSwipeCard(useConfig<Config & Record<string, JSONValue>>());
@@ -36,8 +38,8 @@ export default function SimpleSwipeCard() {
   // Cards whose visibility conditions fail are left out; paths keep the card's place in the config.
   const shown = raw.map((c, i) => ({ c, i })).filter((x): x is { c: Obj; i: number } => isCard(x.c) && visible(x.c, x.i, env));
   const n = shown.length;
-  // A carousel shows as many cards as fit the card's width; each position of the window is one page.
-  const wide = config.view_mode === "carousel" && config.swipe_direction !== "vertical" ? perPage(config, layout.width, n) : 1;
+  // A carousel shows as many cards as fit the card's width (the pager takes up to 6); each first card is one position.
+  const wide = config.view_mode === "carousel" && config.swipe_direction !== "vertical" ? Math.min(perPage(config, layout.width, n), MAX_PER_PAGE) : 1;
   const positions = Math.max(n - wide + 1, 1);
   const loop = loopOf(config);
   const vertical = verticalOf(config);
@@ -67,7 +69,6 @@ export default function SimpleSwipeCard() {
       if (w) { lastWritten.current = j; call(w.domain, w.service, { ...w.data, entity_id: stateEntity.entity_id }, { entity_id: stateEntity.entity_id }).catch(() => {}); }
     }
   };
-  const swipe = (dir: 1 | -1) => { setDotsShown(true); go(step(index, positions, dir, loop), true); };
 
   // Auto-swipe: every interval, but five seconds after a manual swipe.
   const auto = config.enable_auto_swipe === true && positions > 1;
@@ -104,7 +105,6 @@ export default function SimpleSwipeCard() {
   if (n === 0) return <Text color="secondary">{s.nothingVisible}</Text>;
   const bad = raw.findIndex((c) => !isCard(c));
   const templated = (["auto_swipe_interval", "reset_after_timeout", "reset_target_card"] as const).filter((k) => isJs(config[k]) || (isJinja(config[k]) && (k === "auto_swipe_interval" ? tInterval : k === "reset_after_timeout" ? tTimeout : tTarget).error));
-  const current = shown[index]!;
   const showDots = config.show_pagination !== false && positions > 1 && dotsShown;
 
   const dots = (
@@ -112,19 +112,19 @@ export default function SimpleSwipeCard() {
       ? <VStack spacing={2} align="center">{shown.slice(0, positions).map((x, k) => <Dot key={x.i} card={x.c} active={k === index} label={s.page(k + 1, positions)} onPress={() => { setDotsShown(true); go(k, true); }} />)}</VStack>
       : <HStack spacing={2}>{shown.slice(0, positions).map((x, k) => <Dot key={x.i} card={x.c} active={k === index} label={s.page(k + 1, positions)} onPress={() => { setDotsShown(true); go(k, true); }} />)}</HStack>
   );
+  // Every card is a page: the app slides them under the finger and animates dots, auto-swipe and resets.
   const card = (
-    <Swipe fillWidth onSwipe={({ direction }) => {
-      if (vertical ? direction === "up" : direction === "left") swipe(1);
-      else if (vertical ? direction === "down" : direction === "right") swipe(-1);
-    }}>
-      {wide > 1 ? (
-        <HStack spacing={num(config.card_spacing, 15, 0, 64)} align="top">
-          {windowOf(index, wide, n, config.carousel_alignment).map((k) => <ChildCard key={shown[k]!.i} configPath={`cards[${shown[k]!.i}]`} fillWidth />)}
-        </HStack>
-      ) : (
-        <ChildCard key={current.i} configPath={`cards[${current.i}]`} fillWidth />
-      )}
-    </Swipe>
+    <Pager
+      fillWidth
+      index={index}
+      axis={vertical ? "vertical" : "horizontal"}
+      pagesVisible={wide}
+      spacing={wide > 1 ? num(config.card_spacing, 15, 0, 64) : 0}
+      loop={loop !== "none" && wide === 1 && n > 1}
+      onIndexChange={({ index: k }) => { setDotsShown(true); go(k, true); }}
+    >
+      {shown.map((x) => <ChildCard key={x.i} configPath={`cards[${x.i}]`} fillWidth />)}
+    </Pager>
   );
 
   return (
