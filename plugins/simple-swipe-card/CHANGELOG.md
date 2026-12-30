@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+- No card of its own (manifest `cardChrome: "none"`, SDK 0.2.6): the swiped cards keep their own frames, nothing is
+  drawn around them. The pagination sits on the cards (bottom centre; right edge when swiping vertically), like the
+  original on the web.
+
 ## 0.3.0
 - The cards slide under the finger: every card is a page of the SDK's native `Pager` (0.2.5), so a drag moves the
   card with it and snaps, and dots, auto-swipe, reset and `state_entity` changes slide there too instead of switching
