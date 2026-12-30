@@ -162,12 +162,6 @@ export function perPage(c: Config, width: number, n: number): number {
   return Math.max(1, Math.min(fit, n));
 }
 
-/** The indices shown for `index`: `start` puts it first (the window stops at the end); `center` keeps it in the middle. */
-export function windowOf(index: number, count: number, n: number, align: string | undefined): number[] {
-  const first = align === "center" ? Math.max(0, Math.min(index - Math.floor((count - 1) / 2), n - count)) : Math.max(0, Math.min(index, n - count));
-  return Array.from({ length: count }, (_, k) => first + k);
-}
-
 // --- state_entity sync -------------------------------------------------------------------------------------
 
 /** The card index an `input_select` (option position) or `input_number` (1-based) points at, or undefined. */

@@ -6,7 +6,7 @@
 
 A native port of [simple-swipe-card](https://github.com/nutteloost/simple-swipe-card) (nutteloost): swipe between
 several cards. It reads the same Lovelace config, so an existing `custom:simple-swipe-card` works as is for the
-options marked "yes". The shown card is drawn by the app itself (`ChildCard`), with its own permissions.
+options marked "yes". The cards are drawn by the app itself (`ChildCard`), with their own permissions, as pages of a native pager that follows the finger.
 
 ```yaml
 type: custom:simple-swipe-card
@@ -51,17 +51,17 @@ without `reset_after` is not supported (the first card is shown).
 | Option | Default | Supported | Notes |
 | --- | --- | --- | --- |
 | `cards` | required | yes | At most 50 |
-| `view_mode` | `single` | yes | `carousel` shows as many cards side by side as fit the card's width (`useLayout`); vertical swiping stays single. Swiping moves one card; the neighbours don't peek in partially |
+| `view_mode` | `single` | yes | `carousel` shows as many cards side by side as fit the card's width (`useLayout`, at most 6); vertical swiping stays single. Swiping moves one card; the neighbours don't peek in partially |
 | `card_min_width` | `200` | yes | 50 to 500 points; the legacy `cards_visible` also works |
-| `carousel_alignment` | `start` | partly | `start`: the active card first; `center`: the active card in the middle of the cards shown. No partial peeking of neighbours (cards are whole) |
+| `carousel_alignment` | `start` | partly | `start` yes; `center` behaves like `start` (the native pager snaps to the first visible card). No partial peeking of neighbours (cards are whole) |
 | `auto_height` | `false` | yes | The card always takes the height of the shown card |
 | `show_pagination` | `true` | yes | Dots, or the card's `pagination_icon`; none for a single card |
 | `auto_hide_pagination` | `0` | partly | Hides the dots after the delay (up to 30 s) and a swipe brings them back; taps on the card itself aren't visible to plugins, so they don't |
-| `card_spacing` | `15` | partly | The gap between cards in carousel mode (0 to 64). In single mode there is no sliding, so it has no effect |
-| `loop_mode` | `none` | partly | `none` and `loopback` yes; `infinite` wraps around like `loopback` (no continuous scroll) |
+| `card_spacing` | `15` | partly | The gap between cards in carousel mode (0 to 64); in single mode the pages slide edge to edge |
+| `loop_mode` | `none` | yes | `loopback` and `infinite` both wrap continuously: dragging past the last card shows the first (single mode; a carousel stops at the ends) |
 | `swipe_direction` | `horizontal` | yes | `vertical`: swipe up for the next card, dots at the side |
-| `swipe_behavior` | `single` | partly | `single` yes; `free` (several cards per swipe, infinite loop only) is not supported: the swipe gesture reports a direction only, not speed or distance; SDK gap |
-| `swipe_effect` | `slide` | no | Slide, fade, flip, cube... are animations; plugins can't animate, the card changes instantly |
+| `swipe_behavior` | `single` | partly | `single` yes; `free` (several cards per swipe) is not supported: the pager snaps one card at a time |
+| `swipe_effect` | `slide` | partly | Always `slide`: the cards follow the finger and slide into place (native `Pager`); fade, flip, cube... aren't available |
 | `scroll_strategy` | `js` | no | Chooses how the browser scrolls; no counterpart |
 | `enable_auto_swipe` | `false` | yes | Pauses for five seconds after a manual swipe, ping-pong with `loop_mode: none` |
 | `auto_swipe_interval` | `2000` | yes | Milliseconds, at least 500. A Jinja template is rendered by Home Assistant (`useTemplate`); a JavaScript template (`[[[ ... ]]]`) isn't available (the app can't run JavaScript from the config) and is ignored with a note |

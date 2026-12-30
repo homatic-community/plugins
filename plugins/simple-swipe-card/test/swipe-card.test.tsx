@@ -14,7 +14,7 @@ describe("custom:swipe-card alias", () => {
   });
   it("shows the cards without dots by default, dots with parameters.pagination", async () => {
     const plain = await setup({ type: "custom:swipe-card", cards });
-    expect(plain.findAll("ChildCard")).toHaveLength(1);
+    expect(plain.find("Pager").props.index).toBe(0);
     expect(dots(plain)).toHaveLength(0);
     const withDots = await setup({ type: "custom:swipe-card", cards, parameters: { pagination: { clickable: true } } });
     expect(dots(withDots)).toHaveLength(3);
@@ -29,7 +29,8 @@ describe("custom:swipe-card alias", () => {
   });
   it("swipes and loops like the plugin", async () => {
     const r = await setup({ type: "custom:swipe-card", cards, parameters: { loop: true } });
-    await r.swipe(r.find("Swipe"), "right");
-    expect(r.find("ChildCard").props.configPath).toBe("cards[2]");
+    expect(r.find("Pager").props.loop).toBe(true);
+    await r.page(r.find("Pager"), 2);
+    expect(r.find("Pager").props.index).toBe(2);
   });
 });
