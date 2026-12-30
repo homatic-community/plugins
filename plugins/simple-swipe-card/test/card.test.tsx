@@ -43,6 +43,14 @@ describe("simple-swipe-card", () => {
     expect(r.childCard(r.find("ChildCard")).card).toEqual(cards[0]);
   });
 
+  it("draws no card of its own; the dots sit on the cards at the bottom", async () => {
+    expect(manifest.cardChrome).toBe("none");
+    const r = await setup(base);
+    const z = r.find("ZStack");
+    expect(z.props.align).toBe("bottom");
+    expect(z.children.map((c) => c.type)).toEqual(["Pager", "VStack"]);
+  });
+
   it("every card is a page of a native pager, so it slides under the finger", async () => {
     const r = await setup(base);
     expect(pager(r).children.map((n) => n.props.configPath)).toEqual(["cards[0]", "cards[1]", "cards[2]"]);
@@ -90,7 +98,8 @@ describe("simple-swipe-card", () => {
     expect(shown(r)).toEqual(["cards[1]"]);
     await swipe(r, "down");
     expect(shown(r)).toEqual(["cards[0]"]);
-    expect(r.findAll("HStack").some((h) => h.children.some((c) => c.type === "Pager"))).toBe(true);
+    expect(r.find("ZStack").props.align).toBe("trailing");
+    expect(r.find("ZStack").children[0]!.type).toBe("Pager");
     expect(pager(r).props.axis).toBe("vertical");
   });
 

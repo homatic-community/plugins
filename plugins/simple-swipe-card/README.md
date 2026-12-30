@@ -6,7 +6,7 @@
 
 A native port of [simple-swipe-card](https://github.com/nutteloost/simple-swipe-card) (nutteloost): swipe between
 several cards. It reads the same Lovelace config, so an existing `custom:simple-swipe-card` works as is for the
-options marked "yes". The cards are drawn by the app itself (`ChildCard`), with their own permissions, as pages of a native pager that follows the finger.
+options marked "yes". The cards are drawn by the app itself (`ChildCard`), with their own permissions, as pages of a native pager that follows the finger. Like the original, the swipe card draws no frame of its own and the pagination sits on the cards.
 
 ```yaml
 type: custom:simple-swipe-card
@@ -55,7 +55,7 @@ without `reset_after` is not supported (the first card is shown).
 | `card_min_width` | `200` | yes | 50 to 500 points; the legacy `cards_visible` also works |
 | `carousel_alignment` | `start` | partly | `start` yes; `center` behaves like `start` (the native pager snaps to the first visible card). No partial peeking of neighbours (cards are whole) |
 | `auto_height` | `false` | yes | The card always takes the height of the shown card |
-| `show_pagination` | `true` | yes | Dots, or the card's `pagination_icon`; none for a single card |
+| `show_pagination` | `true` | yes | Dots, or the card's `pagination_icon`, on the cards (bottom centre; right edge when vertical); none for a single card |
 | `auto_hide_pagination` | `0` | partly | Hides the dots after the delay (up to 30 s) and a swipe brings them back; taps on the card itself aren't visible to plugins, so they don't |
 | `card_spacing` | `15` | partly | The gap between cards in carousel mode (0 to 64); in single mode the pages slide edge to edge |
 | `loop_mode` | `none` | yes | `loopback` and `infinite` both wrap continuously: dragging past the last card shows the first (single mode; a carousel stops at the ends) |

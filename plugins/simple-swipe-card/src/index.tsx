@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChildCard, Icon, Pager, Pressable, HStack, Spacer, Text, VStack, useConfig, useEntities, useEntity, useLayout, useLocale, useService, useTemplate, useUserMatch, type JSONValue } from "@homatic/sdk";
+import { ChildCard, Icon, Pager, Pressable, HStack, Text, VStack, ZStack, useConfig, useEntities, useEntity, useLayout, useLocale, useService, useTemplate, useUserMatch, type JSONValue } from "@homatic/sdk";
 import {
   AUTO_RESUME_MS, MAX_CARDS, MAX_HIDE_MS, autoInterval, autoStep, indexFromEntity, isCard, isJinja, isJs, isObj, loopOf, num, perPage, resetTarget, resetTimeout,
   fromSwipeCard, userPaths, verticalOf, visible, writeToEntity, type Config, type Obj,
@@ -127,16 +127,13 @@ export default function SimpleSwipeCard() {
     </Pager>
   );
 
+  // No card of its own (`cardChrome: "none"`): the cards keep their frames and the dots sit on them, like on the web.
   return (
     <VStack spacing={6} align="leading">
-      {vertical ? (
-        <HStack spacing={6} align="top">{card}{showDots && dots}</HStack>
-      ) : (
-        <>
-          {card}
-          {showDots && <HStack spacing={0}><Spacer />{dots}<Spacer /></HStack>}
-        </>
-      )}
+      <ZStack align={vertical ? "trailing" : "bottom"} fillWidth>
+        {card}
+        {showDots && <VStack padding={vertical ? 4 : 2}>{dots}</VStack>}
+      </ZStack>
       {templated.map((k) => <Text key={k} style="caption" color="warning">{isJs(config[k]) ? s.template(k) : s.templateFailed(k)}</Text>)}
       {bad >= 0 && <Text style="caption" color="error">{s.badCard(bad + 1)}</Text>}
     </VStack>
